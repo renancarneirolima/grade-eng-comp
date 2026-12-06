@@ -10,7 +10,7 @@
       optatives: computingOptatives,
       // Keep the original keys so existing plans open without migration.
       storagePrefix: "ecUfc",
-      freeHours: 192,
+      freeHours: 128,
     },
     {
       id: "producao",

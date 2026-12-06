@@ -537,17 +537,30 @@ function placeOptative(choice) {
     document.querySelector("#panel").classList.remove("open");
   };
 }
+function usedFreeHours() {
+  return selectedOptatives
+    .filter((item) => item.free)
+    .reduce((total, item) => total + item.hours, 0);
+}
+function freeHoursWarning(used) {
+  const excess = used - config.freeHours;
+  return excess > 0
+    ? `<p class="free-hours-warning"><strong>${excess} h acima do limite de optativas livres.</strong> Suas disciplinas continuam na grade. Para ajustar, use “Remover” em Optativas.</p>`
+    : "";
+}
 function openFreeOptative() {
-  const used = selectedOptatives
-      .filter((item) => item.free)
-      .reduce((total, item) => total + item.hours, 0),
+  const used = usedFreeHours(),
     remaining = config.freeHours - used;
+  const form = remaining > 0
+    ? `<div class="hour-entry"><label for="free-name">Nome da disciplina</label><input id="free-name" type="text" placeholder="Nome da optativa"><label for="free-hours">Carga horária</label><input id="free-hours" type="number" inputmode="numeric" min="1" max="${remaining}" step="1" placeholder="Até ${remaining} h"></div><button id="continue-free">Escolher semestre</button>`
+    : `<p>${remaining === 0 ? "Limite de optativas livres atingido." : "Não dá para adicionar mais optativas livres enquanto houver horas acima do limite."}</p>`;
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativa Livre</h3><p>${used} / ${config.freeHours} h utilizadas</p><div class="hour-entry"><label for="free-name">Nome da disciplina</label><input id="free-name" type="text" placeholder="Nome da optativa"><label for="free-hours">Carga horária</label><input id="free-hours" type="number" inputmode="numeric" min="1" max="${remaining}" step="1" placeholder="Até ${remaining} h"></div><button id="continue-free">Escolher semestre</button>`;
+    `<h3>Optativa Livre</h3><p>${used} / ${config.freeHours} h utilizadas</p>${freeHoursWarning(used)}${form}`;
+  if (remaining <= 0) return;
   document.querySelector("#continue-free").onclick = () => {
     const name = document.querySelector("#free-name").value.trim(),
       hours = Number(document.querySelector("#free-hours").value);
-    if (!name || !hours || hours < 1 || hours > remaining) {
+    if (!name || !Number.isInteger(hours) || hours < 1 || hours > remaining) {
       alert(`Informe nome e uma carga entre 1 e ${remaining} h.`);
       return;
     }
@@ -575,11 +588,9 @@ const normalizeSearch = (value) =>
     .toLowerCase();
 function openOptatives() {
   previewPendingPrereqs();
-  const freeHours = selectedOptatives
-    .filter((item) => item.free)
-    .reduce((total, item) => total + item.hours, 0);
+  const freeHours = usedFreeHours();
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(([name, hours], index) => {
         const selected = selectedOptatives.some(
           (item) => item.id === `opt-${index}`,
