@@ -584,14 +584,19 @@ function semesterOptions() {
     (_, i) => `<option value="${i + 1}">${i + 1}º semestre</option>`,
   ).join("");
 }
-function placeOptative(choice) {
+function placeOptative(choice, warning = "") {
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
   document.querySelector("#confirm-optative").onclick = () => {
-    const semester = Number(document.querySelector("#optative-semester").value),
-      course = optativeCourse({ ...choice, semester });
+    const semester = Number(document.querySelector("#optative-semester").value);
     savePlan(() => {
       if (byId[choice.id]) return false;
+      if (!Number.isInteger(semester) || semester < 1 || semester > semesterCount) {
+        placeOptative(choice, "Esse semestre não está mais na grade. Escolha outro.");
+        document.querySelector("#optative-semester").focus();
+        return false;
+      }
+      const course = optativeCourse({ ...choice, semester });
       selectedOptatives.push({ ...choice, semester });
       courses.push(course);
       byId[choice.id] = course;
