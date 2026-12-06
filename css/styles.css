@@ -1021,3 +1021,39 @@ body { min-height: 100vh; background-repeat: no-repeat; }
   .course, .course * { animation: none !important; transition: none !important; }
   .course:hover { transform: none; }
 }
+
+/* Ficha da disciplina: mais espaço no desktop, menos respiro no celular. */
+@media (min-width: 801px) {
+  .panel:has(#toggle, #save-hours) {
+    width: min(441px, calc(100vw - 36px));
+    max-height: 73.5vh;
+    padding: 21px;
+    font-size: 105%;
+  }
+  .panel:has(#toggle, #save-hours) h3 { font-size: 1.26rem; }
+}
+@media (max-width: 800px) {
+  .panel:has(#toggle, #save-hours) {
+    width: calc(100% - 24px);
+    right: 12px;
+    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-height: 70dvh;
+    padding: 12px 14px;
+    line-height: 1.32;
+  }
+  .panel:has(#toggle, #save-hours) h3 { margin: 0 44px 4px 0; }
+  .panel:has(#toggle, #save-hours) :is(p, ul) { margin-block: 4px; }
+  .panel:has(#toggle, #save-hours) .hours-breakdown { margin-bottom: 7px; }
+  .panel:has(#toggle, #save-hours) .hours-breakdown > div { padding: 4px 9px; }
+  .panel:has(#toggle, #save-hours) .move-course { margin: 5px 0 8px; }
+  .panel:has(#toggle, #save-hours) .move-course summary {
+    display: list-item;
+    min-height: 32px;
+    align-content: center;
+  }
+  .panel:has(#toggle, #save-hours) .semester-select { margin: 6px 0 3px; }
+  .panel:has(#toggle, #save-hours) .hour-entry { gap: 3px; margin: 7px 0; }
+  .panel:has(#toggle, #save-hours) :is(button, #hours-input, #move-semester) { min-height: 44px; }
+  .panel:has(#toggle, #save-hours) .close { top: 1px; right: 5px; min-width: 44px; }
+}
