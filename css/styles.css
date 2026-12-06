@@ -1021,8 +1021,3 @@ body { min-height: 100vh; background-repeat: no-repeat; }
   .course, .course * { animation: none !important; transition: none !important; }
   .course:hover { transform: none; }
 }
-
-.backup-tools { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin: 16px 0 0; }
-.backup-tools button { border: 1px solid #b9c9e3; border-radius: 8px; color: #1746b1; background: #fff; padding: 8px 11px; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
-.backup-tools p { margin: 0; font-size: .86rem; }
-.backup-tools p:empty { display: none; }
