@@ -9,6 +9,27 @@ const courseStorage = {
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;",
 })[ch]);
+const titleConnectors = new Set("a à às ao aos as com da das de do dos e em entre na nas no nos o os ou para pela pelas pelo pelos por sem sob sobre".split(" "));
+function displayCourseName(value) {
+  let first = true;
+  const title = String(value).replace(/\p{L}[\p{L}\p{M}]*/gu, (word) => {
+    const lower = word.toLocaleLowerCase("pt-BR");
+    const keepLower = !first && titleConnectors.has(lower);
+    first = false;
+    if (keepLower) return lower;
+    if (lower === "ead") return "EaD";
+    if (/^(?:i{1,3}|iv|v|vi{1,3}|ix|x|xi{1,3}|xiv|xv)$/i.test(word)) return word.toUpperCase();
+    if (word.length > 1 && word === word.toLocaleUpperCase("pt-BR")) return word;
+    return lower.charAt(0).toLocaleUpperCase("pt-BR") + lower.slice(1);
+  });
+  return escapeHTML(title);
+}
+function continuousOrder(course) {
+  const name = normalizeSearch(course[2]).trim();
+  if (name.startsWith("atividades complementares")) return 0;
+  if (name.startsWith("unidade curricular especial de extensao")) return 1;
+  return 2;
+}
 function optativeCourse(item) {
   return [item.id, item.code ?? "", item.name, item.semester,
     item.credits ?? 0, item.hours, item.prerequisites ?? []];
@@ -234,7 +255,7 @@ function courseButton(c) {
     (continuous ? " continuous" : "") +
     (issue ? " invalid-plan" : "");
   b.dataset.courseId = c[0];
-  b.innerHTML = `<span class="name">${escapeHTML(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
+  b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
   if (!continuous) {
     b.draggable = true;
     b.ondragstart = (e) => {
@@ -367,6 +388,7 @@ function render() {
   parallel.innerHTML = '<div class="parallel-cards"></div>';
   courses
     .filter((c) => c[3] === "continuous")
+    .sort((a, b) => continuousOrder(a) - continuousOrder(b))
     .forEach((c) =>
       parallel.querySelector(".parallel-cards").append(courseButton(c)),
     );
@@ -435,7 +457,7 @@ function open(c) {
   if (c[3] === "continuous") {
     const current = continuousHours[c[0]] || 0;
     document.querySelector("#detail").innerHTML =
-      `<h3>${escapeHTML(c[2])}</h3>${hoursDetails(c[0], c[5])}<div class="hour-entry"><label for="hours-input">Horas já concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
+      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}<div class="hour-entry"><label for="hours-input">Horas já concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
     document.querySelector("#panel").classList.add("open");
     document.querySelector("#save-hours").onclick = () => {
       const value = Math.max(
@@ -454,10 +476,10 @@ function open(c) {
   const prereq = c[6].map((x) => byId[x]);
   const can = state(c) !== "locked",
     prereqSection = prereq.length
-      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((p) => `<li>${escapeHTML(p[2])} ${done.has(p[0]) ? "✓" : ""}</li>`).join("")}</ul>`
+      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((p) => `<li>${displayCourseName(p[2])} ${done.has(p[0]) ? "✓" : ""}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${escapeHTML(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   document.querySelector("#panel").classList.add("open");
   document.querySelector("#toggle").onclick = () => {
     if (!can && !done.has(c[0])) {
@@ -490,7 +512,7 @@ function semesterOptions() {
 }
 function placeOptative(choice) {
   document.querySelector("#detail").innerHTML =
-    `<h3>${escapeHTML(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value),
       course = optativeCourse({ ...choice, semester });
@@ -543,12 +565,12 @@ function openOptatives() {
     .filter((item) => item.free)
     .reduce((total, item) => total + item.hours, 0);
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${escapeHTML(item.name)}</span><button data-remove-optative="${item.id}" aria-label="Remover ${escapeHTML(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(([name, hours], index) => {
         const selected = selectedOptatives.some(
           (item) => item.id === `opt-${index}`,
         );
-        return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${escapeHTML(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;
+        return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;
       })
       .join("")}</div>`;
   document.querySelector("#panel").classList.add("open");
