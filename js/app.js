@@ -16,6 +16,7 @@ function readJSON(raw, fallback) {
 }
 const objectOrEmpty = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 const arrayOrEmpty = (value) => Array.isArray(value) ? value : [];
+const validStoredId = (id) => typeof id === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(id);
 const storageMessage = (message) => { document.querySelector("#storage-status").textContent = message; };
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;",
@@ -77,16 +78,16 @@ function loadPlan(raw) {
   const idMap = new Map();
   const savedId = (id) => idMap.get(id) ?? id;
   selectedOptatives = arrayOrEmpty(data.optatives).filter((item) => {
-    if (!item || typeof item.id !== "string" || ids.has(item.id)
+    if (!item || typeof item.id !== "string" || !validStoredId(item.id) || ids.has(item.id)
         || typeof item.name !== "string" || !Number.isFinite(item.hours) || item.hours < 1) return false;
     ids.add(item.id);
     return true;
   }).map((item) => {
-    if (item.free) return { ...item, prerequisites: arrayOrEmpty(item.prerequisites) };
+    if (item.free) return { ...item, prerequisites: [] };
     const id = config.legacyOptatives?.[item.id] ?? item.id,
       official = optativeById.get(id);
     if (!official || (ids.has(id) && id !== item.id))
-      return { ...item, historical: true, prerequisites: [] };
+      return { ...item, free: false, historical: true, prerequisites: [] };
     if (id !== item.id) {
       idMap.set(item.id, id);
       ids.add(id);
@@ -213,6 +214,15 @@ function refreshFromStorage(raw, message) {
   render();
   storageMessage(message);
 }
+function planSnapshot() {
+  normalizeSemesterOrder();
+  selectedOptatives.forEach((item) => { item.semester = byId[item.id]?.[3] ?? item.semester; });
+  return {
+    done: [...done], hours: continuousHours, optatives: selectedOptatives, enrolled: [...enrolled],
+    count: semesterCount, order: semesterOrder,
+    layout: Object.fromEntries(courses.filter((c) => c[3] !== "continuous").map((c) => [c[0], c[3]])),
+  };
+}
 function savePlan(change) {
   const commit = () => {
     const latest = storageRead(planKey);
@@ -221,13 +231,7 @@ function savePlan(change) {
       return;
     }
     if (change() === false) return;
-    normalizeSemesterOrder();
-    selectedOptatives.forEach((item) => { item.semester = byId[item.id]?.[3] ?? item.semester; });
-    const next = JSON.stringify({
-      done: [...done], hours: continuousHours, optatives: selectedOptatives, enrolled: [...enrolled],
-      count: semesterCount, order: semesterOrder,
-      layout: Object.fromEntries(courses.filter((c) => c[3] !== "continuous").map((c) => [c[0], c[3]])),
-    });
+    const next = JSON.stringify(planSnapshot());
     try {
       localStorage.setItem(planKey, next);
       currentRaw = next;
@@ -868,6 +872,56 @@ document.querySelector("#remove-semester").onclick = () => {
     delete semesterOrder[String(semesterCount)];
     semesterCount--;
     render();
+  });
+};
+const backupStatus = document.querySelector("#backup-status");
+const backupInput = document.querySelector("#backup-file");
+document.querySelector("#export-plan").onclick = () => {
+  const backup = { format: "grade-ufc", version: 1, course: config.id, plan: planSnapshot() };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `grade-ufc-${config.id}-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+};
+document.querySelector("#import-plan").onclick = () => backupInput.click();
+backupInput.onchange = async () => {
+  const file = backupInput.files[0];
+  backupInput.value = "";
+  if (!file) return;
+  backupStatus.textContent = "";
+  if (file.size > 512 * 1024) {
+    backupStatus.textContent = "O arquivo é grande demais para um backup da grade.";
+    return;
+  }
+  let backup;
+  try { backup = JSON.parse(await file.text()); }
+  catch { backupStatus.textContent = "Não foi possível ler esse arquivo de backup."; return; }
+  const plan = backup?.plan;
+  const isRecord = (value) => value && typeof value === "object" && !Array.isArray(value);
+  const valid = backup?.format === "grade-ufc" && backup?.version === 1 && isRecord(plan)
+    && Array.isArray(plan.done) && plan.done.every(validStoredId)
+    && Array.isArray(plan.optatives) && plan.optatives.every((item) =>
+      isRecord(item) && validStoredId(item.id) && typeof item.name === "string"
+      && Number.isFinite(item.hours) && item.hours > 0 && typeof item.free === "boolean"
+    )
+    && isRecord(plan.hours) && isRecord(plan.layout) && isRecord(plan.order)
+    && Number.isInteger(plan.count) && plan.count >= 10 && plan.count <= 18;
+  if (!valid) { backupStatus.textContent = "Esse arquivo não é um backup válido da Grade Interativa UFC."; return; }
+  if (backup.course !== config.id) {
+    backupStatus.textContent = "Esse backup é de outro curso. Abra o curso dele para restaurar.";
+    return;
+  }
+  if (!confirm("Restaurar o backup e substituir o plano atual deste curso?")) return;
+  savePlan(() => {
+    loadPlan(JSON.stringify(plan));
+    pendingPrereqIds.clear();
+    previewFadeIds.clear();
+    resetButtonLabel();
+    closePlannerPanel(false);
+    render();
+    backupStatus.textContent = "Backup restaurado nesta aba. Confira o aviso acima se o navegador não conseguiu salvar.";
   });
 };
 window.addEventListener("storage", (event) => {
