@@ -8,6 +8,7 @@
       hoursById: computingHoursById,
       hoursFromOlderMatrix: computingHoursFromOlderMatrix,
       optatives: computingOptatives,
+      legacyOptatives: computingLegacyOptatives,
       // Keep the original keys so existing plans open without migration.
       storagePrefix: "ecUfc",
       totalMinimum: 3600,
@@ -21,6 +22,7 @@
       courses: productionCourses,
       hoursById: productionHoursById,
       optatives: productionOptatives,
+      legacyOptatives: productionLegacyOptatives,
       storagePrefix: "ufcPlanner:producao:2023.1:",
       totalMinimum: 3696,
       electiveMinimum: 320,

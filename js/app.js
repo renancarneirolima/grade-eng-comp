@@ -1,6 +1,9 @@
 function initPlanner(config) {
 const courses = config.courses.map((course) => [...course]);
-const optatives = config.optatives;
+const optatives = config.optatives.map(([name, hours, code, prerequisites = [], credits]) => ({
+  id: `opt-${code}`, name, hours, code, prerequisites, credits, free: false,
+}));
+const optativeById = new Map(optatives.map((item) => [item.id, item]));
 const planKey = config.storagePrefix + "PlanV1";
 let storageUnavailable = false;
 function storageRead(key) {
@@ -70,15 +73,29 @@ function loadPlan(raw) {
   courses.splice(0, courses.length, ...courses.filter((c) => baseCourseIds.has(c[0])));
   const validSemester = (value) => Number.isInteger(value) && value >= 1 && value <= 18;
   const ids = new Set(baseCourseIds);
+  const layout = objectOrEmpty(data.layout);
+  const idMap = new Map();
+  const savedId = (id) => idMap.get(id) ?? id;
   selectedOptatives = arrayOrEmpty(data.optatives).filter((item) => {
     if (!item || typeof item.id !== "string" || ids.has(item.id)
         || typeof item.name !== "string" || !Number.isFinite(item.hours) || item.hours < 1) return false;
     ids.add(item.id);
     return true;
-  }).map((item) => ({ ...item, prerequisites: arrayOrEmpty(item.prerequisites) }));
+  }).map((item) => {
+    if (item.free) return { ...item, prerequisites: arrayOrEmpty(item.prerequisites) };
+    const id = config.legacyOptatives?.[item.id] ?? item.id,
+      official = optativeById.get(id);
+    if (!official || (ids.has(id) && id !== item.id))
+      return { ...item, historical: true, prerequisites: [] };
+    if (id !== item.id) {
+      idMap.set(item.id, id);
+      ids.add(id);
+      if (layout[item.id] !== undefined && layout[id] === undefined) layout[id] = layout[item.id];
+    }
+    return { ...item, ...official, historical: false };
+  });
   selectedOptatives.forEach((item) => courses.push(optativeCourse(item)));
   byId = Object.fromEntries(courses.map((c) => [c[0], c]));
-  const layout = objectOrEmpty(data.layout);
   courses.forEach((c) => {
     if (defaultSemesters[c[0]] === "continuous") { c[3] = "continuous"; return; }
     c[3] = validSemester(layout[c[0]]) ? layout[c[0]]
@@ -87,20 +104,29 @@ function loadPlan(raw) {
   });
   semesterCount = Math.max(validSemester(Number(data.count)) ? Number(data.count) : 10,
     10, ...courses.map((c) => c[3] === "continuous" ? 0 : c[3]));
-  semesterOrder = objectOrEmpty(data.order);
-  done = new Set(arrayOrEmpty(data.done).filter((id) => ids.has(id)));
+  semesterOrder = Object.fromEntries(Object.entries(objectOrEmpty(data.order))
+    .map(([term, order]) => [term, arrayOrEmpty(order).map(savedId)]));
+  done = new Set(arrayOrEmpty(data.done).map(savedId).filter((id) => ids.has(id)));
   continuousHours = Object.fromEntries(courses.filter((c) => c[3] === "continuous").map((c) => [
     c[0], Math.min(c[5], Math.max(0, Number(objectOrEmpty(data.hours)[c[0]]) || 0)),
   ]));
 }
 loadPlan(currentRaw);
 const termName = (t) => `${t}º semestre`;
+const prerequisiteGroups = (c) => c[6].map((group) => Array.isArray(group) ? group : [group]);
+const needsCourse = (course, id) => prerequisiteGroups(course).some((group) => group.includes(id));
 function validCompletion(id, path = new Set()) {
   if (!done.has(id) || !byId[id] || path.has(id)) return false;
-  return byId[id][6].every((req) => validCompletion(req, new Set([...path, id])));
+  const nextPath = new Set([...path, id]);
+  return prerequisiteGroups(byId[id]).every((group) => group.some((req) => validCompletion(req, nextPath)));
 }
 function pendingPrereqs(c) {
-  return c[6].filter((id) => !validCompletion(id));
+  return prerequisiteGroups(c)
+    .filter((group) => !group.some((id) => validCompletion(id)))
+    .flat();
+}
+function isHistorical(id) {
+  return selectedOptatives.some((item) => item.id === id && item.historical);
 }
 function state(c) {
   if (pendingPrereqs(c).length) return done.has(c[0]) ? "inconsistent" : "locked";
@@ -120,7 +146,7 @@ function clearDependentPreview() {
 function previewDependents(id) {
   clearDependentPreview();
   courses
-    .filter((item) => item[6].includes(id))
+    .filter((item) => needsCourse(item, id))
     .forEach((item) => {
       const card = document.querySelector(`[data-course-id="${item[0]}"]`);
       if (!card) return;
@@ -140,7 +166,7 @@ function previewPendingPrereqs(course) {
   });
 }
 function hasOrderIssue(c) {
-  return c[3] !== "continuous" && c[6].some((id) => byId[id]?.[3] >= c[3]);
+  return c[3] !== "continuous" && prerequisiteGroups(c).some((group) => group.every((id) => byId[id]?.[3] >= c[3]));
 }
 function normalizeSemesterOrder() {
   for (let t = 1; t <= semesterCount; t++) {
@@ -303,8 +329,10 @@ function courseButton(c) {
     b = document.createElement("button"),
     progress = continuous
       ? `${continuousHours[c[0]] || 0}/${c[5]} h`
-      : s === "done"
-        ? "concluída"
+      : isHistorical(c[0])
+        ? "catálogo anterior"
+        : s === "done"
+          ? "concluída"
         : s === "locked"
           ? "bloqueada"
           : s === "inconsistent"
@@ -415,7 +443,7 @@ function render() {
             semesterOrder[String(t)].indexOf(a[0]) -
             semesterOrder[String(t)].indexOf(b[0]),
         ),
-      hours = list.reduce((n, c) => n + c[5], 0);
+      hours = list.reduce((n, c) => n + (isHistorical(c[0]) ? 0 : c[5]), 0);
     const col = document.createElement("section");
     col.className = "term";
     col.dataset.semester = t;
@@ -456,14 +484,14 @@ function render() {
       parallel.querySelector(".parallel-cards").append(courseButton(c)),
     );
   const issues = courses.filter(hasOrderIssue),
-    regular = courses.filter((c) => c[3] !== "continuous"),
+    regular = courses.filter((c) => c[3] !== "continuous" && !isHistorical(c[0])),
     continuous = courses.filter((c) => c[3] === "continuous"),
     n = regular.filter((c) => validCompletion(c[0])).length,
     total = regular.length,
     recordedContinuous = continuous.reduce((sum, c) => sum + (continuousHours[c[0]] || 0), 0),
     requiredDone = regular.filter((c) => baseCourseIds.has(c[0]) && done.has(c[0]))
       .reduce((sum, c) => sum + c[5], 0),
-    electiveDone = selectedOptatives.filter((item) => done.has(item.id)),
+    electiveDone = selectedOptatives.filter((item) => !item.historical && done.has(item.id)),
     freeDone = electiveDone.filter((item) => item.free).reduce((sum, item) => sum + item.hours, 0),
     listedDone = electiveDone.filter((item) => !item.free).reduce((sum, item) => sum + item.hours, 0),
     completedHours = requiredDone + recordedContinuous + freeDone + listedDone,
@@ -544,14 +572,15 @@ function open(c) {
     };
     return;
   }
-  const prereq = c[6];
+  const prereq = prerequisiteGroups(c);
+  const historical = isHistorical(c[0]);
   const inconsistent = state(c) === "inconsistent";
   const can = state(c) !== "locked",
     prereqSection = prereq.length
-      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((p) => `<li>${displayCourseName(byId[p]?.[2] ?? "Componente fora da grade")} ${validCompletion(p) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
+      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => validCompletion(id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   document.querySelector("#panel").classList.add("open");
   document.querySelector("#toggle").onclick = () => {
     if (!can && !done.has(c[0])) {
@@ -567,7 +596,7 @@ function open(c) {
         previewFadeIds = new Set(
           courses
             .filter(
-              (item) => item[6].includes(c[0]) && state(item) === "available",
+              (item) => needsCourse(item, c[0]) && state(item) === "available",
             )
             .map((item) => item[0]),
         );
@@ -659,11 +688,9 @@ function openOptatives() {
   previewPendingPrereqs();
   const freeHours = usedFreeHours();
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
-      .map(([name, hours], index) => {
-        const selected = selectedOptatives.some(
-          (item) => item.id === `opt-${index}`,
-        );
+    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
+      .map(({ id, name, hours }, index) => {
+        const selected = selectedOptatives.some((item) => item.id === id);
         return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;
       })
       .join("")}</div>`;
@@ -672,7 +699,7 @@ function openOptatives() {
   document.querySelector("#optative-search").oninput = (e) => {
     const query = normalizeSearch(e.target.value.trim());
     document.querySelectorAll(".optative-choice").forEach((button) => {
-      const [name] = optatives[Number(button.dataset.index)];
+      const { name } = optatives[Number(button.dataset.index)];
       button.hidden = !!query && !normalizeSearch(name).includes(query);
     });
   };
@@ -685,9 +712,8 @@ function openOptatives() {
   document.querySelectorAll(".optative-choice").forEach(
     (button) =>
       (button.onclick = () => {
-        const index = Number(button.dataset.index),
-          [name, hours, code, prerequisites, credits] = optatives[index];
-        placeOptative({ id: `opt-${index}`, name, hours, code, prerequisites, credits, free: false });
+        const item = optatives[Number(button.dataset.index)];
+        placeOptative(item);
       }),
   );
 }
