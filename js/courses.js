@@ -3,7 +3,7 @@
     {
       id: "computacao",
       name: "Engenharia de Computação",
-      version: "Matriz curricular",
+      location: "Fortaleza",
       courses: computingCourses,
       optatives: computingOptatives,
       // Keep the original keys so existing plans open without migration.
@@ -13,12 +13,13 @@
     {
       id: "producao",
       name: "Engenharia de Produção",
-      version: "Matriz 2023.1",
+      location: "Fortaleza",
       courses: productionCourses,
       optatives: productionOptatives,
       storagePrefix: "ufcPlanner:producao:2023.1:",
       freeHours: 128,
       source: "https://producao.ufc.br/pt/graduacao/estrutura-curricular/",
+      sourceNote: " A matriz prevê 3.696 h para integralização, incluindo 320 h de optativas.",
     },
   ];
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -40,13 +41,16 @@
     link.className = "course-choice";
     link.dataset.theme = course.id;
     link.href = `?curso=${encodeURIComponent(course.id)}`;
-    const meta = document.createElement("small");
-    meta.textContent = `Campus do Pici · ${course.version}`;
+    if (course.location) {
+      const meta = document.createElement("small");
+      meta.textContent = course.location;
+      link.append(meta);
+    }
     const title = document.createElement("strong");
     title.textContent = course.name;
     const action = document.createElement("span");
     action.textContent = "Abrir grade →";
-    link.append(meta, title, action);
+    link.append(title, action);
     link.addEventListener("click", () => { if (!preferred) prefer(course); });
     return link;
   }
@@ -65,13 +69,13 @@
     document.title = `Grade Interativa · ${selected.name} UFC`;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
     document.querySelector("#planner-title").textContent = `${selected.name} - Matriz Curricular`;
+    document.querySelector("#planner-eyebrow").textContent = selected.location ? `UFC · ${selected.location}` : "UFC";
     if (selected.source) {
-      document.querySelector("#planner-eyebrow").textContent = `UFC · Fortaleza · ${selected.version}`;
       const source = document.createElement("a");
       source.href = selected.source;
-      source.textContent = "matriz curricular da UFC (2023.1)";
+      source.textContent = "matriz curricular da UFC";
       document.querySelector(".foot").replaceChildren(
-        "Fonte: ", source, ". A matriz prevê 3.696 h para integralização, incluindo 320 h de optativas.",
+        "Fonte: ", source, ".", selected.sourceNote ?? "",
       );
     }
     const pinButton = document.querySelector("#pin-course");
