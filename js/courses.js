@@ -10,6 +10,8 @@
       optatives: computingOptatives,
       // Keep the original keys so existing plans open without migration.
       storagePrefix: "ecUfc",
+      totalMinimum: 3600,
+      electiveMinimum: 512,
       freeHours: 128,
     },
     {
@@ -20,6 +22,8 @@
       hoursById: productionHoursById,
       optatives: productionOptatives,
       storagePrefix: "ufcPlanner:producao:2023.1:",
+      totalMinimum: 3696,
+      electiveMinimum: 320,
       freeHours: 128,
       source: "https://producao.ufc.br/pt/graduacao/estrutura-curricular/",
       sourceNote: " A matriz prevê 3.696 h para integralização, incluindo 320 h de optativas.",

@@ -448,24 +448,28 @@ function render() {
       parallel.querySelector(".parallel-cards").append(courseButton(c)),
     );
   const issues = courses.filter(hasOrderIssue),
-    n = done.size,
-    total = courses.length,
-    completedHours =
-      courses.filter((c) => done.has(c[0])).reduce((n, c) => n + c[5], 0) +
-      Object.values(continuousHours).reduce((n, h) => n + Number(h || 0), 0),
-    available = courses.filter((c) => state(c) === "available").length,
-    pct = Math.round(
-      ((n +
-        Object.values(continuousHours).filter((h) => Number(h) > 0).length) /
-        total) *
-        100,
-    );
+    regular = courses.filter((c) => c[3] !== "continuous"),
+    continuous = courses.filter((c) => c[3] === "continuous"),
+    n = regular.filter((c) => done.has(c[0])).length,
+    total = regular.length,
+    recordedContinuous = continuous.reduce((sum, c) => sum + (continuousHours[c[0]] || 0), 0),
+    requiredDone = regular.filter((c) => baseCourseIds.has(c[0]) && done.has(c[0]))
+      .reduce((sum, c) => sum + c[5], 0),
+    electiveDone = selectedOptatives.filter((item) => done.has(item.id)),
+    freeDone = electiveDone.filter((item) => item.free).reduce((sum, item) => sum + item.hours, 0),
+    listedDone = electiveDone.filter((item) => !item.free).reduce((sum, item) => sum + item.hours, 0),
+    completedHours = requiredDone + recordedContinuous + freeDone + listedDone,
+    countedHours = requiredDone + recordedContinuous
+      + Math.min(config.electiveMinimum, listedDone + Math.min(config.freeHours, freeDone)),
+    available = regular.filter((c) => state(c) === "available").length,
+    pct = Math.min(100, Math.floor(countedHours * 10000 / config.totalMinimum) / 100);
   document.querySelector("#plan-warning").textContent = issues.length
     ? `⚠ ${issues.length} pré-requisito${issues.length > 1 ? "s" : ""} fora de ordem.`
     : "";
   document.querySelector("#completed").innerHTML = `${n} <em>/ ${total}</em>`;
   document.querySelector("#hours").textContent = `${completedHours} h`;
-  document.querySelector("#percent").textContent = `${pct}%`;
+  document.querySelector("#percent").textContent = `${pct.toLocaleString("pt-BR")}%`;
+  document.querySelector("#percent").title = `${countedHours} de ${config.totalMinimum} h curriculares`;
   document.querySelector("#available").textContent = available;
   document.querySelector("#fill").style.width = pct + "%";
   document.querySelector("#remove-semester").hidden = semesterCount <= 10;
