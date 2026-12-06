@@ -559,7 +559,10 @@ function flashPrereqs(course) {
     });
   document
     .querySelector("#grid")
-    .scrollIntoView({ behavior: "smooth", block: "nearest" });
+    .scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "nearest",
+    });
 }
 function hoursDetails(id, total) {
   const values = config.hoursById?.[id];
@@ -576,14 +579,32 @@ function hoursDetails(id, total) {
     .join("")}</dl>` + (config.hoursFromOlderMatrix?.includes(id)
       ? '<p class="hours-unavailable">Divisão conforme a matriz anterior da UFC.</p>' : "");
 }
+let panelReturnTarget = null;
+function focusPanelHeading() {
+  const panel = document.querySelector("#panel"), heading = panel.querySelector("h3");
+  panel.classList.add("open");
+  panel.scrollTop = 0;
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+}
+function closePlannerPanel(restore = true) {
+  clearDependentPreview();
+  previewPendingPrereqs();
+  document.querySelector("#panel").classList.remove("open");
+  if (restore && panelReturnTarget) document.querySelector(panelReturnTarget)?.focus();
+  panelReturnTarget = null;
+}
 function open(c) {
+  panelReturnTarget = `[data-course-id="${CSS.escape(c[0])}"]`;
   previewDependents(c[0]);
   previewPendingPrereqs(c);
   if (c[3] === "continuous") {
     const current = continuousHours[c[0]] || 0;
     document.querySelector("#detail").innerHTML =
       `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}<div class="hour-entry"><label for="hours-input">Horas já concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
-    document.querySelector("#panel").classList.add("open");
+    focusPanelHeading();
     document.querySelector("#save-hours").onclick = () => {
       const value = Math.max(
         0,
@@ -604,6 +625,7 @@ function open(c) {
   const guidance = config.guidance?.[c[0]],
     minimum = config.minimumBefore?.[c[0]],
     alternate = config.enrolmentAlternatives?.[c[0]];
+  const moveSection = `<details class="move-course"><summary>Mover de semestre</summary><label class="semester-select" for="move-semester">Novo semestre</label><select id="move-semester">${semesterOptions(c[3])}</select><button id="move-course">Mover disciplina</button></details>`;
   const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">Manual oficial</a>.</p>` : "";
   const hoursSection = minimum ? `<p><strong>Horas registradas que contam:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
   const enrolmentSection = alternate && !validCompletion(alternate)
@@ -615,8 +637,21 @@ function open(c) {
       ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => prerequisiteMet(c, id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
-  document.querySelector("#panel").classList.add("open");
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+  focusPanelHeading();
+  document.querySelector("#move-course").onclick = () => {
+    const target = Number(document.querySelector("#move-semester").value);
+    savePlan(() => {
+      if (!Number.isInteger(target) || target < 1 || target > semesterCount || target === c[3]) return false;
+      placeCourse(c, target);
+      render();
+      open(c);
+      const note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = `Disciplina movida para o ${termName(target)}.`;
+      document.querySelector("#detail h3").after(note);
+    });
+  };
   const enrollmentInput = document.querySelector("#stage-enrolled");
   if (enrollmentInput) enrollmentInput.onchange = () => {
     const checked = enrollmentInput.checked;
@@ -653,15 +688,16 @@ function open(c) {
     });
   };
 }
-function semesterOptions() {
+function semesterOptions(current = 0) {
   return Array.from(
     { length: semesterCount },
-    (_, i) => `<option value="${i + 1}">${i + 1}º semestre</option>`,
+    (_, i) => `<option value="${i + 1}" ${i + 1 === current ? "selected" : ""}>${i + 1}º semestre</option>`,
   ).join("");
 }
 function placeOptative(choice, warning = "") {
   document.querySelector("#detail").innerHTML =
     `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+  focusPanelHeading();
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value);
     savePlan(() => {
@@ -676,7 +712,7 @@ function placeOptative(choice, warning = "") {
       courses.push(course);
       byId[choice.id] = course;
       render();
-      document.querySelector("#panel").classList.remove("open");
+      closePlannerPanel();
     });
   };
 }
@@ -699,6 +735,7 @@ function openFreeOptative() {
     : `<p>${remaining === 0 ? "Limite de optativas livres atingido." : "Não dá para adicionar mais optativas livres enquanto houver horas acima do limite."}</p>`;
   document.querySelector("#detail").innerHTML =
     `<h3>Optativa Livre</h3><p>${used} / ${config.freeHours} h utilizadas</p>${freeHoursWarning(used)}${form}`;
+  focusPanelHeading();
   if (remaining <= 0) return;
   document.querySelector("#continue-free").onclick = () => {
     const name = document.querySelector("#free-name").value.trim(),
@@ -731,16 +768,18 @@ const normalizeSearch = (value) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 function openOptatives() {
+  panelReturnTarget = "#optatives";
+  clearDependentPreview();
   previewPendingPrereqs();
   const freeHours = usedFreeHours();
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(({ id, name, hours }, index) => {
         const selected = selectedOptatives.some((item) => item.id === id);
         return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;
       })
       .join("")}</div>`;
-  document.querySelector("#panel").classList.add("open");
+  focusPanelHeading();
   document.querySelector("#free-optative").onclick = openFreeOptative;
   document.querySelector("#optative-search").oninput = (e) => {
     const query = normalizeSearch(e.target.value.trim());
@@ -763,11 +802,13 @@ function openOptatives() {
       }),
   );
 }
-document.querySelector("#close").onclick = () => {
-  clearDependentPreview();
-  previewPendingPrereqs();
-  document.querySelector("#panel").classList.remove("open");
-};
+document.querySelector("#close").onclick = () => closePlannerPanel();
+document.querySelector("#panel").addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closePlannerPanel();
+  }
+});
 const resetButton = document.querySelector("#reset");
 let resetConfirmationTimer = null;
 function restartGrade() {
