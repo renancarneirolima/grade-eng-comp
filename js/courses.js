@@ -14,7 +14,6 @@
       totalMinimum: 3600,
       electiveMinimum: 512,
       source: "https://engcomp.ufc.br/estrutura-curricular-2024-1/",
-      sourceNote: " A matriz prevê 3.600 h para integralização, incluindo 512 h de optativas.",
       guidance: {
         est: ["A matrícula exige aprovação em todas as obrigatórias dos seis primeiros semestres da matriz, além dos documentos e da orientação exigidos pela UFC.", "https://engcomp.ufc.br/wp-content/uploads/2024/03/manualestagio-engcomp2.pdf"],
         pfc1: ["Planeje cursar Redação Científica junto com Projeto Final de Curso I.", "https://engcomp.ufc.br/wp-content/uploads/2024/03/manual-de-projeto-final-de-curso-pfc-engenharia-de-computacao.pdf"],
@@ -40,7 +39,6 @@
       },
       freeHours: 128,
       source: "https://producao.ufc.br/pt/graduacao/estrutura-curricular/",
-      sourceNote: " A matriz prevê 3.696 h para integralização, incluindo 320 h de optativas.",
     },
   ];
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -90,14 +88,14 @@
   } else {
     document.title = `Grade Interativa · ${selected.name} UFC`;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
-    document.querySelector("#planner-title").textContent = `${selected.name} - Matriz Curricular`;
+    document.querySelector("#planner-title").textContent = selected.name;
     document.querySelector("#planner-eyebrow").textContent = selected.location ? `UFC · ${selected.location}` : "UFC";
     if (selected.source) {
       const source = document.createElement("a");
       source.href = selected.source;
-      source.textContent = "matriz curricular da UFC";
+      source.textContent = `Matriz Curricular de ${selected.name}`;
       document.querySelector(".foot").replaceChildren(
-        "Fonte: ", source, ".", selected.sourceNote ?? "",
+        "Fonte - ", source,
       );
     }
     const pinButton = document.querySelector("#pin-course");

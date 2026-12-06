@@ -947,7 +947,7 @@ main {
 .course-choice small { color: #c9e5ff; font-weight: 700; }
 .course-choice strong { margin: 4px 0 14px; font-size: clamp(1.16rem, 3vw, 1.55rem); letter-spacing: -.028em; }
 .course-choice > span { margin-top: auto; color: #deedff; font-size: .86rem; font-weight: 800; }
-.foot a { color: var(--blue); }
+.foot a { color: inherit; }
 @media (max-width: 680px) {
   .course-choices { grid-template-columns: minmax(0, 1fr); }
   .course-choice { min-height: 135px; padding: 17px; }
