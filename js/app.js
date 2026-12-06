@@ -47,6 +47,7 @@ const byId = Object.fromEntries(courses.map((c) => [c[0], c])),
     courseStorage.getItem("ContinuousHours") || "{}",
   );
 let previewFadeIds = new Set();
+let pendingPrereqIds = new Set();
 const defaultSemesters = Object.fromEntries(courses.map((c) => [c[0], c[3]])),
   defaultSemesterOrder = courses
     .filter((c) => c[3] !== "continuous")
@@ -102,6 +103,16 @@ function previewDependents(id) {
       if (state(item) === "locked") card.classList.add("preview-locked");
       if (previewFadeIds.has(item[0])) card.classList.add("fade-to-blue");
     });
+}
+function previewPendingPrereqs(course) {
+  pendingPrereqIds = new Set(
+    course && state(course) === "locked"
+      ? course[6].filter((id) => !done.has(id))
+      : [],
+  );
+  document.querySelectorAll(".course[data-course-id]").forEach((card) => {
+    card.classList.toggle("pending-prereq", pendingPrereqIds.has(card.dataset.courseId));
+  });
 }
 function hasOrderIssue(c) {
   return c[3] !== "continuous" && c[6].some((id) => byId[id][3] >= c[3]);
@@ -253,7 +264,8 @@ function courseButton(c) {
     "course " +
     s +
     (continuous ? " continuous" : "") +
-    (issue ? " invalid-plan" : "");
+    (issue ? " invalid-plan" : "") +
+    (pendingPrereqIds.has(c[0]) ? " pending-prereq" : "");
   b.dataset.courseId = c[0];
   b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
   if (!continuous) {
@@ -454,6 +466,7 @@ function hoursDetails(id, total) {
 }
 function open(c) {
   previewDependents(c[0]);
+  previewPendingPrereqs(c);
   if (c[3] === "continuous") {
     const current = continuousHours[c[0]] || 0;
     document.querySelector("#detail").innerHTML =
@@ -561,6 +574,7 @@ const normalizeSearch = (value) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 function openOptatives() {
+  previewPendingPrereqs();
   const freeHours = selectedOptatives
     .filter((item) => item.free)
     .reduce((total, item) => total + item.hours, 0);
@@ -599,6 +613,7 @@ function openOptatives() {
 }
 document.querySelector("#close").onclick = () => {
   clearDependentPreview();
+  previewPendingPrereqs();
   document.querySelector("#panel").classList.remove("open");
 };
 const resetButton = document.querySelector("#reset");
@@ -620,6 +635,7 @@ function restartGrade() {
   semesterOrder = JSON.parse(JSON.stringify(defaultSemesterOrder));
   previewFadeIds.clear();
   clearDependentPreview();
+  previewPendingPrereqs();
   courseStorage.removeItem("SemesterLayout");
   courseStorage.removeItem("SemesterCount");
   courseStorage.removeItem("SemesterOrder");

@@ -9,6 +9,10 @@
   --done: #dff8ea;
   --warn: #fff6df;
   --orange: #f58b22;
+  --prereq-bg: #fee2e2;
+  --prereq-border: #e68181;
+  --prereq-text: #7f1d1d;
+  --prereq-tag-bg: #fecaca;
 }
 * {
   box-sizing: border-box;
@@ -428,8 +432,8 @@ main {
     border-top-color: #1746b1;
   }
   14.25% {
-    background: #fee2e2;
-    border-top-color: #e68181;
+    background: var(--prereq-bg);
+    border-top-color: var(--prereq-border);
   }
   18.3% {
     transform: translateX(-1.78px);
@@ -457,8 +461,8 @@ main {
   }
   85.75% {
     transform: translateX(0);
-    background: #fee2e2;
-    border-top-color: #e68181;
+    background: var(--prereq-bg);
+    border-top-color: var(--prereq-border);
   }
   100% {
     transform: translateX(0);
@@ -473,8 +477,8 @@ main {
     border-top-color: #aebbd0;
   }
   14.25% {
-    background: #fee2e2;
-    border-top-color: #e68181;
+    background: var(--prereq-bg);
+    border-top-color: var(--prereq-border);
   }
   18.3% {
     transform: translateX(-1.78px);
@@ -502,8 +506,8 @@ main {
   }
   85.75% {
     transform: translateX(0);
-    background: #fee2e2;
-    border-top-color: #e68181;
+    background: var(--prereq-bg);
+    border-top-color: var(--prereq-border);
   }
   100% {
     transform: translateX(0);
@@ -518,7 +522,7 @@ main {
   }
   14.25%,
   85.75% {
-    color: #7f1d1d;
+    color: var(--prereq-text);
   }
 }
 @keyframes prereq-text-locked {
@@ -528,7 +532,7 @@ main {
   }
   14.25%,
   85.75% {
-    color: #7f1d1d;
+    color: var(--prereq-text);
   }
 }
 @keyframes prereq-tag {
@@ -539,8 +543,8 @@ main {
   }
   14.25%,
   85.75% {
-    background: #fecaca;
-    color: #7f1d1d;
+    background: var(--prereq-tag-bg);
+    color: var(--prereq-text);
   }
 }
 @keyframes prereq-tag-locked {
@@ -551,8 +555,8 @@ main {
   }
   14.25%,
   85.75% {
-    background: #fecaca;
-    color: #7f1d1d;
+    background: var(--prereq-tag-bg);
+    color: var(--prereq-text);
   }
 }
 @media (max-width: 800px) {
@@ -703,6 +707,18 @@ main {
 }
 .course.invalid-plan .meta {
   color: #b77b25;
+}
+.course[data-course-id].pending-prereq {
+  background: var(--prereq-bg);
+  border-top-color: var(--prereq-border);
+}
+.course[data-course-id].pending-prereq .name,
+.course[data-course-id].pending-prereq .meta,
+.course[data-course-id].pending-prereq .tag {
+  color: var(--prereq-text);
+}
+.course[data-course-id].pending-prereq .tag {
+  background: var(--prereq-tag-bg);
 }
 .meta {
   justify-content: flex-start;
