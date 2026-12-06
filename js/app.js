@@ -222,7 +222,7 @@ function courseButton(c) {
     issue = hasOrderIssue(c),
     b = document.createElement("button"),
     progress = continuous
-      ? "contínua"
+      ? `${continuousHours[c[0]] || 0}/${c[5]} h`
       : s === "done"
         ? "concluída"
         : s === "locked"
@@ -234,7 +234,7 @@ function courseButton(c) {
     (continuous ? " continuous" : "") +
     (issue ? " invalid-plan" : "");
   b.dataset.courseId = c[0];
-  b.innerHTML = `<span class="name">${escapeHTML(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${c[5]} h</span><span class="tag">${progress}</span></span>`;
+  b.innerHTML = `<span class="name">${escapeHTML(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
   if (!continuous) {
     b.draggable = true;
     b.ondragstart = (e) => {
