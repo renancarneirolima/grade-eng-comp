@@ -998,3 +998,6 @@ body { min-height: 100vh; background-repeat: no-repeat; }
 
 .storage-status { margin: 0; color: #7f1d1d; font-size: .86rem; }
 .storage-status:empty { display: none; }
+
+.course.inconsistent { background: var(--prereq-bg); border-top-color: var(--prereq-border); }
+.course.inconsistent .tag { background: var(--prereq-tag-bg); color: var(--prereq-text); }

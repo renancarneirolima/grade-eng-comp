@@ -95,10 +95,16 @@ function loadPlan(raw) {
 }
 loadPlan(currentRaw);
 const termName = (t) => `${t}º semestre`;
+function validCompletion(id, path = new Set()) {
+  if (!done.has(id) || !byId[id] || path.has(id)) return false;
+  return byId[id][6].every((req) => validCompletion(req, new Set([...path, id])));
+}
+function pendingPrereqs(c) {
+  return c[6].filter((id) => !validCompletion(id));
+}
 function state(c) {
-  if (done.has(c[0])) return "done";
-  if (c[6].some((x) => !done.has(x))) return "locked";
-  return "available";
+  if (pendingPrereqs(c).length) return done.has(c[0]) ? "inconsistent" : "locked";
+  return done.has(c[0]) ? "done" : "available";
 }
 function clearDependentPreview() {
   document
@@ -125,8 +131,8 @@ function previewDependents(id) {
 }
 function previewPendingPrereqs(course) {
   pendingPrereqIds = new Set(
-    course && state(course) === "locked"
-      ? course[6].filter((id) => !done.has(id))
+    course && ["locked", "inconsistent"].includes(state(course))
+      ? pendingPrereqs(course)
       : [],
   );
   document.querySelectorAll(".course[data-course-id]").forEach((card) => {
@@ -134,7 +140,7 @@ function previewPendingPrereqs(course) {
   });
 }
 function hasOrderIssue(c) {
-  return c[3] !== "continuous" && c[6].some((id) => byId[id][3] >= c[3]);
+  return c[3] !== "continuous" && c[6].some((id) => byId[id]?.[3] >= c[3]);
 }
 function normalizeSemesterOrder() {
   for (let t = 1; t <= semesterCount; t++) {
@@ -301,7 +307,9 @@ function courseButton(c) {
         ? "concluída"
         : s === "locked"
           ? "bloqueada"
-          : "disponível";
+          : s === "inconsistent"
+            ? "conclusão com pendência"
+            : "disponível";
   b.className =
     "course " +
     s +
@@ -450,7 +458,7 @@ function render() {
   const issues = courses.filter(hasOrderIssue),
     regular = courses.filter((c) => c[3] !== "continuous"),
     continuous = courses.filter((c) => c[3] === "continuous"),
-    n = regular.filter((c) => done.has(c[0])).length,
+    n = regular.filter((c) => validCompletion(c[0])).length,
     total = regular.length,
     recordedContinuous = continuous.reduce((sum, c) => sum + (continuousHours[c[0]] || 0), 0),
     requiredDone = regular.filter((c) => baseCourseIds.has(c[0]) && done.has(c[0]))
@@ -459,8 +467,13 @@ function render() {
     freeDone = electiveDone.filter((item) => item.free).reduce((sum, item) => sum + item.hours, 0),
     listedDone = electiveDone.filter((item) => !item.free).reduce((sum, item) => sum + item.hours, 0),
     completedHours = requiredDone + recordedContinuous + freeDone + listedDone,
-    countedHours = requiredDone + recordedContinuous
-      + Math.min(config.electiveMinimum, listedDone + Math.min(config.freeHours, freeDone)),
+    validElectives = electiveDone.filter((item) => validCompletion(item.id)),
+    validFree = validElectives.filter((item) => item.free).reduce((sum, item) => sum + item.hours, 0),
+    validListed = validElectives.filter((item) => !item.free).reduce((sum, item) => sum + item.hours, 0),
+    eligibleRequired = regular.filter((c) => baseCourseIds.has(c[0]) && validCompletion(c[0]))
+      .reduce((sum, c) => sum + c[5], 0),
+    countedHours = eligibleRequired + recordedContinuous
+      + Math.min(config.electiveMinimum, validListed + Math.min(config.freeHours, validFree)),
     available = regular.filter((c) => state(c) === "available").length,
     pct = Math.min(100, Math.floor(countedHours * 10000 / config.totalMinimum) / 100);
   document.querySelector("#plan-warning").textContent = issues.length
@@ -475,13 +488,12 @@ function render() {
   document.querySelector("#remove-semester").hidden = semesterCount <= 10;
 }
 function flashPrereqs(course) {
-  course[6]
-    .filter((id) => !done.has(id))
+  pendingPrereqs(course)
     .forEach((id) => {
       const card = document.querySelector(`[data-course-id="${id}"]`);
       if (!card) return;
       card.classList.remove("needs-attention", "was-locked");
-      if (state(byId[id]) === "locked") card.classList.add("was-locked");
+      if (["locked", "inconsistent"].includes(state(byId[id]))) card.classList.add("was-locked");
       void card.offsetWidth;
       card.classList.add("needs-attention");
       setTimeout(
@@ -532,13 +544,14 @@ function open(c) {
     };
     return;
   }
-  const prereq = c[6].map((x) => byId[x]);
+  const prereq = c[6];
+  const inconsistent = state(c) === "inconsistent";
   const can = state(c) !== "locked",
     prereqSection = prereq.length
-      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((p) => `<li>${displayCourseName(p[2])} ${done.has(p[0]) ? "✓" : ""}</li>`).join("")}</ul>`
+      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((p) => `<li>${displayCourseName(byId[p]?.[2] ?? "Componente fora da grade")} ${validCompletion(p) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   document.querySelector("#panel").classList.add("open");
   document.querySelector("#toggle").onclick = () => {
     if (!can && !done.has(c[0])) {
