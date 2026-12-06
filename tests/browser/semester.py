@@ -1,0 +1,20 @@
+from browser_support import BASE, chromium_options
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+ b=p.chromium.launch(**chromium_options())
+ pg=b.new_page(viewport={'width':1440,'height':900})
+ pg.add_init_script('localStorage.setItem("ufcPlanner:preferredCourse","computacao")')
+ pg.goto(BASE+'/?curso=computacao')
+ pg.locator('#add-semester').click()
+ pg.locator('#optatives').click()
+ pg.locator('.optative-choice').first.click()
+ pg.locator('#optative-semester').select_option('11')
+ pg.locator('#remove-semester').click()
+ pg.locator('#confirm-optative').click()
+ expect(pg.locator('#detail [role=status]')).to_contain_text('Escolha outro')
+ expect(pg.locator('#optative-semester option[value="11"]')).to_have_count(0)
+ assert not pg.evaluate('JSON.parse(localStorage.ecUfcPlanV1).optatives.length')
+ pg.locator('#optative-semester').select_option('10')
+ pg.locator('#confirm-optative').click()
+ expect(pg.locator('.term[data-semester="10"] .course[data-course-id="opt-CB0681"]')).to_have_count(1)
+ print('OK: semestre removido rejeitado; adição válida continua funcionando')

@@ -15,3 +15,8 @@ A divisão da carga horária fica em `js/cargas-horarias.js` na ordem `[aulas, l
 Fontes de Computação: [matriz 2024.1](https://engcomp.ufc.br/wp-content/uploads/2024/03/estrutura-curricular-2024.1.pdf) e [estrutura anterior](https://engcomp.ufc.br/wp-content/uploads/2020/11/estrutura-curricular-atualizada-nov2020.pdf) para optativas antigas marcadas como tal.
 
 Autor: Renan Lima
+
+### Testes
+
+- Rode `node --test tests/matrix.test.cjs` para conferir cargas horárias e referências de pré-requisitos.
+- Para os testes de interface, instale o Playwright de Python (`python -m pip install playwright`), prepare o Chromium (`python -m playwright install chromium`) e rode `bash tests/run-browser.sh`. A suíte abre perfis temporários e não altera os planos reais.

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+export UFC_TEST_BASE_URL="${UFC_TEST_BASE_URL:-http://127.0.0.1:8764}"
+if ! curl -fsS "$UFC_TEST_BASE_URL" >/dev/null 2>&1; then
+  python -m http.server 8764 --bind 127.0.0.1 >/dev/null 2>&1 &
+  server_pid=$!
+  trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+  for _ in {1..20}; do
+    if curl -fsS "$UFC_TEST_BASE_URL" >/dev/null 2>&1; then break; fi
+    sleep .2
+  done
+fi
+for name in storage progress prereq semester catalog rules limit access backup free_limit; do
+  python -u "tests/browser/$name.py"
+done
