@@ -995,3 +995,6 @@ body { min-height: 100vh; background-repeat: no-repeat; }
 .hours-breakdown > div + div { border-top: 1px solid var(--line); }
 .hours-breakdown dd { margin: 0; font-weight: 700; white-space: nowrap; }
 .hours-unavailable { font-size: .875rem; color: var(--muted); }
+
+.storage-status { margin: 0; color: #7f1d1d; font-size: .86rem; }
+.storage-status:empty { display: none; }

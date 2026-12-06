@@ -32,7 +32,7 @@
   const startedCourseChoice = get(promptKey) !== null;
   let preferred = catalog.find((c) => c.id === get(preferenceKey));
   // Recognize returning Computação users even if they haven't used the new menu.
-  if (!preferred && !startedCourseChoice && get("ecUfcSemesterCount") !== null) preferred = catalog[0];
+  if (!preferred && !startedCourseChoice && (get("ecUfcPlanV1") !== null || get("ecUfcSemesterCount") !== null)) preferred = catalog[0];
 
   function prefer(course) {
     preferred = course;

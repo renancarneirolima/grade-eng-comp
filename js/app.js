@@ -1,11 +1,19 @@
 function initPlanner(config) {
 const courses = config.courses.map((course) => [...course]);
 const optatives = config.optatives;
-const courseStorage = {
-  getItem(key) { try { return localStorage.getItem(config.storagePrefix + key); } catch { return null; } },
-  setItem(key, value) { try { localStorage.setItem(config.storagePrefix + key, value); } catch {} },
-  removeItem(key) { try { localStorage.removeItem(config.storagePrefix + key); } catch {} },
-};
+const planKey = config.storagePrefix + "PlanV1";
+let storageUnavailable = false;
+function storageRead(key) {
+  try { return localStorage.getItem(key); }
+  catch { storageUnavailable = true; return null; }
+}
+function readJSON(raw, fallback) {
+  try { return raw === null ? fallback : JSON.parse(raw); }
+  catch { return fallback; }
+}
+const objectOrEmpty = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+const arrayOrEmpty = (value) => Array.isArray(value) ? value : [];
+const storageMessage = (message) => { document.querySelector("#storage-status").textContent = message; };
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;",
 })[ch]);
@@ -35,35 +43,15 @@ function optativeCourse(item) {
     item.credits ?? 0, item.hours, item.prerequisites ?? []];
 }
 const baseCourseIds = new Set(courses.map((c) => c[0]));
-let selectedOptatives = JSON.parse(
-  courseStorage.getItem("SelectedOptatives") || "[]",
-);
-selectedOptatives.forEach((item) =>
-  courses.push(optativeCourse(item)),
-);
-const byId = Object.fromEntries(courses.map((c) => [c[0], c])),
-  done = new Set(JSON.parse(courseStorage.getItem("Done") || "[]")),
-  continuousHours = JSON.parse(
-    courseStorage.getItem("ContinuousHours") || "{}",
-  );
+const defaultSemesters = Object.fromEntries(courses.map((c) => [c[0], c[3]]));
+const defaultSemesterOrder = courses
+  .filter((c) => c[3] !== "continuous")
+  .reduce((result, c) => (result[c[3]] ??= []).push(c[0]) && result, {});
+let selectedOptatives, byId, done, continuousHours, semesterCount, semesterOrder;
+let currentRaw = storageRead(planKey);
 let previewFadeIds = new Set();
 let pendingPrereqIds = new Set();
-const defaultSemesters = Object.fromEntries(courses.map((c) => [c[0], c[3]])),
-  defaultSemesterOrder = courses
-    .filter((c) => c[3] !== "continuous")
-    .reduce((result, c) => (result[c[3]] ??= []).push(c[0]) && result, {}),
-  savedSemesters = JSON.parse(
-    courseStorage.getItem("SemesterLayout") || "{}",
-  );
-courses.forEach((c) => {
-  if (Number.isInteger(savedSemesters[c[0]]) && savedSemesters[c[0]] > 0)
-    c[3] = savedSemesters[c[0]];
-});
-let semesterCount = Math.max(
-    10,
-    Number(courseStorage.getItem("SemesterCount") || 10),
-  ),
-  draggedCourseId = null,
+let draggedCourseId = null,
   touchDragTimer = null,
   touchDragStarted = false,
   touchStartPoint = null,
@@ -71,10 +59,41 @@ let semesterCount = Math.max(
   touchDragPoint = null,
   touchAutoScrollDirection = 0,
   touchAutoScrollTimer = null,
-  ignoreCourseClickUntil = 0,
-  semesterOrder = JSON.parse(
-    courseStorage.getItem("SemesterOrder") || "{}",
-  );
+  ignoreCourseClickUntil = 0;
+function loadPlan(raw) {
+  const legacy = (key, fallback) => readJSON(storageRead(config.storagePrefix + key), fallback);
+  const data = raw === null ? {
+    done: legacy("Done", []), hours: legacy("ContinuousHours", {}),
+    optatives: legacy("SelectedOptatives", []), layout: legacy("SemesterLayout", {}),
+    order: legacy("SemesterOrder", {}), count: legacy("SemesterCount", 10),
+  } : objectOrEmpty(readJSON(raw, {}));
+  courses.splice(0, courses.length, ...courses.filter((c) => baseCourseIds.has(c[0])));
+  const validSemester = (value) => Number.isInteger(value) && value >= 1 && value <= 18;
+  const ids = new Set(baseCourseIds);
+  selectedOptatives = arrayOrEmpty(data.optatives).filter((item) => {
+    if (!item || typeof item.id !== "string" || ids.has(item.id)
+        || typeof item.name !== "string" || !Number.isFinite(item.hours) || item.hours < 1) return false;
+    ids.add(item.id);
+    return true;
+  }).map((item) => ({ ...item, prerequisites: arrayOrEmpty(item.prerequisites) }));
+  selectedOptatives.forEach((item) => courses.push(optativeCourse(item)));
+  byId = Object.fromEntries(courses.map((c) => [c[0], c]));
+  const layout = objectOrEmpty(data.layout);
+  courses.forEach((c) => {
+    if (defaultSemesters[c[0]] === "continuous") { c[3] = "continuous"; return; }
+    c[3] = validSemester(layout[c[0]]) ? layout[c[0]]
+      : validSemester(defaultSemesters[c[0]]) ? defaultSemesters[c[0]]
+      : validSemester(c[3]) ? c[3] : 1;
+  });
+  semesterCount = Math.max(validSemester(Number(data.count)) ? Number(data.count) : 10,
+    10, ...courses.map((c) => c[3] === "continuous" ? 0 : c[3]));
+  semesterOrder = objectOrEmpty(data.order);
+  done = new Set(arrayOrEmpty(data.done).filter((id) => ids.has(id)));
+  continuousHours = Object.fromEntries(courses.filter((c) => c[3] === "continuous").map((c) => [
+    c[0], Math.min(c[5], Math.max(0, Number(objectOrEmpty(data.hours)[c[0]]) || 0)),
+  ]));
+}
+loadPlan(currentRaw);
 const termName = (t) => `${t}º semestre`;
 function state(c) {
   if (done.has(c[0])) return "done";
@@ -120,32 +139,55 @@ function hasOrderIssue(c) {
 function normalizeSemesterOrder() {
   for (let t = 1; t <= semesterCount; t++) {
     const key = String(t),
-      valid = (semesterOrder[key] || []).filter((id) => byId[id]?.[3] === t),
+      valid = arrayOrEmpty(semesterOrder[key]).filter((id) => byId[id]?.[3] === t),
       missing = courses
         .filter((c) => c[3] === t && !valid.includes(c[0]))
         .map((c) => c[0]);
     semesterOrder[key] = [...valid, ...missing];
   }
 }
-function persistLayout() {
-  normalizeSemesterOrder();
-  selectedOptatives.forEach(
-    (item) => (item.semester = byId[item.id]?.[3] ?? item.semester),
-  );
-  courseStorage.setItem(
-    "SemesterLayout",
-    JSON.stringify(
-      Object.fromEntries(
-        courses.filter((c) => c[3] !== "continuous").map((c) => [c[0], c[3]]),
-      ),
-    ),
-  );
-  courseStorage.setItem("SemesterCount", semesterCount);
-  courseStorage.setItem("SemesterOrder", JSON.stringify(semesterOrder));
-  courseStorage.setItem(
-    "SelectedOptatives",
-    JSON.stringify(selectedOptatives),
-  );
+function refreshFromStorage(raw, message) {
+  clearDragState();
+  pendingPrereqIds.clear();
+  previewFadeIds.clear();
+  currentRaw = raw;
+  loadPlan(raw);
+  resetButtonLabel();
+  document.querySelector("#panel").classList.remove("open");
+  render();
+  storageMessage(message);
+}
+function savePlan(change) {
+  const commit = () => {
+    const latest = storageRead(planKey);
+    if (!storageUnavailable && latest !== currentRaw) {
+      refreshFromStorage(latest, "Outra aba atualizou a grade. Confira os dados e repita sua alteração.");
+      return;
+    }
+    if (change() === false) return;
+    normalizeSemesterOrder();
+    selectedOptatives.forEach((item) => { item.semester = byId[item.id]?.[3] ?? item.semester; });
+    const next = JSON.stringify({
+      done: [...done], hours: continuousHours, optatives: selectedOptatives,
+      count: semesterCount, order: semesterOrder,
+      layout: Object.fromEntries(courses.filter((c) => c[3] !== "continuous").map((c) => [c[0], c[3]])),
+    });
+    try {
+      localStorage.setItem(planKey, next);
+      currentRaw = next;
+      storageUnavailable = false;
+      storageMessage("");
+    } catch {
+      storageMessage("Não foi possível salvar neste navegador. Não feche nem recarregue a página.");
+    }
+  };
+  if (navigator.locks?.request) {
+    navigator.locks.request(planKey, commit).catch(() => {
+      storageMessage("Não foi possível salvar agora. Tente novamente.");
+    });
+  } else {
+    commit();
+  }
 }
 function placeCourse(course, target, beforeId) {
   Object.values(semesterOrder).forEach((list) => {
@@ -288,9 +330,10 @@ function courseButton(c) {
       b.classList.remove("drop-before");
       const course = byId[draggedCourseId];
       if (!course) return;
-      placeCourse(course, c[3], c[0]);
-      persistLayout();
-      render();
+      savePlan(() => {
+        placeCourse(course, c[3], c[0]);
+        render();
+      });
     };
     b.ondragend = () => {
       clearDragState();
@@ -334,14 +377,13 @@ function courseButton(c) {
       const target = touchDropTarget(e.changedTouches[0]),
         course = byId[draggedCourseId];
       ignoreCourseClickUntil = Date.now() + 450;
-      if (course && target?.course) {
-        placeCourse(course, Number(target.term.dataset.semester), target.course.dataset.courseId);
-        persistLayout();
-        render();
-      } else if (course && target?.term) {
-        placeCourse(course, Number(target.term.dataset.semester));
-        persistLayout();
-        render();
+      if (course && target?.term) {
+        const semester = Number(target.term.dataset.semester),
+          beforeId = target.course?.dataset.courseId;
+        savePlan(() => {
+          placeCourse(course, semester, beforeId);
+          render();
+        });
       }
       clearDragState();
     };
@@ -381,9 +423,10 @@ function render() {
       col.classList.remove("drag-over");
       const course = byId[draggedCourseId];
       if (!course) return;
-      placeCourse(course, t);
-      persistLayout();
-      render();
+      savePlan(() => {
+        placeCourse(course, t);
+        render();
+      });
     };
     list.forEach((c) => col.append(courseButton(c)));
     g.append(col);
@@ -426,9 +469,6 @@ function render() {
   document.querySelector("#available").textContent = available;
   document.querySelector("#fill").style.width = pct + "%";
   document.querySelector("#remove-semester").hidden = semesterCount <= 10;
-  courseStorage.setItem("Done", JSON.stringify([...done]));
-  courseStorage.setItem("ContinuousHours", JSON.stringify(continuousHours));
-  persistLayout();
 }
 function flashPrereqs(course) {
   course[6]
@@ -480,9 +520,11 @@ function open(c) {
           Number(document.querySelector("#hours-input").value) || 0,
         ),
       );
-      continuousHours[c[0]] = value;
-      render();
-      open(c);
+      savePlan(() => {
+        continuousHours[c[0]] = value;
+        render();
+        open(c);
+      });
     };
     return;
   }
@@ -499,22 +541,24 @@ function open(c) {
       flashPrereqs(c);
       return;
     }
-    if (done.has(c[0])) {
-      done.delete(c[0]);
-      previewFadeIds.clear();
-    } else {
-      done.add(c[0]);
-      previewFadeIds = new Set(
-        courses
-          .filter(
-            (item) => item[6].includes(c[0]) && state(item) === "available",
-          )
-          .map((item) => item[0]),
-      );
-    }
-    render();
-    open(c);
-    setTimeout(() => previewFadeIds.clear(), 270);
+    savePlan(() => {
+      if (done.has(c[0])) {
+        done.delete(c[0]);
+        previewFadeIds.clear();
+      } else {
+        done.add(c[0]);
+        previewFadeIds = new Set(
+          courses
+            .filter(
+              (item) => item[6].includes(c[0]) && state(item) === "available",
+            )
+            .map((item) => item[0]),
+        );
+      }
+      render();
+      open(c);
+      setTimeout(() => previewFadeIds.clear(), 270);
+    });
   };
 }
 function semesterOptions() {
@@ -529,12 +573,14 @@ function placeOptative(choice) {
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value),
       course = optativeCourse({ ...choice, semester });
-    selectedOptatives.push({ ...choice, semester });
-    courses.push(course);
-    byId[choice.id] = course;
-    persistLayout();
-    render();
-    document.querySelector("#panel").classList.remove("open");
+    savePlan(() => {
+      if (byId[choice.id]) return false;
+      selectedOptatives.push({ ...choice, semester });
+      courses.push(course);
+      byId[choice.id] = course;
+      render();
+      document.querySelector("#panel").classList.remove("open");
+    });
   };
 }
 function usedFreeHours() {
@@ -568,18 +614,19 @@ function openFreeOptative() {
   };
 }
 function removeOptative(id) {
-  const courseIndex = courses.findIndex((course) => course[0] === id);
-  if (courseIndex >= 0) courses.splice(courseIndex, 1);
-  delete byId[id];
-  Object.values(semesterOrder).forEach((list) => {
-    const index = list.indexOf(id);
-    if (index >= 0) list.splice(index, 1);
+  savePlan(() => {
+    const courseIndex = courses.findIndex((course) => course[0] === id);
+    if (courseIndex >= 0) courses.splice(courseIndex, 1);
+    delete byId[id];
+    Object.values(semesterOrder).forEach((list) => {
+      const index = list.indexOf(id);
+      if (index >= 0) list.splice(index, 1);
+    });
+    done.delete(id);
+    selectedOptatives = selectedOptatives.filter((item) => item.id !== id);
+    render();
+    openOptatives();
   });
-  done.delete(id);
-  selectedOptatives = selectedOptatives.filter((item) => item.id !== id);
-  persistLayout();
-  render();
-  openOptatives();
 }
 const normalizeSearch = (value) =>
   value
@@ -647,10 +694,6 @@ function restartGrade() {
   previewFadeIds.clear();
   clearDependentPreview();
   previewPendingPrereqs();
-  courseStorage.removeItem("SemesterLayout");
-  courseStorage.removeItem("SemesterCount");
-  courseStorage.removeItem("SemesterOrder");
-  courseStorage.removeItem("SelectedOptatives");
   render();
   document.querySelector("#panel").classList.remove("open");
 }
@@ -663,7 +706,7 @@ function resetButtonLabel() {
 resetButton.onclick = () => {
   if (resetButton.dataset.confirming) {
     resetButtonLabel();
-    restartGrade();
+    savePlan(restartGrade);
     return;
   }
   resetButton.dataset.confirming = "true";
@@ -673,19 +716,30 @@ resetButton.onclick = () => {
 document.querySelector("#optatives").onclick = openOptatives;
 document.querySelector("#add-semester").onclick = () => {
   if (semesterCount >= 18) return;
-  semesterCount++;
-  persistLayout();
-  render();
+  savePlan(() => {
+    if (semesterCount >= 18) return false;
+    semesterCount++;
+    render();
+  });
 };
 document.querySelector("#remove-semester").onclick = () => {
   if (courses.some((c) => c[3] === semesterCount)) {
     alert("Mova as disciplinas do último semestre antes de removê-lo.");
     return;
   }
-  delete semesterOrder[String(semesterCount)];
-  semesterCount--;
-  persistLayout();
-  render();
+  savePlan(() => {
+    if (semesterCount <= 10 || courses.some((c) => c[3] === semesterCount)) return false;
+    delete semesterOrder[String(semesterCount)];
+    semesterCount--;
+    render();
+  });
 };
+window.addEventListener("storage", (event) => {
+  if (event.key !== planKey && event.key !== null) return;
+  const latest = storageRead(planKey);
+  if (latest !== currentRaw)
+    refreshFromStorage(latest, "Grade atualizada em outra aba.");
+});
 render();
+if (storageUnavailable) storageMessage("O navegador não permite salvar a grade.");
 }
