@@ -529,7 +529,7 @@ function render() {
     available = regular.filter((c) => state(c) === "available").length,
     pct = Math.min(100, Math.floor(countedHours * 10000 / config.totalMinimum) / 100);
   document.querySelector("#plan-warning").textContent = issues.length
-    ? `⚠ ${issues.length} pré-requisito${issues.length > 1 ? "s" : ""} fora de ordem.`
+    ? `⚠ ${issues.length} disciplina${issues.length > 1 ? "s" : ""} com pré-requisito fora de ordem.`
     : "";
   document.querySelector("#completed").innerHTML = `${n} <em>/ ${total}</em>`;
   document.querySelector("#hours").textContent = `${completedHours} h`;
@@ -538,6 +538,10 @@ function render() {
   document.querySelector("#available").textContent = available;
   document.querySelector("#fill").style.width = pct + "%";
   document.querySelector("#remove-semester").hidden = semesterCount <= 10;
+  document.querySelector("#add-semester").disabled = semesterCount >= 18;
+  document.querySelector("#semester-limit-warning").textContent = semesterCount > 15
+    ? "A matriz da UFC prevê até 15 semestres. Os extras servem só para simulação."
+    : "";
 }
 function flashPrereqs(course) {
   pendingPrereqs(course)

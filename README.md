@@ -1,6 +1,6 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará, Campus do Pici. Disponível para Engenharia de Computação e Engenharia de Produção (matriz 2023.1).
+Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação e Engenharia de Produção em Fortaleza.
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
