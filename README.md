@@ -10,4 +10,8 @@ Para incluir outro curso, adicione os dados em `js/curriculos.js` e cadastre-o e
 
 Fonte de Produção: [matriz de Engenharia de Produção 2023.1, UFC](https://producao.ufc.br/pt/graduacao/estrutura-curricular/).
 
+A divisão da carga horária fica em `js/cargas-horarias.js` na ordem `[aulas, laboratório/prática, extensão, EaD]`. Os IDs das optativas acompanham a posição no catálogo; não reordene os itens existentes, para não trocar optativas em planejamentos já salvos. A interface exibe horas, não créditos. Nas optativas sem uma divisão confirmada, exibe só o total.
+
+Fontes de Computação: [matriz 2024.1](https://engcomp.ufc.br/wp-content/uploads/2024/03/estrutura-curricular-2024.1.pdf) e [estrutura anterior](https://engcomp.ufc.br/wp-content/uploads/2020/11/estrutura-curricular-atualizada-nov2020.pdf) para optativas antigas marcadas como tal.
+
 Autor: Renan Lima

@@ -5,6 +5,8 @@
       name: "Engenharia de Computação",
       location: "Fortaleza",
       courses: computingCourses,
+      hoursById: computingHoursById,
+      hoursFromOlderMatrix: computingHoursFromOlderMatrix,
       optatives: computingOptatives,
       // Keep the original keys so existing plans open without migration.
       storagePrefix: "ecUfc",
@@ -15,6 +17,7 @@
       name: "Engenharia de Produção",
       location: "Fortaleza",
       courses: productionCourses,
+      hoursById: productionHoursById,
       optatives: productionOptatives,
       storagePrefix: "ufcPlanner:producao:2023.1:",
       freeHours: 128,

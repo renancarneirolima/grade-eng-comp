@@ -955,3 +955,21 @@ body { min-height: 100vh; background-repeat: no-repeat; }
   background: var(--blue); border-color: var(--blue); color: #fff;
 }
 .course-prompt-actions button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Breakdown of the total displayed on the card. */
+.hours-breakdown {
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.hours-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 11px;
+}
+.hours-breakdown > div + div { border-top: 1px solid var(--line); }
+.hours-breakdown dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.hours-unavailable { font-size: .875rem; color: var(--muted); }
