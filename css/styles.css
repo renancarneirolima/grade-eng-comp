@@ -935,3 +935,23 @@ main {
 }
 @media (prefers-reduced-motion: reduce) { .course-choice { transition: none; } }
 body { min-height: 100vh; background-repeat: no-repeat; }
+
+/* First-visit course choice */
+#course-prompt {
+  width: min(420px, calc(100% - 32px)); max-width: none; padding: 24px;
+  border: 1px solid var(--line); border-radius: 16px;
+  color: var(--ink); background: #fff; box-shadow: 0 18px 48px #0b1d4945;
+}
+#course-prompt::backdrop { background: #101b4388; }
+#course-prompt h2 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+.course-prompt-actions {
+  display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px;
+}
+.course-prompt-actions button {
+  min-width: 77px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+}
+.course-prompt-actions button[value="yes"] {
+  background: var(--blue); border-color: var(--blue); color: #fff;
+}
+.course-prompt-actions button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

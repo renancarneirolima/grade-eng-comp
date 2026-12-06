@@ -23,14 +23,17 @@
     },
   ];
   const preferenceKey = "ufcPlanner:preferredCourse";
+  const promptKey = "ufcPlanner:coursePrompt";
   const get = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const set = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  const startedCourseChoice = get(promptKey) !== null;
   let preferred = catalog.find((c) => c.id === get(preferenceKey));
   // Recognize returning Computação users even if they haven't used the new menu.
-  if (!preferred && get("ecUfcSemesterCount") !== null) preferred = catalog[0];
+  if (!preferred && !startedCourseChoice && get("ecUfcSemesterCount") !== null) preferred = catalog[0];
 
   function prefer(course) {
     preferred = course;
-    try { localStorage.setItem(preferenceKey, course.id); } catch {}
+    set(preferenceKey, course.id);
   }
   const selected = catalog.find((c) => c.id === new URLSearchParams(location.search).get("curso"));
   const home = document.querySelector("#course-home");
@@ -51,7 +54,6 @@
     const action = document.createElement("span");
     action.textContent = "Abrir grade →";
     link.append(title, action);
-    link.addEventListener("click", () => { if (!preferred) prefer(course); });
     return link;
   }
 
@@ -65,7 +67,6 @@
     );
     home.hidden = false;
   } else {
-    if (!preferred) prefer(selected);
     document.title = `Grade Interativa · ${selected.name} UFC`;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
     document.querySelector("#planner-title").textContent = `${selected.name} - Matriz Curricular`;
@@ -92,6 +93,29 @@
       pinnedLabel.tabIndex = -1;
     }
     planner.hidden = false;
+    const declinedKey = `${promptKey}:declined:${selected.id}`;
+    if (!preferred && get(declinedKey) === null) {
+      // Mark an unanswered first visit before rendering creates the old planner keys.
+      set(promptKey, "started");
+      const dialog = document.querySelector("#course-prompt");
+      document.querySelector("#course-prompt-title").textContent =
+        `Seu curso é ${selected.name}?`;
+      function answer(yes) {
+        if (yes) prefer(selected);
+        else set(declinedKey, "true");
+        relabel();
+      }
+      dialog.addEventListener("submit", (event) => answer(event.submitter?.value === "yes"));
+      dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        answer(false);
+        dialog.close("no");
+      });
+      dialog.addEventListener("close", () => {
+        (preferred === selected ? pinnedLabel : pinButton).focus();
+      }, { once: true });
+      dialog.showModal();
+    }
     initPlanner(selected);
   }
 })();
