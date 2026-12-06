@@ -1,20 +1,13 @@
-Grade Curricular — Engenharia de Computação UFC
+# Grade Interativa UFC
 
-Projeto de uma grade curricular interativa para o curso de Engenharia de Computação da Universidade Federal do Ceará (UFC).
-A aplicação tem como objetivo facilitar a visualização e o acompanhamento das disciplinas da graduação, organizando a estrutura curricular de maneira intuitiva.
+Planejador de disciplinas da Universidade Federal do Ceará, Campus do Pici. Disponível para Engenharia de Computação e Engenharia de Produção (matriz 2023.1).
 
-Tecnologias utilizadas: HTML5, CSS3 e JavaScript
+Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
-Funcionalidades:
-Visualização interativa da grade curricular.
-Organização das disciplinas do curso.
-Interface desenvolvida para facilitar a consulta da estrutura curricular.
+Preferência, disciplinas, horas e planejamento são salvos neste navegador. Os cursos usam chaves separadas; Computação mantém as chaves anteriores para preservar planos existentes.
 
-Como executar
+Para incluir outro curso, adicione os dados em `js/curriculos.js` e cadastre-o em `js/courses.js` com um identificador e prefixo de armazenamento próprios. As disciplinas seguem `[id, código, nome, semestre, créditos, horas, pré-requisitos, nota opcional]`. Componentes de contagem acumulada usam `"continuous"` no lugar do semestre. Optativas seguem `[nome, horas, código opcional, pré-requisitos opcionais, créditos opcionais]`.
 
-Clone este repositório.
-Abra o arquivo "index.html" no navegador.
+Fonte de Produção: [matriz de Engenharia de Produção 2023.1, UFC](https://producao.ufc.br/pt/graduacao/estrutura-curricular/).
 
-Autor
-
-Renan Lima
+Autor: Renan Lima

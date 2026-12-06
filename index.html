@@ -5,20 +5,43 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Grade curricular interativa de Engenharia de Computação da UFC, baseada no PPC."
+      content="Planejador curricular interativo da UFC. Explore as grades de Engenharia de Computação e Engenharia de Produção."
     />
-    <title>Grade Interativa · Engenharia de Computação UFC</title>
+    <title>Grade Interativa · UFC</title>
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2447'/%3E%3Cpath d='M18 18h28v28H18z' fill='none' stroke='%236de0c5' stroke-width='4'/%3E%3Cpath d='M25 25h14v14H25z' fill='%236de0c5'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=cursos-1" />
   </head>
   <body>
-    <header>
-      <p class="eyebrow">UFC · Fortaleza</p>
-      <h1>Engenharia de Computação - Matriz Curricular</h1>
+    <section id="course-home" hidden aria-labelledby="home-title">
+      <header class="home-banner">
+        <p class="eyebrow">UFC · Fortaleza · Campus do Pici</p>
+        <h1 id="home-title">Grade Interativa UFC</h1>
+        <p>Acompanhe suas disciplinas, confira os pré-requisitos e planeje seus semestres.</p>
+      </header>
+      <div class="course-picker">
+        <section id="current-course" hidden aria-labelledby="current-title">
+          <h2 id="current-title">Seu curso</h2>
+          <div id="current-card" class="course-choices"></div>
+        </section>
+        <section aria-labelledby="explore-title">
+          <h2 id="explore-title">Explore outros cursos</h2>
+          <div id="explore-cards" class="course-choices"></div>
+        </section>
+      </div>
+    </section>
+    <div id="planner" hidden>
+    <header id="planner-banner" class="planner-banner">
+      <nav class="course-nav" aria-label="Navegação de cursos">
+        <a href="index.html">‹ Todos os cursos</a>
+        <button id="pin-course" type="button">Definir como meu curso</button>
+        <span id="pinned-label" hidden>Seu curso</span>
+      </nav>
+      <p class="eyebrow" id="planner-eyebrow">UFC · Fortaleza</p>
+      <h1 id="planner-title"></h1>
     </header>
     <section class="toolbar">
       <div class="metrics">
@@ -74,6 +97,10 @@
       <button class="close" aria-label="Fechar detalhes" id="close">×</button>
       <div id="detail"></div>
     </aside>
-    <script src="js/app.js?v=reset-button-3" defer></script>
+    </div>
+    <noscript><p>Ative o JavaScript para abrir o planejador de cursos.</p></noscript>
+    <script src="js/curriculos.js?v=cursos-1" defer></script>
+    <script src="js/app.js?v=cursos-1" defer></script>
+    <script src="js/courses.js?v=cursos-1" defer></script>
   </body>
 </html>
