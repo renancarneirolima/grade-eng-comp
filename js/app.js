@@ -234,7 +234,7 @@ function courseButton(c) {
     (continuous ? " continuous" : "") +
     (issue ? " invalid-plan" : "");
   b.dataset.courseId = c[0];
-  b.innerHTML = `${c[1] ? `<span class="code">${c[1]}</span>` : ""}<span class="name">${escapeHTML(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : c[4] ? c[4] + " cr." : ""}</span><span class="tag">${progress}</span></span>`;
+  b.innerHTML = `<span class="name">${escapeHTML(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : c[4] ? c[4] + " cr." : ""}</span><span class="tag">${progress}</span></span>`;
   if (!continuous) {
     b.draggable = true;
     b.ondragstart = (e) => {
@@ -442,7 +442,7 @@ function open(c) {
       ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((p) => `<li>${escapeHTML(p[2])} ${done.has(p[0]) ? "✓" : ""}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `${c[1] ? `<div class="code">${c[1]}</div>` : ""}<h3>${escapeHTML(c[2])}</h3><p>${c[5]} horas${c[4] ? " · " + c[4] + " créditos" : ""}</p>${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${escapeHTML(c[2])}</h3><p>${c[5]} horas${c[4] ? " · " + c[4] + " créditos" : ""}</p>${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   document.querySelector("#panel").classList.add("open");
   document.querySelector("#toggle").onclick = () => {
     if (!can && !done.has(c[0])) {
@@ -535,11 +535,11 @@ function openOptatives() {
     .reduce((total, item) => total + item.hours, 0);
   document.querySelector("#detail").innerHTML =
     `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${escapeHTML(item.name)}</span><button data-remove-optative="${item.id}" aria-label="Remover ${escapeHTML(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" placeholder="Buscar optativa"><div class="optative-list">${optatives
-      .map(([name, hours, code, , credits], index) => {
+      .map(([name, hours, , , credits], index) => {
         const selected = selectedOptatives.some(
           (item) => item.id === `opt-${index}`,
         );
-        return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${code ? `${code} · ` : ""}${name}</span><small>${selected ? "adicionada" : `${hours} h · ${credits ?? creditLabel(hours)} cr.`}</small></button>`;
+        return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${escapeHTML(name)}</span><small>${selected ? "adicionada" : `${hours} h · ${credits ?? creditLabel(hours)} cr.`}</small></button>`;
       })
       .join("")}</div>`;
   document.querySelector("#panel").classList.add("open");
@@ -547,8 +547,8 @@ function openOptatives() {
   document.querySelector("#optative-search").oninput = (e) => {
     const query = normalizeSearch(e.target.value.trim());
     document.querySelectorAll(".optative-choice").forEach((button) => {
-      const [name, , code] = optatives[Number(button.dataset.index)];
-      button.hidden = !!query && !normalizeSearch(`${name} ${code || ""}`).includes(query);
+      const [name] = optatives[Number(button.dataset.index)];
+      button.hidden = !!query && !normalizeSearch(name).includes(query);
     });
   };
   document
