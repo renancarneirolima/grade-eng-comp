@@ -50,7 +50,7 @@ const defaultSemesters = Object.fromEntries(courses.map((c) => [c[0], c[3]]));
 const defaultSemesterOrder = courses
   .filter((c) => c[3] !== "continuous")
   .reduce((result, c) => (result[c[3]] ??= []).push(c[0]) && result, {});
-let selectedOptatives, byId, done, continuousHours, semesterCount, semesterOrder;
+let selectedOptatives, byId, done, continuousHours, semesterCount, semesterOrder, enrolled;
 let currentRaw = storageRead(planKey);
 let previewFadeIds = new Set();
 let pendingPrereqIds = new Set();
@@ -107,6 +107,9 @@ function loadPlan(raw) {
   semesterOrder = Object.fromEntries(Object.entries(objectOrEmpty(data.order))
     .map(([term, order]) => [term, arrayOrEmpty(order).map(savedId)]));
   done = new Set(arrayOrEmpty(data.done).map(savedId).filter((id) => ids.has(id)));
+  enrolled = new Set(arrayOrEmpty(data.enrolled).filter(
+    (id) => Object.values(config.enrolmentAlternatives ?? {}).includes(id),
+  ));
   continuousHours = Object.fromEntries(courses.filter((c) => c[3] === "continuous").map((c) => [
     c[0], Math.min(c[5], Math.max(0, Number(objectOrEmpty(data.hours)[c[0]]) || 0)),
   ]));
@@ -115,21 +118,42 @@ loadPlan(currentRaw);
 const termName = (t) => `${t}º semestre`;
 const prerequisiteGroups = (c) => c[6].map((group) => Array.isArray(group) ? group : [group]);
 const needsCourse = (course, id) => prerequisiteGroups(course).some((group) => group.includes(id));
-function validCompletion(id, path = new Set()) {
+function prerequisiteMet(course, id, path, includeThresholds) {
+  return (config.enrolmentAlternatives?.[course[0]] === id && enrolled.has(id))
+    || validCompletion(id, path, includeThresholds);
+}
+function validCompletion(id, path = new Set(), includeThresholds = true) {
   if (!done.has(id) || !byId[id] || path.has(id)) return false;
-  const nextPath = new Set([...path, id]);
-  return prerequisiteGroups(byId[id]).every((group) => group.some((req) => validCompletion(req, nextPath)));
+  const course = byId[id], nextPath = new Set([...path, id]);
+  return prerequisiteGroups(course).every((group) => group.some((req) => prerequisiteMet(course, req, nextPath, includeThresholds)))
+    && (!includeThresholds || !academicHoursMissing(course));
+}
+function academicHoursBefore(id) {
+  const valid = courses.filter((c) => c[0] !== id && validCompletion(c[0], new Set(), false));
+  const requiredHours = valid.filter((c) => baseCourseIds.has(c[0]) && c[3] !== "continuous")
+    .reduce((sum, c) => sum + c[5], 0);
+  const validIds = new Set(valid.map((c) => c[0]));
+  const electives = selectedOptatives.filter((item) => !item.historical && validIds.has(item.id));
+  const sumHours = (items) => items.reduce((sum, item) => sum + item.hours, 0);
+  const electiveHours = sumHours(electives.filter((item) => !item.free))
+    + Math.min(config.freeHours, sumHours(electives.filter((item) => item.free)));
+  return requiredHours + Math.min(config.electiveMinimum, electiveHours)
+    + Object.values(continuousHours).reduce((sum, hours) => sum + hours, 0);
+}
+function academicHoursMissing(course) {
+  const minimum = config.minimumBefore?.[course[0]];
+  return minimum ? Math.max(0, minimum - academicHoursBefore(course[0])) : 0;
 }
 function pendingPrereqs(c) {
   return prerequisiteGroups(c)
-    .filter((group) => !group.some((id) => validCompletion(id)))
+    .filter((group) => !group.some((id) => prerequisiteMet(c, id)))
     .flat();
 }
 function isHistorical(id) {
   return selectedOptatives.some((item) => item.id === id && item.historical);
 }
 function state(c) {
-  if (pendingPrereqs(c).length) return done.has(c[0]) ? "inconsistent" : "locked";
+  if (pendingPrereqs(c).length || academicHoursMissing(c)) return done.has(c[0]) ? "inconsistent" : "locked";
   return done.has(c[0]) ? "done" : "available";
 }
 function clearDependentPreview() {
@@ -200,7 +224,7 @@ function savePlan(change) {
     normalizeSemesterOrder();
     selectedOptatives.forEach((item) => { item.semester = byId[item.id]?.[3] ?? item.semester; });
     const next = JSON.stringify({
-      done: [...done], hours: continuousHours, optatives: selectedOptatives,
+      done: [...done], hours: continuousHours, optatives: selectedOptatives, enrolled: [...enrolled],
       count: semesterCount, order: semesterOrder,
       layout: Object.fromEntries(courses.filter((c) => c[3] !== "continuous").map((c) => [c[0], c[3]])),
     });
@@ -573,15 +597,33 @@ function open(c) {
     return;
   }
   const prereq = prerequisiteGroups(c);
+  const guidance = config.guidance?.[c[0]],
+    minimum = config.minimumBefore?.[c[0]],
+    alternate = config.enrolmentAlternatives?.[c[0]];
+  const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">Manual oficial</a>.</p>` : "";
+  const hoursSection = minimum ? `<p><strong>Horas registradas que contam:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
+  const enrolmentSection = alternate && !validCompletion(alternate)
+    ? `<p><label><input type="checkbox" id="stage-enrolled" ${enrolled.has(alternate) ? "checked" : ""}> Já estou matriculado em Estágio Supervisionado</label></p>` : "";
   const historical = isHistorical(c[0]);
   const inconsistent = state(c) === "inconsistent";
   const can = state(c) !== "locked",
     prereqSection = prereq.length
-      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => validCompletion(id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
+      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => prerequisiteMet(c, id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   document.querySelector("#panel").classList.add("open");
+  const enrollmentInput = document.querySelector("#stage-enrolled");
+  if (enrollmentInput) enrollmentInput.onchange = () => {
+    const checked = enrollmentInput.checked;
+    savePlan(() => {
+      if (checked) enrolled.add(alternate);
+      else enrolled.delete(alternate);
+      render();
+      open(c);
+      document.querySelector("#stage-enrolled")?.focus();
+    });
+  };
   document.querySelector("#toggle").onclick = () => {
     if (!can && !done.has(c[0])) {
       flashPrereqs(c);
@@ -726,6 +768,7 @@ const resetButton = document.querySelector("#reset");
 let resetConfirmationTimer = null;
 function restartGrade() {
   done.clear();
+  enrolled.clear();
   Object.keys(continuousHours).forEach((id) => delete continuousHours[id]);
   courses
     .filter((c) => !baseCourseIds.has(c[0]))

@@ -13,6 +13,13 @@
       storagePrefix: "ecUfc",
       totalMinimum: 3600,
       electiveMinimum: 512,
+      source: "https://engcomp.ufc.br/estrutura-curricular-2024-1/",
+      sourceNote: " A matriz prevê 3.600 h para integralização, incluindo 512 h de optativas.",
+      guidance: {
+        est: ["A matrícula exige aprovação em todas as obrigatórias dos seis primeiros semestres da matriz, além dos documentos e da orientação exigidos pela UFC.", "https://engcomp.ufc.br/wp-content/uploads/2024/03/manualestagio-engcomp2.pdf"],
+        pfc1: ["Planeje cursar Redação Científica junto com Projeto Final de Curso I.", "https://engcomp.ufc.br/wp-content/uploads/2024/03/manual-de-projeto-final-de-curso-pfc-engenharia-de-computacao.pdf"],
+        pfc2: ["Além de Projeto Final de Curso I, a matrícula passa pela Coordenação e requer plano de trabalho, aceite da orientação e autorização da chefia do departamento.", "https://engcomp.ufc.br/wp-content/uploads/2024/03/manual-de-projeto-final-de-curso-pfc-engenharia-de-computacao.pdf#page=2"],
+      },
       freeHours: 128,
     },
     {
@@ -26,6 +33,11 @@
       storagePrefix: "ufcPlanner:producao:2023.1:",
       totalMinimum: 3696,
       electiveMinimum: 320,
+      minimumBefore: { TK0277: 2700 },
+      enrolmentAlternatives: { TK0277: "TK0238" },
+      guidance: {
+        TK0277: ["A matrícula exige 2.700 h concluídas, Projeto de Graduação concluído e Estágio Supervisionado concluído ou com matrícula ativa. A grade não consulta o SIGAA.", "https://producao.ufc.br/wp-content/uploads/2025/04/manual-tcc-depro-2025-versAo-final.pdf#page=2"],
+      },
       freeHours: 128,
       source: "https://producao.ufc.br/pt/graduacao/estrutura-curricular/",
       sourceNote: " A matriz prevê 3.696 h para integralização, incluindo 320 h de optativas.",

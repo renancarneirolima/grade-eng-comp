@@ -78,7 +78,7 @@ const computingCourses = [
     10,
     0,
     160,
-    ["bd", "robot", "ia", "pdi", "hidro", "adm"],
+    ["calc1", "fis1", "qui", "prog", "intro", "graf", "calc2", "alg", "fis2", "expfis", "fmc", "poo", "calc3", "ed", "eletro", "dig", "circ", "pi1", "aa", "stat", "sinais", "micro", "celet", "pi2", "num", "amb", "redes", "es1", "controle", "so", "bd", "robot", "ia", "pdi", "hidro", "adm"],
   ],
   ["pfc2", "", "Projeto Final de Curso II", 10, 4, 64, ["pfc1"]],
   [
