@@ -514,20 +514,18 @@ function render() {
   const issues = courses.filter(hasOrderIssue),
     regular = courses.filter((c) => c[3] !== "continuous" && !isHistorical(c[0])),
     continuous = courses.filter((c) => c[3] === "continuous"),
-    n = regular.filter((c) => validCompletion(c[0])).length,
+    validRegular = regular.filter((c) => validCompletion(c[0])),
+    n = validRegular.length,
     total = regular.length,
     recordedContinuous = continuous.reduce((sum, c) => sum + (continuousHours[c[0]] || 0), 0),
-    requiredDone = regular.filter((c) => baseCourseIds.has(c[0]) && done.has(c[0]))
-      .reduce((sum, c) => sum + c[5], 0),
-    electiveDone = selectedOptatives.filter((item) => !item.historical && done.has(item.id)),
-    freeDone = electiveDone.filter((item) => item.free).reduce((sum, item) => sum + item.hours, 0),
-    listedDone = electiveDone.filter((item) => !item.free).reduce((sum, item) => sum + item.hours, 0),
-    completedHours = requiredDone + recordedContinuous + freeDone + listedDone,
-    validElectives = electiveDone.filter((item) => validCompletion(item.id)),
+    validRegularIds = new Set(validRegular.map((c) => c[0])),
+    validElectives = selectedOptatives.filter((item) => validRegularIds.has(item.id)),
     validFree = validElectives.filter((item) => item.free).reduce((sum, item) => sum + item.hours, 0),
     validListed = validElectives.filter((item) => !item.free).reduce((sum, item) => sum + item.hours, 0),
-    eligibleRequired = regular.filter((c) => baseCourseIds.has(c[0]) && validCompletion(c[0]))
+    eligibleRequired = validRegular.filter((c) => baseCourseIds.has(c[0]))
       .reduce((sum, c) => sum + c[5], 0),
+    // The displayed load includes valid hours; only curricular progress applies elective caps.
+    completedHours = eligibleRequired + recordedContinuous + validFree + validListed,
     countedHours = eligibleRequired + recordedContinuous
       + Math.min(config.electiveMinimum, validListed + Math.min(config.freeHours, validFree)),
     available = regular.filter((c) => state(c) === "available").length,

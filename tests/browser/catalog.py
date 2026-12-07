@@ -20,7 +20,8 @@ with sync_playwright() as p:
  expect(pg.locator('[data-semester="12"] .course')).to_have_count(2)
  expect(pg.locator('[data-semester="12"] .course').nth(0)).to_have_attribute('data-course-id','opt-2')
  expect(card('opt-TI0155')).to_have_class(re.compile(r'\binconsistent\b'))
- expect(pg.locator('#hours')).to_have_text('128 h')
+ # Só Programação conta: a optativa migrada ainda tem pré-requisito pendente.
+ expect(pg.locator('#hours')).to_have_text('64 h')
  card('opt-2').click()
  expect(pg.locator('#detail')).to_contain_text('catálogo anterior')
  pg.locator('#close').click()
