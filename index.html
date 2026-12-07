@@ -13,7 +13,7 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2447'/%3E%3Cpath d='M18 18h28v28H18z' fill='none' stroke='%236de0c5' stroke-width='4'/%3E%3Cpath d='M25 25h14v14H25z' fill='%236de0c5'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="css/styles.css?v=mecanica-1" />
+    <link rel="stylesheet" href="css/styles.css?v=course-search-1" />
   </head>
   <body>
     <section id="course-home" hidden aria-labelledby="home-title">
@@ -28,7 +28,18 @@
           <div id="current-card" class="course-choices"></div>
         </section>
         <section aria-labelledby="explore-title">
-          <h2 id="explore-title">Explore outros cursos</h2>
+          <div class="explore-heading">
+            <h2 id="explore-title">Explore mais cursos</h2>
+            <button type="button" id="course-search-toggle" class="course-search-toggle" aria-expanded="false" aria-controls="course-search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+              <span>Pesquisar curso</span>
+            </button>
+          </div>
+          <div id="course-search" class="course-search" role="search" aria-label="Busca de cursos" hidden>
+            <label for="course-search-input">Nome do curso ou cidade</label>
+            <input id="course-search-input" type="search" placeholder="Ex.: Mecânica ou Fortaleza" autocomplete="off" spellcheck="false" aria-controls="explore-cards" />
+            <p id="course-search-status" role="status"></p>
+          </div>
           <div id="explore-cards" class="course-choices"></div>
         </section>
       </div>
@@ -108,6 +119,6 @@
     <script src="js/cargas-horarias.js?v=catalog-1" defer></script>
     <script src="js/mecanica.js?v=1" defer></script>
     <script src="js/app.js?v=valid-hours-1" defer></script>
-    <script src="js/courses.js?v=mecanica-1" defer></script>
+    <script src="js/courses.js?v=course-search-1" defer></script>
   </body>
 </html>

@@ -2,7 +2,7 @@
 
 Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção e Engenharia Mecânica em Fortaleza.
 
-Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
+Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar por nome ou cidade, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 

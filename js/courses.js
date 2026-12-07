@@ -95,9 +95,59 @@
       document.querySelector("#current-course").hidden = false;
       document.querySelector("#current-card").append(card(preferred));
     }
-    document.querySelector("#explore-cards").append(
-      ...catalog.filter((c) => c !== preferred).map(card),
-    );
+    const explore = document.querySelector("#explore-cards");
+    const toggle = document.querySelector("#course-search-toggle");
+    const search = document.querySelector("#course-search");
+    const input = document.querySelector("#course-search-input");
+    const status = document.querySelector("#course-search-status");
+    const normalize = (value) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const searchText = (course) => normalize([course.name, course.location].filter(Boolean).join(" "));
+    const entries = catalog.filter((course) => course !== preferred).map((course) => ({
+      link: card(course),
+      text: searchText(course),
+    }));
+    const preferredText = preferred ? searchText(preferred) : "";
+    explore.append(...entries.map(({ link }) => link));
+
+    function filterCourses() {
+      const tokens = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
+      const matches = (text) => tokens.every((token) => text.includes(token));
+      let count = 0;
+      for (const { link, text } of entries) {
+        link.hidden = !matches(text);
+        if (!link.hidden) count++;
+      }
+      if (!tokens.length) {
+        status.textContent = "";
+      } else {
+        const preferredMatches = preferred && matches(preferredText);
+        const result = count === 1 ? "1 curso encontrado." : `${count} cursos encontrados.`;
+        status.textContent = preferredMatches
+          ? (count ? `${result} Seu curso aparece acima.` : "Seu curso corresponde à busca e aparece acima.")
+          : (count ? result : "Nenhum curso encontrado. Tente outro nome ou cidade.");
+      }
+    }
+
+    function setSearchOpen(open) {
+      search.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.querySelector("span").textContent = open ? "Fechar busca" : "Pesquisar curso";
+      if (open) input.focus();
+      else {
+        input.value = "";
+        filterCourses();
+        toggle.focus();
+      }
+    }
+    toggle.addEventListener("click", () => setSearchOpen(search.hidden));
+    input.addEventListener("input", filterCourses);
+    input.addEventListener("search", filterCourses);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setSearchOpen(false);
+      }
+    });
     home.hidden = false;
   } else {
     document.title = `Grade Interativa · ${selected.name} UFC`;

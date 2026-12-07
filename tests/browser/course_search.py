@@ -1,0 +1,60 @@
+from browser_support import BASE, chromium_options
+from playwright.sync_api import expect, sync_playwright
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(**chromium_options())
+    for width in (320, 390, 800, 801, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width <= 800)
+        page.goto(BASE + "/")
+        title = page.get_by_role("heading", name="Explore mais cursos")
+        toggle = page.get_by_role("button", name="Pesquisar curso", exact=True)
+        search = page.get_by_role("searchbox")
+        results = page.locator("#explore-cards .course-choice:visible")
+        expect(results).to_have_count(3)
+        expect(search).to_be_hidden()
+        a, b = title.bounding_box(), toggle.bounding_box()
+        if width <= 800:
+            assert b["y"] >= a["y"] + a["height"], (width, a, b)
+            assert abs(a["x"] - b["x"]) < 2, (width, a, b)
+        else:
+            assert b["x"] > a["x"] + a["width"], (width, a, b)
+            assert b["y"] < a["y"] + a["height"] and a["y"] < b["y"] + b["height"], (width, a, b)
+        assert page.evaluate("document.documentElement.scrollWidth") == width
+
+        toggle.click()
+        expect(search).to_be_focused()
+        expect(page.locator("#course-search-toggle")).to_have_attribute("aria-expanded", "true")
+        search.fill("  MECANICA   Fortaleza ")
+        expect(results).to_have_count(1)
+        expect(results.first).to_contain_text("Engenharia Mecânica")
+        search.fill("producao")
+        expect(results.first).to_contain_text("Engenharia de Produção")
+        search.fill("Fortaleza")
+        expect(results).to_have_count(3)
+        search.fill("sem resultado")
+        expect(results).to_have_count(0)
+        expect(page.locator("#course-search-status")).to_contain_text("Nenhum curso encontrado")
+        search.press("Escape")
+        expect(toggle).to_be_focused()
+        expect(search).to_be_hidden()
+        expect(results).to_have_count(3)
+        page.close()
+        print(f"OK: botão e busca por curso/cidade em {width}px")
+
+    page = browser.new_page(viewport={"width": 390, "height": 900})
+    page.add_init_script('localStorage.setItem("ufcPlanner:preferredCourse", "mecanica")')
+    page.goto(BASE + "/")
+    pinned = page.locator("#current-card .course-choice")
+    expect(pinned).to_contain_text("Engenharia Mecânica")
+    page.get_by_role("button", name="Pesquisar curso").click()
+    search = page.get_by_role("searchbox")
+    search.fill("mecanica")
+    expect(pinned).to_be_visible()
+    expect(page.locator("#explore-cards .course-choice:visible")).to_have_count(0)
+    expect(page.locator("#course-search-status")).to_contain_text("Seu curso corresponde")
+    search.fill("producao")
+    expect(pinned).to_be_visible()
+    page.locator("#explore-cards .course-choice:visible").click()
+    expect(page.locator("#planner-title")).to_have_text("Engenharia de Produção")
+    print("OK: curso favorito visível e navegação pelo resultado")

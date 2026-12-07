@@ -913,6 +913,28 @@ main {
 .course-picker section + section { margin-top: 31px; }
 .course-picker h2 { margin: 0 0 13px; color: var(--indigo); font-size: 1.15rem; letter-spacing: -.025em; }
 .course-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.explore-heading {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 13px;
+}
+.explore-heading h2 { margin: 0; }
+.course-search-toggle {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  padding: 7px 12px; color: var(--blue);
+}
+.course-search { display: grid; gap: 6px; max-width: 430px; margin: 0 0 14px; }
+.course-search label { color: var(--ink); font-size: .86rem; font-weight: 700; }
+.course-search input {
+  box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 11px;
+  border: 1px solid #aebdd0; border-radius: 8px; background: #fff;
+  color: var(--ink); font: inherit;
+}
+.course-search input:focus-visible, .course-search-toggle:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 3px;
+}
+#course-search-status { margin: 0; color: var(--muted); font-size: .87rem; }
+@media (max-width: 800px) {
+  .explore-heading { flex-direction: column; align-items: flex-start; }
+}
 [data-theme="computacao"] {
   --banner-image: url("../assets/computacao.svg");
   --banner-color: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
