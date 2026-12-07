@@ -3,7 +3,7 @@ import json
 from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as p:
  b=p.chromium.launch(**chromium_options())
- for course,prefix,dataset,minimum,reg in [('computacao','ecUfc','computingCourses',512,42),('producao','ufcPlanner:producao:2023.1:','productionCourses',320,51)]:
+ for course,prefix,dataset,minimum,reg in [('computacao','ecUfc','computingCourses',512,42),('producao','ufcPlanner:producao:2023.1:','productionCourses',320,51),('mecanica','ufcPlanner:mecanica:2024.1:','mechanicalCourses',256,52)]:
   pg=b.new_page(); pg.add_init_script(f'localStorage.setItem("ufcPlanner:preferredCourse","{course}")'); pg.goto(f'{BASE}/?curso={course}')
   rows=pg.evaluate(dataset)
   base={'done':[c[0] for c in rows if c[3]!='continuous'],'hours':{c[0]:1 for c in rows if c[3]=='continuous'}}
@@ -18,7 +18,7 @@ with sync_playwright() as p:
   assert not pg.locator('#percent').inner_text().startswith('100')
   seed([opt('free-old',512,True)],True)
   assert not pg.locator('#percent').inner_text().startswith('100')
-  catalog=pg.evaluate("computingOptatives" if course=="computacao" else "productionOptatives")
+  catalog=pg.evaluate(dataset.replace("Courses", "Optatives"))
   required=set(base["done"])
   listed=[opt("opt-"+c[2],c[1],False) for c in catalog
           if c[1]==64 and all(id in required for id in c[3])][:(minimum-128)//64]

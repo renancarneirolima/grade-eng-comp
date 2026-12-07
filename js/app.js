@@ -577,7 +577,7 @@ function hoursDetails(id, total) {
     est: "Estágio", TK0238: "Estágio",
     ac: "Atividades complementares", ZZ002: "Atividades complementares",
   };
-  const labels = ["Aulas", practicalLabels[id] ?? "Laboratório", "Extensão", "EaD"];
+  const labels = ["Aulas", config.practicalLabels?.[id] ?? practicalLabels[id] ?? "Laboratório", "Extensão", "EaD"];
   return totalLine + `<dl class="hours-breakdown">${values
     .map((hours, i) => hours > 0 ? `<div><dt>${labels[i]}</dt><dd>${hours} h</dd></div>` : "")
     .join("")}</dl>` + (config.hoursFromOlderMatrix?.includes(id)

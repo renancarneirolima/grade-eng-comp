@@ -40,6 +40,20 @@
       freeHours: 128,
       source: "https://producao.ufc.br/pt/graduacao/estrutura-curricular/",
     },
+    {
+      id: "mecanica",
+      name: "Engenharia Mecânica",
+      location: "Fortaleza",
+      courses: mechanicalCourses,
+      hoursById: mechanicalHoursById,
+      practicalLabels: { pfc1: "Prática", pfc2: "Prática" },
+      optatives: mechanicalOptatives,
+      storagePrefix: "ufcPlanner:mecanica:2024.1:",
+      totalMinimum: 3600,
+      electiveMinimum: 256,
+      freeHours: 128,
+      source: "https://mecanica.ufc.br/wp-content/uploads/2023/12/ppc-2024.pdf#page=51",
+    },
   ];
   const preferenceKey = "ufcPlanner:preferredCourse";
   const promptKey = "ufcPlanner:coursePrompt";

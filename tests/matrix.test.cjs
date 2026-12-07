@@ -4,15 +4,15 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
-  [computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
-  [productionCourses, productionOptatives, productionHoursById, 3376, 25, 1120],
+  ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
+  ["Produção", productionCourses, productionOptatives, productionHoursById, 3376, 25, 1120],
+  ["Mecânica", mechanicalCourses, mechanicalOptatives, mechanicalHoursById, 3344, 32, 2016],
 ]`);
 
-for (const [index, [required, elective, breakdown, requiredHours, electiveCount, electiveHours]] of matrices.entries()) {
-  const name = index === 0 ? "Computação" : "Produção";
+for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
   test(`${name}: totais e detalhamento da carga horária`, () => {
     assert.equal(required.reduce((sum, row) => sum + row[5], 0), requiredHours);
     assert.equal(elective.length, electiveCount);
@@ -44,3 +44,21 @@ for (const [index, [required, elective, breakdown, requiredHours, electiveCount,
     for (const id of graph.keys()) visit(id);
   });
 }
+
+
+test("Mecânica: extensão, etapas acadêmicas e equivalências do PPC", () => {
+  const [, courses, electives, hours] = matrices[2];
+  const rows = new Map(courses.map((row) => [row[0], row]));
+  const list = new Map(electives.map((row) => [row[2], row]));
+  assert.equal(courses.filter((row) => row[3] !== "continuous").length, 52);
+  assert.equal(courses.filter((row) => row[3] !== "continuous").reduce((sum, row) => sum + hours[row[0]][2], 0), 280);
+  assert.equal(rows.get("ac")[5], 64);
+  assert.equal(rows.get("ucee")[5], 80);
+  assert.equal(rows.get("ac")[5] + rows.get("ucee")[5] + 3200 + 256, 3600);
+  const plain = (value) => JSON.parse(JSON.stringify(value));
+  assert.deepEqual(plain(rows.get("est")[6]), ["solidos2", "calor2", "fundicao"]);
+  assert.deepEqual(plain(rows.get("pfc1")[6]), ["solidos2", "calor2", "fundicao"]);
+  assert.deepEqual(plain(rows.get("pfc2")[6]), ["pfc1"]);
+  assert.deepEqual(plain(list.get("fluidos2")[3]), ["fluidos1", "calc3"]);
+  assert.deepEqual(plain(list.get("tribologia")[3]), ["qui", "estatica"]);
+});
