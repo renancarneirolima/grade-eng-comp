@@ -958,7 +958,7 @@ main {
   .explore-heading { flex-direction: column; align-items: flex-start; }
 }
 [data-theme="computacao"] {
-  --banner-image: url("../assets/computacao.svg");
+  --banner-image: url("../assets/computacao.svg?v=notebook-1");
   --banner-color: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
 }
 [data-theme="producao"] {
