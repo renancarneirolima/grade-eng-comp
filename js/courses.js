@@ -177,7 +177,6 @@
     document.title = `Grade Interativa · ${selected.name} UFC`;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
     document.querySelector("#planner-title").textContent = selected.name;
-    document.querySelector("#planner-eyebrow").textContent = selected.location ? `UFC · ${selected.location}` : "UFC";
     if (selected.source) {
       const source = document.createElement("a");
       source.href = selected.source;
