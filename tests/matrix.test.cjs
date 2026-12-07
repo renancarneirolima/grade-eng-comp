@@ -4,12 +4,13 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
   ["Produção", productionCourses, productionOptatives, productionHoursById, 3376, 25, 1120],
   ["Mecânica", mechanicalCourses, mechanicalOptatives, mechanicalHoursById, 3344, 32, 2016],
+  ["Elétrica", electricalCourses, electricalOptatives, electricalHoursById, 3212, 40, 2448],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -61,4 +62,24 @@ test("Mecânica: extensão, etapas acadêmicas e equivalências do PPC", () => {
   assert.deepEqual(plain(rows.get("pfc2")[6]), ["pfc1"]);
   assert.deepEqual(plain(list.get("fluidos2")[3]), ["fluidos1", "calc3"]);
   assert.deepEqual(plain(list.get("tribologia")[3]), ["qui", "estatica"]);
+});
+
+test("Elétrica: total oficial, correquisitos e horas de extensão", () => {
+  const [, required, elective, hours] = matrices[3];
+  const [, coreqs] = runInNewContext(source + "\n[electricalCourses,electricalCorequisites]");
+  const byId = new Map(required.map(c => [c[0], c]));
+  const regular = required.filter(c => c[3] !== "continuous");
+  assert.equal(regular.length, 52);
+  assert.equal(regular.reduce((sum,c) => sum + hours[c[0]][2], 0), 80);
+  assert.equal(elective.reduce((sum,c) => sum + hours[`opt-${c[2]}`][2], 0), 88);
+  assert.equal(byId.get("ucee")[5], 300);
+  assert.equal(byId.get("ac")[5], 64);
+  assert.equal(regular.reduce((sum,c) => sum + c[5], 0) + 300 + 64 + 576, 3788);
+  assert.equal(Object.keys(coreqs).length, 10);
+  for (const [lab, subjects] of Object.entries(coreqs)) {
+    for (const id of subjects) {
+      assert.equal(byId.get(lab)[3], byId.get(id)[3], lab);
+      assert.ok(!byId.get(lab)[6].includes(id), lab);
+    }
+  }
 });

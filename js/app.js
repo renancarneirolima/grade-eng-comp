@@ -150,6 +150,9 @@ function pendingPrereqs(c) {
     .filter((group) => !group.some((id) => prerequisiteMet(c, id)))
     .flat();
 }
+function electiveRequirementsUnknown(id) {
+  return Boolean(config.electiveNotice && optativeById.has(id));
+}
 function isHistorical(id) {
   return selectedOptatives.some((item) => item.id === id && item.historical);
 }
@@ -190,8 +193,11 @@ function previewPendingPrereqs(course) {
     card.classList.toggle("pending-prereq", pendingPrereqIds.has(card.dataset.courseId));
   });
 }
-function hasOrderIssue(c) {
-  return c[3] !== "continuous" && prerequisiteGroups(c).some((group) => group.every((id) => byId[id]?.[3] >= c[3]));
+function orderIssue(c) {
+  if (c[3] === "continuous") return "";
+  if (prerequisiteGroups(c).some((group) => group.every((id) => byId[id]?.[3] >= c[3]))) return "pré-requisito";
+  if (config.corequisites?.[c[0]]?.some((id) => byId[id]?.[3] > c[3])) return "correquisito";
+  return "";
 }
 function normalizeSemesterOrder() {
   for (let t = 1; t <= semesterCount; t++) {
@@ -353,7 +359,7 @@ function touchDropTarget(touch) {
 function courseButton(c) {
   const continuous = c[3] === "continuous",
     s = state(c),
-    issue = hasOrderIssue(c),
+    issue = orderIssue(c),
     b = document.createElement("button"),
     progress = continuous
       ? `${continuousHours[c[0]] || 0}/${c[5]} h`
@@ -365,7 +371,7 @@ function courseButton(c) {
           ? "bloqueada"
           : s === "inconsistent"
             ? "conclusão com pendência"
-            : "disponível";
+            : electiveRequirementsUnknown(c[0]) ? "requisitos a conferir" : "disponível";
   b.className =
     "course " +
     s +
@@ -373,7 +379,7 @@ function courseButton(c) {
     (issue ? " invalid-plan" : "") +
     (pendingPrereqIds.has(c[0]) ? " pending-prereq" : "");
   b.dataset.courseId = c[0];
-  b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? '<span class="order-warning">⚠ pré-requisito fora de ordem</span>' : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
+  b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? `<span class="order-warning">⚠ ${issue} fora de ordem</span>` : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
   if (!continuous) {
     b.draggable = true;
     b.ondragstart = (e) => {
@@ -511,7 +517,7 @@ function render() {
     .forEach((c) =>
       parallel.querySelector(".parallel-cards").append(courseButton(c)),
     );
-  const issues = courses.filter(hasOrderIssue),
+  const issues = courses.filter(orderIssue),
     regular = courses.filter((c) => c[3] !== "continuous" && !isHistorical(c[0])),
     continuous = courses.filter((c) => c[3] === "continuous"),
     validRegular = regular.filter((c) => validCompletion(c[0])),
@@ -526,12 +532,23 @@ function render() {
       .reduce((sum, c) => sum + c[5], 0),
     // The displayed load includes valid hours; only curricular progress applies elective caps.
     completedHours = eligibleRequired + recordedContinuous + validFree + validListed,
-    countedHours = eligibleRequired + recordedContinuous
-      + Math.min(config.electiveMinimum, validListed + Math.min(config.freeHours, validFree)),
-    available = regular.filter((c) => state(c) === "available").length,
+    // For courses with a separate extension target, a listed elective's
+    // extension hours cannot also fulfill its ordinary elective workload.
+    electiveExtension = config.electiveExtension
+      ? validElectives.filter((item) => !item.free)
+          .reduce((sum, item) => sum + (config.hoursById[item.id]?.[2] ?? 0), 0)
+      : 0,
+    extensionTarget = config.electiveExtension?.continuousId,
+    extensionContribution = extensionTarget
+      ? Math.min(electiveExtension, config.electiveExtension.maximum,
+          Math.max(0, byId[extensionTarget][5] - (continuousHours[extensionTarget] || 0)))
+      : 0,
+    countedHours = eligibleRequired + recordedContinuous + extensionContribution
+      + Math.min(config.electiveMinimum, validListed - electiveExtension + Math.min(config.freeHours, validFree)),
+    available = regular.filter((c) => state(c) === "available" && !electiveRequirementsUnknown(c[0])).length,
     pct = Math.min(100, Math.floor(countedHours * 10000 / config.totalMinimum) / 100);
   document.querySelector("#plan-warning").textContent = issues.length
-    ? `⚠ ${issues.length} disciplina${issues.length > 1 ? "s" : ""} com pré-requisito fora de ordem.`
+    ? `⚠ ${issues.length} disciplina${issues.length > 1 ? "s" : ""} com ${issues.some((c) => orderIssue(c) === "correquisito") ? "requisito" : "pré-requisito"} fora de ordem.`
     : "";
   document.querySelector("#completed").innerHTML = `${n} <em>/ ${total}</em>`;
   document.querySelector("#hours").textContent = `${completedHours} h`;
@@ -604,8 +621,11 @@ function open(c) {
   previewPendingPrereqs(c);
   if (c[3] === "continuous") {
     const current = continuousHours[c[0]] || 0;
+    const extensionNote = config.electiveExtension?.continuousId === c[0]
+      ? `<p>Registre apenas horas de ações de extensão. Horas de extensão das optativas concluídas entram separadamente no progresso (até ${config.electiveExtension.maximum} h), sem duplicação.</p>`
+      : "";
     document.querySelector("#detail").innerHTML =
-      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}<div class="hour-entry"><label for="hours-input">Horas já concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
+      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${extensionNote}<div class="hour-entry"><label for="hours-input">Horas já concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
     focusPanelHeading();
     document.querySelector("#save-hours").onclick = () => {
       const value = Math.max(
@@ -624,6 +644,10 @@ function open(c) {
     return;
   }
   const prereq = prerequisiteGroups(c);
+  const coreq = config.corequisites?.[c[0]] ?? [];
+  const coreqSection = coreq.length
+    ? `<p><strong>Correquisitos</strong></p><ul>${coreq.map((id) => `<li>${displayCourseName(byId[id][2])}</li>`).join("")}</ul><p>Planeje cursar junto ou após concluir o correquisito. O planejador não confirma matrículas.</p>`
+    : "";
   const guidance = config.guidance?.[c[0]],
     minimum = config.minimumBefore?.[c[0]],
     alternate = config.enrolmentAlternatives?.[c[0]];
@@ -639,7 +663,7 @@ function open(c) {
       ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => prerequisiteMet(c, id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${coreqSection}${electiveRequirementsUnknown(c[0]) ? `<p>${config.electiveNotice}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   focusPanelHeading();
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
@@ -698,7 +722,7 @@ function semesterOptions(current = 0) {
 }
 function placeOptative(choice, warning = "") {
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${electiveRequirementsUnknown(choice.id) ? `<p>${config.electiveNotice}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
   focusPanelHeading();
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value);
@@ -775,7 +799,7 @@ function openOptatives() {
   previewPendingPrereqs();
   const freeHours = usedFreeHours();
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3><button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>Optativas</h3>${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}<button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(({ id, name, hours }, index) => {
         const selected = selectedOptatives.some((item) => item.id === id);
         return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;

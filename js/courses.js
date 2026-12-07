@@ -54,6 +54,23 @@
       freeHours: 128,
       source: "https://mecanica.ufc.br/wp-content/uploads/2023/12/ppc-2024.pdf#page=51",
     },
+    {
+      id: "eletrica",
+      name: "Engenharia Elétrica",
+      location: "Fortaleza",
+      courses: electricalCourses,
+      hoursById: electricalHoursById,
+      optatives: electricalOptatives,
+      corequisites: electricalCorequisites,
+      storagePrefix: "ufcPlanner:eletrica:2023.1:",
+      totalMinimum: 3788,
+      electiveMinimum: 576,
+      freeHours: 192,
+      electiveExtension: { continuousId: "ucee", maximum: 88 },
+      practicalLabels: { tcc: "Prática" },
+      source: "https://ccee.ufc.br/pt/ppc-do-curso/",
+      electiveNotice: "O catálogo mostra as horas oficiais. Os pré-requisitos e a oferta das optativas devem ser confirmados no SIGAA.",
+    },
   ];
   const preferenceKey = "ufcPlanner:preferredCourse";
   const promptKey = "ufcPlanner:coursePrompt";

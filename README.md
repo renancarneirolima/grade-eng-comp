@@ -1,6 +1,6 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção e Engenharia Mecânica em Fortaleza.
+Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica e Engenharia Elétrica em Fortaleza.
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
@@ -15,6 +15,8 @@ A divisão da carga horária fica em `js/cargas-horarias.js` na ordem `[aulas, l
 Fontes de Computação: [matriz 2024.1](https://engcomp.ufc.br/wp-content/uploads/2024/03/estrutura-curricular-2024.1.pdf) e [estrutura anterior](https://engcomp.ufc.br/wp-content/uploads/2020/11/estrutura-curricular-atualizada-nov2020.pdf) para optativas antigas marcadas como tal.
 
 Fonte de Mecânica: [PPC oficial da UFC, Quadros VII, X e XI](https://mecanica.ufc.br/wp-content/uploads/2023/12/ppc-2024.pdf#page=51). O mínimo de 3.600 h inclui 3.200 h das disciplinas, estágio e PFC, 64 h de atividades complementares, 80 h na Unidade Curricular Especial de Extensão e 256 h de optativas (até 128 h livres). As 280 h de extensão que fazem parte das disciplinas já estão incluídas na carga delas. Para atividades complementares, foi usado o total de 64 h confirmado no Quadro XI e na seção 4.8, em vez das 80 h da coluna de prática no Quadro X.
+
+Fonte de Elétrica: [PPC vigente de Fortaleza](https://ccee.ufc.br/pt/ppc-do-curso/) e [catálogo do SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657475&lc=pt_BR). Das 3.788 h, são 2.848 h de disciplinas obrigatórias, estágio e TCC (já com 80 h de extensão), 64 h complementares, 576 h de optativas (até 192 h livres) e 300 h restantes de extensão. O planejador separa a extensão das optativas de sua carga letiva, sem contar as mesmas horas duas vezes. Os correquisitos das obrigatórias aparecem separadamente; confirme no SIGAA os requisitos e a oferta das optativas.
 
 Autor: Renan Lima
 

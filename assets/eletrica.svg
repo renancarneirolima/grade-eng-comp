@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="390" viewBox="0 0 1060 390" fill="none">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" stroke="#b8cadd" stroke-opacity=".15"/></pattern>
+    <linearGradient id="fade"><stop stop-color="black"/><stop offset=".42" stop-color="#aaa"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="mask"><rect width="1060" height="390" fill="url(#fade)"/></mask>
+    <linearGradient id="wave"><stop stop-color="#fbbf64" stop-opacity="0"/><stop offset=".5" stop-color="#ffd48b"/><stop offset="1" stop-color="#ffc263" stop-opacity=".65"/></linearGradient>
+    <g id="tower" stroke="#d2dbe6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-67 147-19 15-8-77 0-112 8-77 19 15 67 147m-120 0h106M-61 132h122M-41 77h82M-27 38h54M-19 15h38M-11-42h22M-8-77h16" stroke-width="2.3"/>
+      <path d="M-58 123 41 77-27 38 19 15-11-42 8-77m50 200-99-46 68-39-46-23 30-57-19-35" stroke-width="1.3" stroke-opacity=".83"/>
+      <path d="M-12-53h-66l38-20 31-1m21 21h66L40-73l-31-1M-17-12h-77l44-20 37-1m30 21h77L50-32l-37-1m-63 21v15m128-56v12m-156-12v12m128 29v15m-144-15v15m188-15v15" stroke-width="1.7"/>
+    </g>
+  </defs>
+  <g mask="url(#mask)">
+    <rect width="1060" height="390" fill="url(#grid)"/>
+    <g stroke="#bdcbd8" stroke-opacity=".34" stroke-width="1.4">
+      <path d="M462 277V95m-4 4 4-4 4 4M439 192h611M431 111h610M431 268h610" stroke-dasharray="5 8"/>
+      <path d="M520 192q76 82 189-107m-202 149q89 47 184-104m150-42q75 47 143 39m-138-10q78 46 130 33"/>
+      <circle cx="462" cy="192" r="8"/><circle cx="516" cy="192" r="3"/><circle cx="1027" cy="192" r="8"/><path d="M1027 184v16m-8-8h16"/>
+    </g>
+    <path d="M401 192c58 0 67-72 113-72s65 147 124 147c60 0 78-147 141-147 64 0 80 147 141 147 59 0 79-75 132-75" stroke="url(#wave)" stroke-width="10" opacity=".14"/>
+    <path d="M401 192c58 0 67-72 113-72s65 147 124 147c60 0 78-147 141-147 64 0 80 147 141 147 59 0 79-75 132-75" stroke="url(#wave)" stroke-width="2.3"/>
+    <path d="M595 334h464" stroke="#c8d1dd" stroke-opacity=".34"/>
+    <use href="#tower" transform="translate(780 156) scale(1.17)" opacity=".72"/>
+    <use href="#tower" transform="translate(991 238) scale(.65)" opacity=".5"/>
+    <g fill="#ffdb98"><circle cx="514" cy="120" r="4"/><circle cx="638" cy="267" r="4"/><circle cx="779" cy="120" r="4"/><circle cx="920" cy="267" r="4"/></g>
+  </g>
+</svg>
