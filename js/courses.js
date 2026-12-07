@@ -99,9 +99,10 @@
     const toggle = document.querySelector("#course-search-toggle");
     const search = document.querySelector("#course-search");
     const input = document.querySelector("#course-search-input");
+    const clear = document.querySelector("#course-search-clear");
     const status = document.querySelector("#course-search-status");
     const normalize = (value) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-    const searchText = (course) => normalize([course.name, course.location].filter(Boolean).join(" "));
+    const searchText = (course) => normalize(course.name);
     const entries = catalog.filter((course) => course !== preferred).map((course) => ({
       link: card(course),
       text: searchText(course),
@@ -110,6 +111,7 @@
     explore.append(...entries.map(({ link }) => link));
 
     function filterCourses() {
+      clear.hidden = input.value.length === 0;
       const tokens = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
       const matches = (text) => tokens.every((token) => text.includes(token));
       let count = 0;
@@ -124,7 +126,7 @@
         const result = count === 1 ? "1 curso encontrado." : `${count} cursos encontrados.`;
         status.textContent = preferredMatches
           ? (count ? `${result} Seu curso aparece acima.` : "Seu curso corresponde à busca e aparece acima.")
-          : (count ? result : "Nenhum curso encontrado. Tente outro nome ou cidade.");
+          : (count ? result : "Nenhum curso encontrado. Tente outro nome.");
       }
     }
 
@@ -142,6 +144,11 @@
     toggle.addEventListener("click", () => setSearchOpen(search.hidden));
     input.addEventListener("input", filterCourses);
     input.addEventListener("search", filterCourses);
+    clear.addEventListener("click", () => {
+      input.value = "";
+      filterCourses();
+      input.focus();
+    });
     input.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
