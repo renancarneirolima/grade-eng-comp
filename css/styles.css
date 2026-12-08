@@ -1087,7 +1087,6 @@ main {
   background: linear-gradient(90deg, #0d192f max(0px, calc(100% - 320px)), transparent calc(100% - 130px)),
     var(--banner-image) right 36% / auto 127% no-repeat, #0d192f;
 }
-.course-choice[data-theme="computacao"] strong { max-width: 76%; }
 .planner-banner[data-theme="computacao"] {
   background: linear-gradient(90deg, #0d192f calc(100% - 410px), transparent calc(100% - 225px)),
     var(--banner-image) right 38% / auto 142% no-repeat, #0d192f;
@@ -1096,7 +1095,6 @@ main {
   background: linear-gradient(90deg, #10234a max(0px, calc(100% - 320px)), transparent calc(100% - 130px)),
     var(--banner-image) right 32% / auto 127% no-repeat, #10234a;
 }
-.course-choice[data-theme="producao"] strong { max-width: 67%; }
 .planner-banner[data-theme="producao"] {
   background: linear-gradient(90deg, #10234a calc(100% - 415px), transparent calc(100% - 250px)),
     var(--banner-image) right 32% / auto 137% no-repeat, #10234a;
@@ -1105,7 +1103,6 @@ main {
   background: linear-gradient(90deg, #111a25 max(0px, calc(100% - 310px)), transparent calc(100% - 125px)),
     var(--banner-image) right 53% / auto 115% no-repeat, #111a25;
 }
-.course-choice[data-theme="mecanica"] strong { max-width: 76%; }
 .planner-banner[data-theme="mecanica"] {
   background: linear-gradient(90deg, #111a25 calc(100% - 420px), transparent calc(100% - 245px)),
     var(--banner-image) right 55% / auto 128% no-repeat, #111a25;
@@ -1113,7 +1110,6 @@ main {
 .course-choice[data-theme="alimentos"] {
   background: linear-gradient(90deg,#5a1e1aaf 22%,#5a1e1a55 57%,transparent 84%), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
 }
-.course-choice[data-theme="alimentos"] strong { max-width: 71%; }
 .planner-banner::after { display: none; }
 .course-nav {
   display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 15px;

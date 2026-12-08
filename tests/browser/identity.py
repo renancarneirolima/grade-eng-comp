@@ -8,6 +8,28 @@ artwork.update({
     "producao": "producao-vetor.svg",
     "mecanica": "mecanica-vetor.svg",
 })
+banner_lines = {
+    "computacao": ["Engenharia de", "Computação"],
+    "producao": ["Engenharia de", "Produção"],
+    "mecanica": ["Engenharia", "Mecânica"],
+    "eletrica": ["Engenharia", "Elétrica"],
+    "alimentos": ["Engenharia de", "Alimentos"],
+}
+
+def check_title_lines(locator, course):
+    expected = banner_lines[course]
+    expect(locator).to_have_text(" ".join(expected))
+    expect(locator.locator("br")).to_have_count(1)
+    assert locator.inner_text().splitlines() == expected
+    rects = locator.evaluate("""element => {
+        return [element.firstChild, element.lastChild].map(text => {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            return [...range.getClientRects()].filter(rect => rect.width > 0).map(rect => rect.top);
+        });
+    }""")
+    assert len(rects[0]) == len(rects[1]) == 1 and rects[0][0] < rects[1][0], (course, rects)
+
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
     for width, columns in ((320, 1), (390, 1), (680, 1), (681, 2), (800, 2), (801, 3), (1440, 3)):
@@ -32,6 +54,7 @@ with sync_playwright() as p:
         for course in courses:
             card = page.locator(f'.course-choice[data-theme="{course}"]')
             assert card.evaluate("el => getComputedStyle(el).borderRadius") == "10.4px"
+            check_title_lines(card.locator("strong"), course)
             assert artwork[course] in card.evaluate("el => getComputedStyle(el).backgroundImage")
         for course in ("computacao", "producao", "mecanica"):
             dimensions = page.evaluate("""async (path) => {
@@ -55,6 +78,7 @@ with sync_playwright() as p:
         for course in courses:
             page.goto(BASE + "/?curso=" + course)
             expect(banner).to_have_attribute("data-theme", course)
+            check_title_lines(banner.locator("h1"), course)
             asset = banner.evaluate("el => getComputedStyle(el).backgroundImage")
             assert artwork[course] in asset
         page.close()

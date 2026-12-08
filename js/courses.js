@@ -108,6 +108,15 @@
   const home = document.querySelector("#course-home");
   const planner = document.querySelector("#planner");
 
+  function setBannerTitle(element, name) {
+    const parts = name.match(/^(Engenharia(?: de)?)( .+)$/);
+    if (parts) {
+      element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
+    } else {
+      element.textContent = name;
+    }
+  }
+
   function card(course) {
     const link = document.createElement("a");
     link.className = "course-choice";
@@ -119,7 +128,7 @@
       link.append(meta);
     }
     const title = document.createElement("strong");
-    title.textContent = course.name;
+    setBannerTitle(title, course.name);
     const action = document.createElement("span");
     action.className = "course-arrow";
     action.setAttribute("aria-hidden", "true");
@@ -198,7 +207,7 @@
     document.title = `Grade Interativa · ${selected.name} UFC`;
     document.body.dataset.courseTheme = selected.id;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
-    document.querySelector("#planner-title").textContent = selected.name;
+    setBannerTitle(document.querySelector("#planner-title"), selected.name);
     if (selected.source) {
       const source = document.createElement("a");
       source.href = selected.source;
