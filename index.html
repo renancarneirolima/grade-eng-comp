@@ -14,14 +14,14 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2447'/%3E%3Cpath d='M18 18h28v28H18z' fill='none' stroke='%236de0c5' stroke-width='4'/%3E%3Cpath d='M25 25h14v14H25z' fill='%236de0c5'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="css/styles.css?v=capacete-2" />
-    <link rel="stylesheet" href="css/tema-zoidberg.css?v=1" />
-    <script src="js/tema-zoidberg.js?v=1"></script>
+    <link rel="stylesheet" href="css/tema-zine.css?v=1" />
+    <script src="js/tema-zine.js?v=1"></script>
   </head>
   <body>
     <section id="course-home" hidden aria-labelledby="home-title">
       <header class="home-banner">
         <p class="eyebrow">Universidade Federal do Ceará</p>
-        <h1 id="home-title">Grade Interativa UFC</h1>
+        <h1 id="home-title" tabindex="-1">Grade Interativa UFC</h1>
         <p>Acompanhe suas disciplinas, confira os pré-requisitos e planeje seus semestres.</p>
       </header>
       <div class="course-picker">
@@ -64,7 +64,7 @@
         <span id="pinned-label" hidden>Seu curso</span>
       </nav>
       <p class="eyebrow" id="planner-eyebrow">UFC</p>
-      <h1 id="planner-title"></h1>
+      <h1 id="planner-title" tabindex="-1"></h1>
     </header>
     <section class="toolbar">
       <div class="metrics">
@@ -118,9 +118,10 @@
     </aside>
     </div>
     <footer class="theme-control" aria-label="Aparência do site">
+      <span class="zine-masthead" aria-hidden="true"><b>G.I.</b> ZINE DE CAMPUS / 01</span>
       <button id="theme-switch" type="button" hidden>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h14M9 15l-3-4 1-5 4 3 1-5 5 3 2 5-4 3v4H9z"/></svg>
-        <span class="theme-switch-label">Testar o tema Zoidberg</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8m5-3 3 3-3 3"/></svg>
+        <span class="theme-switch-label">Testar o modo Zine</span>
       </button>
     </footer>
     <dialog id="course-prompt" aria-labelledby="course-prompt-title">

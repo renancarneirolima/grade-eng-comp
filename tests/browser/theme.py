@@ -6,6 +6,8 @@ with sync_playwright() as p:
     for width in (320, 390, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900})
         page.add_init_script('localStorage.setItem("ufcPlanner:preferredCourse", "computacao")')
+        page.add_init_script("""if (localStorage.getItem("ufcPlanner:appearance") === null)
+            localStorage.setItem("ufcPlanner:appearance", "zoidberg")""")
         address = BASE + "/?curso=computacao"
         page.goto(address)
         switch = page.locator("#theme-switch")
@@ -13,7 +15,7 @@ with sync_playwright() as p:
         banner = page.locator("#planner-banner")
         classic_background = banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
         assert root.get_attribute("data-ui-theme") is None
-        expect(switch).to_have_text("Testar o tema Zoidberg")
+        expect(switch).to_have_text("Testar o modo Zine")
         page.locator('[data-course-id=calc1]').click()
         page.locator("#toggle").click()
         page.locator("#close").click()
@@ -21,15 +23,15 @@ with sync_playwright() as p:
         assert prior_hours != "0 h"
 
         switch.click()
-        expect(root).to_have_attribute("data-ui-theme", "zoidberg")
-        expect(switch).to_have_text("Voltar ao visual clássico")
+        expect(root).to_have_attribute("data-ui-theme", "zine")
+        expect(switch).to_have_text("Voltar ao clássico")
         expect(page.locator("#hours")).to_have_text(prior_hours)
-        assert "zoidberg.svg" in banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
+        assert "zine.svg" in banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
         assert page.evaluate("document.documentElement.scrollWidth") == width
         page.reload()
-        expect(root).to_have_attribute("data-ui-theme", "zoidberg")
+        expect(root).to_have_attribute("data-ui-theme", "zine")
         page.get_by_role("link", name="Todos os cursos").click()
-        expect(root).to_have_attribute("data-ui-theme", "zoidberg")
+        expect(root).to_have_attribute("data-ui-theme", "zine")
         expect(page.locator("#explore-cards .course-choice")).to_have_count(4)
         page.locator("#current-card .course-choice").click()
         expect(page.locator("#hours")).to_have_text(prior_hours)
@@ -40,8 +42,8 @@ with sync_playwright() as p:
         page.reload()
         assert root.get_attribute("data-ui-theme") is None
 
-        page.goto(address + "&tema=zoidberg")
-        expect(root).to_have_attribute("data-ui-theme", "zoidberg")
+        page.goto(address + "&tema=zine")
+        expect(root).to_have_attribute("data-ui-theme", "zine")
         expect(page).to_have_url(address)
         page.goto(address + "&tema=classico")
         assert root.get_attribute("data-ui-theme") is None
