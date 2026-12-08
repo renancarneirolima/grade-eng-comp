@@ -2,6 +2,11 @@ from browser_support import BASE, chromium_options
 from playwright.sync_api import expect, sync_playwright
 
 courses = ("computacao", "producao", "mecanica", "eletrica", "alimentos")
+artwork = {course: course + ".svg" for course in courses}
+artwork.update({
+    "computacao": "computacao-banner.webp",
+    "producao": "producao-banner.webp",
+})
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
     for width in (320, 390, 1440):
@@ -15,20 +20,26 @@ with sync_playwright() as p:
         for course in courses:
             card = page.locator(f'.course-choice[data-theme="{course}"]')
             assert card.evaluate("el => getComputedStyle(el).borderRadius") == "10.4px"
-            assert course + ".svg" in card.evaluate("el => getComputedStyle(el).backgroundImage")
+            assert artwork[course] in card.evaluate("el => getComputedStyle(el).backgroundImage")
+        for course in ("computacao", "producao"):
+            raster = page.evaluate("""async (path) => {
+                const img = new Image();
+                img.src = "assets/" + path;
+                await img.decode();
+                return [img.naturalWidth, img.naturalHeight];
+            }""", artwork[course])
+            assert raster == [1672, 941]
         assert page.evaluate("document.documentElement.scrollWidth") == width
         page.locator('#current-card [data-theme=producao]').click()
         banner = page.locator("#planner-banner")
         expect(banner).to_have_attribute("data-theme", "producao")
         color = banner.evaluate("el => getComputedStyle(el).backgroundImage")
-        assert "producao.svg?v=linha-1" in color
-        svg = page.request.get(BASE + "/assets/producao.svg?v=linha-1").text()
-        assert 'id="roller"' in svg and 'id="load"' in svg
+        assert artwork["producao"] in color
         expect(page.locator("#planner-title")).to_have_text("Engenharia de Produção")
         for course in courses:
             page.goto(BASE + "/?curso=" + course)
             expect(banner).to_have_attribute("data-theme", course)
             asset = banner.evaluate("el => getComputedStyle(el).backgroundImage")
-            assert course + ".svg" in asset
+            assert artwork[course] in asset
         page.close()
         print(f"Clássico, identidade e raio de 10,4 px confirmados em {width}px")
