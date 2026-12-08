@@ -14,7 +14,8 @@ with sync_playwright() as p:
         expect(banner).to_have_attribute("data-theme", "alimentos")
         expect(banner.locator(".eyebrow")).to_have_text("UFC")
         assert "alimentos.svg" in banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
-        assert page.request.get(BASE + "/assets/alimentos.svg?v=1").ok
+        art = page.request.get(BASE + "/assets/alimentos.svg?v=corte-1")
+        assert art.ok and 'id="slice"' in art.text() and 'id="seed"' in art.text()
         assert page.evaluate("document.documentElement.scrollWidth") == width
         expect(page.locator("#percent")).to_have_attribute("title", "0 de 3868 h curriculares")
         expect(page.locator(".foot")).to_contain_text("currículo de 2027.1")

@@ -21,9 +21,9 @@ with sync_playwright() as p:
         banner = page.locator("#planner-banner")
         expect(banner).to_have_attribute("data-theme", "producao")
         color = banner.evaluate("el => getComputedStyle(el).backgroundImage")
-        assert "producao.svg?v=capacete-azul-1" in color
-        svg = page.request.get(BASE + "/assets/producao.svg?v=capacete-azul-1").text()
-        assert "#a7d9fa" in svg and "#ffcc57" not in svg
+        assert "producao.svg?v=linha-1" in color
+        svg = page.request.get(BASE + "/assets/producao.svg?v=linha-1").text()
+        assert 'id="roller"' in svg and 'id="load"' in svg
         expect(page.locator("#planner-title")).to_have_text("Engenharia de Produção")
         for course in courses:
             page.goto(BASE + "/?curso=" + course)

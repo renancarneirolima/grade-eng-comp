@@ -966,7 +966,7 @@ main {
 [data-theme="producao"] {
   --course-accent: #c7e7ff;
   --course-border: #3467aa;
-  --banner-image: url("../assets/producao.svg?v=capacete-azul-1");
+  --banner-image: url("../assets/producao.svg?v=linha-1");
   --banner-color: linear-gradient(118deg, #0a2152 0%, #1254c7 63%, #1269d8 100%);
 }
 [data-theme="mecanica"] {
@@ -984,7 +984,7 @@ main {
 [data-theme="alimentos"] {
   --course-accent: #f5f2e6;
   --course-border: #ad6b55;
-  --banner-image: url("../assets/alimentos.svg?v=1");
+  --banner-image: url("../assets/alimentos.svg?v=corte-1");
   --banner-color: linear-gradient(116deg, #5a1e1a 0%, #83251f 50%, #9e2a22 100%);
 }
 #explore-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
@@ -995,6 +995,10 @@ main {
   background: linear-gradient(90deg,#0a2152a8 24%,#0a215259 60%,transparent 86%), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
 }
 .course-choice[data-theme="producao"] strong { max-width: 67%; }
+.course-choice[data-theme="alimentos"] {
+  background: linear-gradient(90deg,#5a1e1aaf 22%,#5a1e1a55 57%,transparent 84%), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
+}
+.course-choice[data-theme="alimentos"] strong { max-width: 71%; }
 .planner-banner::after { display: none; }
 .course-nav {
   display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 15px;
@@ -1035,7 +1039,7 @@ main {
     background: linear-gradient(90deg,#091b4899 25%,#091b4833 70%,transparent), var(--banner-image) right 4px top 3px / auto 74% no-repeat, var(--banner-color);
   }
   .planner-banner[data-theme="alimentos"] {
-    background: linear-gradient(90deg,#5a1e1ad9,#5a1e1a62 59%,transparent), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
+    background: linear-gradient(90deg,#5a1e1ab0 24%,#5a1e1a35 69%,transparent), var(--banner-image) right 3px top 3px / auto 74% no-repeat, var(--banner-color);
   }
 }
 @media (prefers-reduced-motion: reduce) { .course-choice { transition: none; } }
