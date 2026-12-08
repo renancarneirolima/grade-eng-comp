@@ -988,22 +988,14 @@ main {
 .home-banner h1, .planner-banner h1 { position: relative; z-index: 1; }
 /* Keep the white fill above the stroke, so small titles stay crisp. */
 :is(.home-banner h1, .planner-banner h1, .course-choice strong) {
-  --title-stroke: 2px;
-  --title-edge: 1px;
-  -webkit-text-stroke: var(--title-stroke) #000;
+  -webkit-text-stroke: 1px #000;
   paint-order: stroke fill;
-}
-@media (min-width: 801px) {
-  :is(.home-banner h1, .planner-banner h1, .course-choice strong) {
-    --title-stroke: 3px;
-    --title-edge: 1.5px;
-  }
 }
 @supports not (paint-order: stroke fill) {
   :is(.home-banner h1, .planner-banner h1, .course-choice strong) {
     -webkit-text-stroke: 0;
-    text-shadow: var(--title-edge) 0 #000, calc(-1 * var(--title-edge)) 0 #000,
-      0 var(--title-edge) #000, 0 calc(-1 * var(--title-edge)) #000;
+    text-shadow: 0.5px 0 #000, -0.5px 0 #000,
+      0 0.5px #000, 0 -0.5px #000;
   }
 }
 .course-picker { width: min(100% - 40px, 1160px); margin: 30px auto 64px; }
