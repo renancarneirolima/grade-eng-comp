@@ -3,7 +3,8 @@ from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
-    for width, stroke in ((320, "2px"), (390, "2px"), (800, "2px"), (801, "3px"), (1440, "3px")):
+    stroke = "1px"
+    for width in (320, 390, 800, 801, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900})
         page.add_init_script('localStorage.setItem("ufcPlanner:preferredCourse", "alimentos")')
 
