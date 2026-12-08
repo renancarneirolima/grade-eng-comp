@@ -18,7 +18,7 @@ with sync_playwright() as p:
         lab = page.locator("[data-course-id=labdigital]")
         lab.click()
         expect(page.locator("#detail")).to_contain_text("Correquisitos")
-        expect(page.locator("#detail")).to_contain_text("Planeje cursar junto")
+        expect(page.locator("#detail")).to_contain_text("Curse junto ou depois")
         expect(page.locator("[data-course-id=fis2]")).to_have_class(re.compile("pending-prereq"))
         expect(lab).to_have_class(re.compile(r"\blocked\b"))
         page.locator("#close").click()
@@ -40,7 +40,7 @@ with sync_playwright() as p:
         page.locator("#confirm-optative").click()
         expect(page.locator('[data-course-id=opt-fontes] .tag')).to_have_text("requisitos a conferir")
         page.locator("[data-course-id=ucee]").click()
-        expect(page.locator("#detail")).to_contain_text("sem duplicação")
+        expect(page.locator("#detail")).to_contain_text("contam à parte")
         page.locator("#close").click()
 
         # One 64 h elective has 56 h of ordinary workload and 8 h of extension.

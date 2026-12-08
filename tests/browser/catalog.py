@@ -23,7 +23,7 @@ with sync_playwright() as p:
  # Só Programação conta: a optativa migrada ainda tem pré-requisito pendente.
  expect(pg.locator('#hours')).to_have_text('64 h')
  card('opt-2').click()
- expect(pg.locator('#detail')).to_contain_text('catálogo anterior')
+ expect(pg.locator('#detail')).to_contain_text('matriz anterior')
  pg.locator('#close').click()
  card('opt-TI0155').click()
  expect(pg.locator('#detail')).to_contain_text('Redes de Computadores I')
