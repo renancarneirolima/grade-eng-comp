@@ -958,22 +958,32 @@ main {
   .explore-heading { flex-direction: column; align-items: flex-start; }
 }
 [data-theme="computacao"] {
+  --course-accent: #a9dcff;
+  --course-border: #254b95;
   --banner-image: url("../assets/computacao.svg?v=notebook-1");
   --banner-color: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
 }
 [data-theme="producao"] {
-  --banner-image: url("../assets/producao.svg?v=capacete-1");
+  --course-accent: #c7e7ff;
+  --course-border: #3467aa;
+  --banner-image: url("../assets/producao.svg?v=capacete-azul-1");
   --banner-color: linear-gradient(118deg, #0a2152 0%, #1254c7 63%, #1269d8 100%);
 }
 [data-theme="mecanica"] {
+  --course-accent: #dbe8f0;
+  --course-border: #52667a;
   --banner-image: url("../assets/mecanica.svg");
   --banner-color: linear-gradient(115deg, #101a2b 0%, #1b2b3e 48%, #3a4a59 100%);
 }
 [data-theme="eletrica"] {
+  --course-accent: #ffdb98;
+  --course-border: #6d5a3b;
   --banner-image: url("../assets/eletrica.svg");
   --banner-color: linear-gradient(116deg, #091425 0%, #14233f 56%, #32394b 100%);
 }
 [data-theme="alimentos"] {
+  --course-accent: #f5f2e6;
+  --course-border: #ad6b55;
   --banner-image: url("../assets/alimentos.svg?v=1");
   --banner-color: linear-gradient(116deg, #5a1e1a 0%, #83251f 50%, #9e2a22 100%);
 }
@@ -998,21 +1008,16 @@ main {
 .course-nav a:hover, .course-nav button:hover { background: #1b4c95; }
 .course-nav span { background: #d9eaff; color: #153274; }
 .course-choice {
-  text-decoration: none; color: #fff; border-radius: 16px; padding: 22px;
+  text-decoration: none; color: #fff; border-radius: 10.4px; padding: 22px;
   min-height: 154px; display: flex; flex-direction: column; align-items: flex-start;
-  border: 1px solid #254b95; box-shadow: 0 8px 22px #10255725;
+  border: 1px solid var(--course-border, #254b95); box-shadow: 0 8px 22px #10255725;
   transition: box-shadow .16s ease, transform .16s ease;
 }
 .course-choice:hover { transform: translateY(-2px); box-shadow: 0 12px 26px #10255745; }
 .course-choice:focus-visible, .course-nav :is(a, button):focus-visible { outline: 3px solid #65aefd; outline-offset: 3px; }
-.course-choice small { color: #c9e5ff; font-weight: 700; }
-.course-choice[data-theme="mecanica"] { border-color: #52667a; }
-.course-choice[data-theme="mecanica"] :is(small, span) { color: #dbe8f0; }
-.course-choice[data-theme="eletrica"] { border-color: #6d5a3b; }
-.course-choice[data-theme="eletrica"] > span { color: #ffdb98; }
-.course-choice[data-theme="alimentos"] { border-color: #ad6b55; }
-.course-choice[data-theme="alimentos"] :is(small, span),
-.planner-banner[data-theme="alimentos"] .eyebrow { color: #f5f2e6; }
+.course-choice small { font-weight: 700; }
+.course-choice[data-theme] :is(small, span),
+.planner-banner[data-theme] .eyebrow { color: var(--course-accent, #9ed8ff); }
 .planner-banner[data-theme="alimentos"] .course-nav :is(a, button) { background: #5a1e1a9c; color: #f5f2e6; }
 .planner-banner[data-theme="alimentos"] .course-nav :is(a, button):hover { background: #5a1e1a; }
 .planner-banner[data-theme="alimentos"] .course-nav :is(a, button):focus-visible { outline-color: #f5f2e6; }

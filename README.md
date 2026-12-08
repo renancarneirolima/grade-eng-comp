@@ -4,7 +4,7 @@ Planejador de disciplinas da Universidade Federal do Ceará. Disponível para En
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
-O **visual híbrido** é opcional: abra com `?tema=hibrido` ou use **Testar o visual híbrido** no rodapé. Os links antigos com `?tema=zine` abrem esta edição. Use **Voltar ao clássico** no topo (ou abra com `?tema=classico`). A aparência não altera seu planejamento nem as marcações.
+Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (azul industrial com capacete azul-claro), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) e Alimentos (terracota, creme e sálvia). As cores de estado das disciplinas não dependem do curso.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 
