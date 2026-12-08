@@ -193,6 +193,7 @@
     home.hidden = false;
   } else {
     document.title = `Grade Interativa · ${selected.name} UFC`;
+    document.body.dataset.courseTheme = selected.id;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
     document.querySelector("#planner-title").textContent = selected.name;
     if (selected.source) {
