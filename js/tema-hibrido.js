@@ -4,19 +4,19 @@
   const url = new URL(location.href);
   const asked = url.searchParams.get("tema");
   let active = false;
-  try { active = localStorage.getItem(key) === "zine"; } catch {}
+  try { active = ["hibrido", "zine"].includes(localStorage.getItem(key)); } catch {}
 
   function update(next, persist) {
     active = next;
-    if (active) root.dataset.uiTheme = "zine";
+    if (active) root.dataset.uiTheme = "hibrido";
     else delete root.dataset.uiTheme;
     if (persist) {
-      try { localStorage.setItem(key, active ? "zine" : "classico"); } catch {}
+      try { localStorage.setItem(key, active ? "hibrido" : "classico"); } catch {}
     }
   }
 
-  if (asked === "zine" || asked === "classico") {
-    update(asked === "zine", true);
+  if (["hibrido", "zine", "classico"].includes(asked)) {
+    update(asked !== "classico", true);
     url.searchParams.delete("tema");
     try { history.replaceState(history.state, "", url); } catch {}
   } else {
@@ -27,7 +27,7 @@
     const button = document.querySelector("#theme-switch");
     const label = button.querySelector(".theme-switch-label");
     function refresh() {
-      label.textContent = active ? "Voltar ao clássico" : "Testar o modo Zine";
+      label.textContent = active ? "Voltar ao clássico" : "Testar o visual híbrido";
     }
     refresh();
     button.hidden = false;

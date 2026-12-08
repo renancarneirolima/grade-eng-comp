@@ -4,7 +4,7 @@ Planejador de disciplinas da Universidade Federal do Ceará. Disponível para En
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
-O **modo Zine** é opcional: abra com `?tema=zine` ou use **Testar o modo Zine** no rodapé. Use **Voltar ao clássico** no topo (ou abra com `?tema=classico`). A preferência visual não altera seu planejamento nem as marcações.
+O **visual híbrido** é opcional: abra com `?tema=hibrido` ou use **Testar o visual híbrido** no rodapé. Os links antigos com `?tema=zine` abrem esta edição. Use **Voltar ao clássico** no topo (ou abra com `?tema=classico`). A aparência não altera seu planejamento nem as marcações.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 

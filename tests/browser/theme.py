@@ -15,7 +15,7 @@ with sync_playwright() as p:
         banner = page.locator("#planner-banner")
         classic_background = banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
         assert root.get_attribute("data-ui-theme") is None
-        expect(switch).to_have_text("Testar o modo Zine")
+        expect(switch).to_have_text("Testar o visual híbrido")
         page.locator('[data-course-id=calc1]').click()
         page.locator("#toggle").click()
         page.locator("#close").click()
@@ -23,15 +23,16 @@ with sync_playwright() as p:
         assert prior_hours != "0 h"
 
         switch.click()
-        expect(root).to_have_attribute("data-ui-theme", "zine")
+        expect(root).to_have_attribute("data-ui-theme", "hibrido")
         expect(switch).to_have_text("Voltar ao clássico")
         expect(page.locator("#hours")).to_have_text(prior_hours)
-        assert "zine.svg" in banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
+        assert classic_background == banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
+        assert "computacao.svg" in classic_background
         assert page.evaluate("document.documentElement.scrollWidth") == width
         page.reload()
-        expect(root).to_have_attribute("data-ui-theme", "zine")
+        expect(root).to_have_attribute("data-ui-theme", "hibrido")
         page.get_by_role("link", name="Todos os cursos").click()
-        expect(root).to_have_attribute("data-ui-theme", "zine")
+        expect(root).to_have_attribute("data-ui-theme", "hibrido")
         expect(page.locator("#explore-cards .course-choice")).to_have_count(4)
         page.locator("#current-card .course-choice").click()
         expect(page.locator("#hours")).to_have_text(prior_hours)
@@ -42,8 +43,16 @@ with sync_playwright() as p:
         page.reload()
         assert root.get_attribute("data-ui-theme") is None
 
+        page.goto(address + "&tema=hibrido")
+        expect(root).to_have_attribute("data-ui-theme", "hibrido")
+        expect(page).to_have_url(address)
+        for course in ("computacao", "producao", "mecanica", "eletrica", "alimentos"):
+            page.goto(BASE + "/?curso=" + course)
+            assert course + ".svg" in banner.evaluate("(el) => getComputedStyle(el).backgroundImage")
+        page.goto(address + "&tema=classico")
+        assert root.get_attribute("data-ui-theme") is None
         page.goto(address + "&tema=zine")
-        expect(root).to_have_attribute("data-ui-theme", "zine")
+        expect(root).to_have_attribute("data-ui-theme", "hibrido")
         expect(page).to_have_url(address)
         page.goto(address + "&tema=classico")
         assert root.get_attribute("data-ui-theme") is None
