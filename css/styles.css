@@ -962,7 +962,7 @@ main {
   --banner-color: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
 }
 [data-theme="producao"] {
-  --banner-image: url("../assets/producao.svg");
+  --banner-image: url("../assets/producao.svg?v=capacete-1");
   --banner-color: linear-gradient(118deg, #0a2152 0%, #1254c7 63%, #1269d8 100%);
 }
 [data-theme="mecanica"] {
@@ -1021,6 +1021,9 @@ main {
   .course-choice { min-height: 135px; padding: 17px; }
   .planner-banner[data-theme] {
     background: linear-gradient(90deg,#091b48a0,transparent), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
+  }
+  .planner-banner[data-theme="producao"] {
+    background: linear-gradient(90deg,#091b4899 25%,#091b4833 70%,transparent), var(--banner-image) right 4px top 3px / auto 74% no-repeat, var(--banner-color);
   }
   .planner-banner[data-theme="alimentos"] {
     background: linear-gradient(90deg,#5a1e1ad9,#5a1e1a62 59%,transparent), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
