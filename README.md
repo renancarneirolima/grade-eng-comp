@@ -4,6 +4,8 @@ Planejador de disciplinas da Universidade Federal do Ceará. Disponível para En
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
+O **tema Zoidberg** é opcional: abra com `?tema=zoidberg` ou use o botão no rodapé. Clique em **Voltar ao visual clássico** (ou abra com `?tema=classico`) para desativar. A preferência visual é salva separadamente; nenhuma marcação ou grade muda ao alternar.
+
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 
 Para incluir outro curso, adicione os dados em `js/curriculos.js` ou em um arquivo próprio (como `js/mecanica.js`) e cadastre-o em `js/courses.js` com um identificador e prefixo de armazenamento próprios. As disciplinas seguem `[id, código, nome, semestre, créditos, horas, pré-requisitos, nota opcional]`. Componentes de contagem acumulada usam `"continuous"` no lugar do semestre. Optativas seguem `[nome, horas, código opcional, pré-requisitos opcionais, créditos opcionais]`.

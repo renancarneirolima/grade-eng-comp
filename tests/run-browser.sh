@@ -12,6 +12,6 @@ if ! curl -fsS "$UFC_TEST_BASE_URL" >/dev/null 2>&1; then
     sleep .2
   done
 fi
-for name in storage progress prereq semester catalog rules limit access free_limit detail_layout mechanical completed_hours course_search electrical food; do
+for name in storage progress prereq semester catalog rules limit access free_limit detail_layout mechanical completed_hours course_search electrical food theme; do
   python -u "tests/browser/$name.py"
 done

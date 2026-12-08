@@ -1,0 +1,132 @@
+/* Optional appearance only. Curricula, progress and interactions use the classic app. */
+.theme-control { max-width: 1160px; margin: 8px auto 0; padding: 0 20px 22px; text-align: right; }
+#theme-switch {
+  align-items: center; justify-content: center; display: inline-flex; gap: .5rem;
+  min-height: 44px; color: var(--indigo); font-size: .82rem;
+}
+#theme-switch[hidden] { display: none; }
+#theme-switch svg { flex-shrink: 0; }
+
+:root[data-ui-theme="zoidberg"] {
+  --ink: #211a31;
+  --indigo: #211a31;
+  --blue: #146764;
+  --paper: #f8efdc;
+  --line: #c5b8a4;
+  --muted: #595267;
+  --locked: #e8e2ed;
+  --done: #ccebbf;
+  --warn: #fff0bf;
+  --orange: #ab551b;
+  --space: #211a36;
+  --mint: #92dacf;
+  --coral: #f78d79;
+  --butter: #ffdb83;
+  --cream: #fff7df;
+  --outline: 2px solid var(--space);
+  --print-shadow: 3px 4px 0 var(--space);
+}
+[data-ui-theme="zoidberg"] body {
+  background:
+    radial-gradient(#3d2c4520 1px, transparent 1px) 6px 6px / 18px 18px,
+    var(--paper);
+  padding-bottom: 67px;
+}
+[data-ui-theme="zoidberg"] :is(.home-banner, .planner-banner[data-theme]) {
+  background:
+    url("../assets/zoidberg.svg?v=1") right 22px bottom / auto 100% no-repeat,
+    radial-gradient(ellipse at 74% 88%, #523865, transparent 68%),
+    var(--space);
+  border-bottom: 5px solid var(--coral);
+  color: var(--cream);
+}
+[data-ui-theme="zoidberg"] .home-banner::after { display: none; }
+[data-ui-theme="zoidberg"] .home-banner { min-height: 248px; padding-top: 52px; }
+[data-ui-theme="zoidberg"] .planner-banner { min-height: 220px; }
+[data-ui-theme="zoidberg"] :is(#planner-title, #home-title) {
+  width: fit-content; max-width: 72%; font-weight: 950;
+  font-size: clamp(2rem, 4.5vw, 3.85rem); line-height: 1.05;
+  letter-spacing: -.055em; color: var(--butter);
+  text-shadow: 2px 3px var(--space), 4px 5px #a2475d;
+}
+[data-ui-theme="zoidberg"] :is(.home-banner, .planner-banner[data-theme]) .eyebrow {
+  display: table; width: fit-content; margin-bottom: 9px; color: var(--mint);
+  font-family: ui-monospace, Menlo, monospace; font-weight: 800; letter-spacing: .08em;
+}
+[data-ui-theme="zoidberg"] .home-banner .eyebrow::after {
+  content: " / ANO 3000"; color: var(--coral); white-space: nowrap;
+}
+[data-ui-theme="zoidberg"] .home-banner p:last-child { color: #f6e8f4; max-width: min(59%, 580px); }
+[data-ui-theme="zoidberg"] .course-nav :is(a, button) {
+  background: #443654; border: 1px solid #a293ac; color: var(--cream);
+}
+[data-ui-theme="zoidberg"] .course-nav :is(a, button):hover { background: #594068; }
+[data-ui-theme="zoidberg"] .course-nav span { background: var(--mint); color: var(--space); }
+
+[data-ui-theme="zoidberg"] .course-choice[data-theme] {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--mint); color: var(--space); border: var(--outline);
+  border-radius: 18px 18px 9px 18px; box-shadow: var(--print-shadow);
+}
+[data-ui-theme="zoidberg"] .course-choice[data-theme="producao"] { background: var(--butter); }
+[data-ui-theme="zoidberg"] .course-choice[data-theme="mecanica"] { background: #dbcbfb; }
+[data-ui-theme="zoidberg"] .course-choice[data-theme="eletrica"] { background: #d9ea9c; }
+[data-ui-theme="zoidberg"] .course-choice[data-theme="alimentos"] { background: #feb5a3; }
+[data-ui-theme="zoidberg"] .course-choice[data-theme]::after {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+  inset: 0; opacity: .24;
+  background: repeating-radial-gradient(ellipse at 119% -10%, transparent 0 15px, #312343 16px 17px, transparent 18px 23px);
+  mask-image: linear-gradient(90deg, transparent 46%, black 84%);
+}
+[data-ui-theme="zoidberg"] .course-choice[data-theme] :is(small, span) { color: #493955; }
+[data-ui-theme="zoidberg"] .course-choice[data-theme] strong { font-weight: 900; }
+[data-ui-theme="zoidberg"] .course-choice[data-theme] > span {
+  background: var(--cream); color: var(--space); padding: 4px 9px;
+  border: 1px solid var(--space); border-radius: 99px; font-size: .79rem;
+}
+
+[data-ui-theme="zoidberg"] :is(.toolbar, .parallel, #course-prompt, .course-search-box) {
+  background: var(--cream); border: var(--outline); box-shadow: var(--print-shadow);
+}
+[data-ui-theme="zoidberg"] .toolbar { border-radius: 17px 17px 10px 17px; }
+[data-ui-theme="zoidberg"] .metrics .metric label { font-family: ui-monospace, Menlo, monospace; }
+[data-ui-theme="zoidberg"] .bar { background: #e2d3c9; }
+[data-ui-theme="zoidberg"] .bar i { background: linear-gradient(90deg, #177c77, #60aa78); }
+[data-ui-theme="zoidberg"] :is(.toolbar-actions button, .course-search-toggle) {
+  background: #fff7e2; border: 1.5px solid var(--space); color: var(--space);
+}
+[data-ui-theme="zoidberg"] :is(.toolbar-actions button, .course-search-toggle):hover { background: var(--butter); }
+[data-ui-theme="zoidberg"] :is(#optatives, .course-search-toggle[aria-expanded="true"]) { background: var(--mint); }
+[data-ui-theme="zoidberg"] .term-title {
+  background: var(--space); border: var(--outline); color: var(--cream); border-radius: 10px 10px 4px 10px;
+}
+[data-ui-theme="zoidberg"] .term-title h2 { color: var(--butter); }
+[data-ui-theme="zoidberg"] .term-title span { color: #ebddf3; }
+[data-ui-theme="zoidberg"] .course { box-shadow: 2px 2px 0 #211a362a; }
+[data-ui-theme="zoidberg"] .course.available:not(.pending-prereq, .dependent-preview) { background: #fffefa; }
+[data-ui-theme="zoidberg"] .course.available:not(.pending-prereq, .dependent-preview) .tag { background: #d1eee9; color: #155854; }
+[data-ui-theme="zoidberg"] .legend span:first-child .dot { background: var(--blue) !important; }
+[data-ui-theme="zoidberg"] .panel { background: var(--cream); border-left: var(--outline); box-shadow: -6px 0 0 #211a3626; }
+[data-ui-theme="zoidberg"] .panel :is(.optative-choice, .free-optative) { border-color: #96879f; }
+[data-ui-theme="zoidberg"] #course-prompt::backdrop { background: #211a36b5; }
+[data-ui-theme="zoidberg"] :is(.course-choice, .course-nav a, .course-nav button, #theme-switch):focus-visible { outline: 3px solid #985083; outline-offset: 3px; }
+[data-ui-theme="zoidberg"] .course-nav :is(a, button):focus-visible { outline-color: var(--butter); }
+[data-ui-theme="zoidberg"] .theme-control { margin: 0; padding: 0; }
+[data-ui-theme="zoidberg"] #theme-switch {
+  position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  background: var(--butter); color: var(--space); border: var(--outline);
+  border-radius: 99px; box-shadow: var(--print-shadow); padding: 7px 13px;
+}
+[data-ui-theme="zoidberg"] #theme-switch:hover { background: var(--coral); }
+
+@media (max-width: 680px) {
+  [data-ui-theme="zoidberg"] :is(.home-banner, .planner-banner[data-theme]) {
+    background:
+      url("../assets/zoidberg.svg?v=1") right 2px bottom / auto 135px no-repeat,
+      linear-gradient(160deg, var(--space) 52%, #473058);
+    padding-bottom: 118px;
+  }
+  [data-ui-theme="zoidberg"] .home-banner { padding-top: 28px; }
+  [data-ui-theme="zoidberg"] :is(#home-title, #planner-title) { max-width: 100%; }
+  [data-ui-theme="zoidberg"] .home-banner p:last-child { max-width: 100%; }
+}

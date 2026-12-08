@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300">
+ <defs>
+  <linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".7"/><stop offset=".58" stop-color="#fff"/></linearGradient>
+  <mask id="edge"><rect width="540" height="300" fill="url(#fade)"/></mask>
+  <path id="star" d="M-10 0Q0-2 0-10Q2 0 10 0Q0 2 0 10Q-2 0-10 0Z"/>
+ </defs>
+ <g mask="url(#edge)">
+  <g fill="#81fff3">
+   <use href="#star" x="148" y="54"/><use href="#star" x="492" y="137"/><use href="#star" x="451" y="23" opacity=".6"/><use href="#star" x="225" y="109" opacity=".7"/>
+   <circle cx="116" cy="137" r="2"/><circle cx="202" cy="34" r="2"/><circle cx="528" cy="58" r="2"/><circle cx="214" cy="195" r="2"/><circle cx="496" cy="212" r="2"/><circle cx="302" cy="21" r="2"/>
+  </g>
+  <g stroke="#120c29" stroke-width="3" stroke-linejoin="round">
+   <circle cx="459" cy="80" r="38" fill="#ffce75"/>
+   <path d="M431 70c16-1 37-12 49-21m-47 51c20-4 45-15 62-26" fill="none" stroke="#ef8b65" stroke-width="6"/>
+   <ellipse cx="459" cy="84" rx="66" ry="13" fill="none" stroke="#a084f0" stroke-width="4" transform="rotate(-21 459 84)"/>
+   <path d="M151 89q12-21 30-5l15 13-53 7Z" fill="#c5f7ee"/>
+   <path d="M126 105q31-22 77-17 12 1 17 8-17 24-65 25-22-3-29-16Z" fill="#74e6d3"/>
+   <path d="M154 109l10-3m14-3 10-3m11-4 6-2" stroke="#fff7b1" stroke-width="4" stroke-linecap="round"/>
+   <path d="M30 262v-49h34v-38h17v38h21v-64h31v68h16v-33h23v78zm374 0v-42h21v-24h27v29h17v-55h28v27h21v-39h16v104z" fill="#5a4e9c"/>
+   <path d="M63 228v12m57-69v16m0 19v16m41-19v15m276-4v14m44-45v22m48-30v16" stroke="#87f6de" stroke-width="4"/>
+  </g>
+  <g stroke="#17122d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+   <!-- Original vector illustration of the crustacean doctor. -->
+   <path d="M267 183q-53 15-66 70l32 26h196l23-31q-22-49-68-65z" fill="#e5f7eb"/>
+   <path d="M302 179l-30 25 25 27-8 54h88l-8-54 25-27-30-25z" fill="#65cabc"/>
+   <path d="M289 193l28 29-14 15-22 46h-43l20-65zm89-1-29 30 16 15 20 46h45l-24-65z" fill="#fcf8de"/>
+   <path d="M302 188l23 38 19 3 22-41" fill="#d95b54"/>
+   <path d="M276 133c-8-49 18-84 61-84 44 0 70 28 69 73-1 36-23 65-52 70-43 7-74-15-78-59z" fill="#e46e5c"/>
+   <path d="M292 92q15-17 32-16" fill="none" stroke="#ffb288" stroke-width="5"/>
+   <ellipse cx="305" cy="127" rx="22" ry="25" fill="#fff9dc"/>
+   <ellipse cx="358" cy="119" rx="25" ry="27" fill="#fff9dc"/>
+   <circle cx="312" cy="129" r="4.5" fill="#17122d" stroke="none"/><circle cx="352" cy="122" r="4.5" fill="#17122d" stroke="none"/>
+   <path d="M301 162c-8 18-2 39 7 35 4-2 7-15 8-26-1 15 4 32 12 29 5-2 8-15 8-29 2 18 7 31 13 27 5-4 5-18 4-30 6 17 14 26 20 18 5-9-1-21-7-27" fill="#e46e5c"/>
+   <path d="M204 249c-29-13-56-40-54-71 2-23 20-38 41-43l-3 28 27-13c14 30 10 47-7 59l14 27z" fill="#ec7764"/>
+   <path d="M157 173q13 11 33 3t24-17m-26 42q9 10 20 8" fill="none"/>
+   <path d="M408 246c4-21 25-50 53-52l4 24 23-12c10 28-12 53-48 52l-11 17z" fill="#ec7764"/>
+   <path d="M438 235q19 12 40-12" fill="none"/>
+   <path d="M385 243h20v15h-20z" fill="#ffce75" stroke-width="2.5"/>
+   <path d="M391 250h8m-4-4v8" stroke-width="2"/>
+  </g>
+ </g>
+</svg>
