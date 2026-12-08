@@ -1049,19 +1049,19 @@ main {
 [data-theme="computacao"] {
   --course-accent: #a9dcff;
   --course-border: #254b95;
-  --banner-image: url("../assets/computacao-banner.webp?v=notebook-2");
+  --banner-image: url("../assets/computacao-vetor.svg?v=vetor-1");
   --banner-color: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
 }
 [data-theme="producao"] {
   --course-accent: #c7e7ff;
   --course-border: #3467aa;
-  --banner-image: url("../assets/producao-banner.webp?v=esteira-2");
+  --banner-image: url("../assets/producao-vetor.svg?v=vetor-1");
   --banner-color: linear-gradient(118deg, #0a2152 0%, #1254c7 63%, #1269d8 100%);
 }
 [data-theme="mecanica"] {
   --course-accent: #dbe8f0;
   --course-border: #52667a;
-  --banner-image: url("../assets/mecanica-banner.webp?v=engrenagens-1");
+  --banner-image: url("../assets/mecanica-vetor.svg?v=vetor-1");
   --banner-color: linear-gradient(115deg, #101a2b 0%, #1b2b3e 48%, #3a4a59 100%);
 }
 [data-theme="eletrica"] {

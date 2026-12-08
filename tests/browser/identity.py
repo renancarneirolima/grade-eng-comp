@@ -4,9 +4,9 @@ from playwright.sync_api import expect, sync_playwright
 courses = ("computacao", "producao", "mecanica", "eletrica", "alimentos")
 artwork = {course: course + ".svg" for course in courses}
 artwork.update({
-    "computacao": "computacao-banner.webp",
-    "producao": "producao-banner.webp",
-    "mecanica": "mecanica-banner.webp",
+    "computacao": "computacao-vetor.svg",
+    "producao": "producao-vetor.svg",
+    "mecanica": "mecanica-vetor.svg",
 })
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
@@ -34,13 +34,17 @@ with sync_playwright() as p:
             assert card.evaluate("el => getComputedStyle(el).borderRadius") == "10.4px"
             assert artwork[course] in card.evaluate("el => getComputedStyle(el).backgroundImage")
         for course in ("computacao", "producao", "mecanica"):
-            raster = page.evaluate("""async (path) => {
+            dimensions = page.evaluate("""async (path) => {
                 const img = new Image();
                 img.src = "assets/" + path;
                 await img.decode();
                 return [img.naturalWidth, img.naturalHeight];
             }""", artwork[course])
-            assert raster == [1672, 941]
+            assert dimensions == [1500, 844]
+            source = page.request.get(BASE + "/assets/" + artwork[course])
+            assert source.ok
+            svg = source.text()
+            assert "<path " in svg and "<image" not in svg
         assert page.evaluate("document.documentElement.scrollWidth") == width
         page.locator('#current-card [data-theme=producao]').click()
         banner = page.locator("#planner-banner")

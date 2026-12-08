@@ -19,9 +19,9 @@ with sync_playwright() as p:
         page.locator("#pin-course").click()
         expect(page.locator("#pinned-label")).to_be_visible()
         expect(page.locator("#planner-banner")).to_have_attribute("data-theme", "mecanica")
-        assert "mecanica-banner.webp" in page.locator("#planner-banner").evaluate("(el) => getComputedStyle(el).backgroundImage")
-        banner = page.request.get(BASE + "/assets/mecanica-banner.webp")
-        assert banner.ok and banner.body()[8:12] == b"WEBP"
+        assert "mecanica-vetor.svg" in page.locator("#planner-banner").evaluate("(el) => getComputedStyle(el).backgroundImage")
+        banner = page.request.get(BASE + "/assets/mecanica-vetor.svg")
+        assert banner.ok and "<path " in banner.text() and "<image" not in banner.text()
         expect(page.locator(".foot")).to_have_text("Fonte - Matriz Curricular de Engenharia Mecânica")
         assert page.evaluate("document.documentElement.scrollWidth") == width
         expect(page.locator(".parallel-cards .name")).to_have_text([
