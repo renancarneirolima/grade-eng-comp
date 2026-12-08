@@ -6,6 +6,7 @@ artwork = {course: course + ".svg" for course in courses}
 artwork.update({
     "computacao": "computacao-banner.webp",
     "producao": "producao-banner.webp",
+    "mecanica": "mecanica-banner.webp",
 })
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
@@ -32,7 +33,7 @@ with sync_playwright() as p:
             card = page.locator(f'.course-choice[data-theme="{course}"]')
             assert card.evaluate("el => getComputedStyle(el).borderRadius") == "10.4px"
             assert artwork[course] in card.evaluate("el => getComputedStyle(el).backgroundImage")
-        for course in ("computacao", "producao"):
+        for course in ("computacao", "producao", "mecanica"):
             raster = page.evaluate("""async (path) => {
                 const img = new Image();
                 img.src = "assets/" + path;
