@@ -1076,7 +1076,9 @@ main {
   --banner-image: url("../assets/alimentos.svg?v=corte-1");
   --banner-color: linear-gradient(116deg, #5a1e1a 0%, #83251f 50%, #9e2a22 100%);
 }
-#explore-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+@media (min-width: 801px) {
+  #explore-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .planner-banner[data-theme], .course-choice[data-theme] {
   background: var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
 }
