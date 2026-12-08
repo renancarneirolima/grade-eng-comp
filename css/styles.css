@@ -981,6 +981,10 @@ main {
 .planner-banner[data-theme], .course-choice[data-theme] {
   background: var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
 }
+.course-choice[data-theme="producao"] {
+  background: linear-gradient(90deg,#0a2152a8 24%,#0a215259 60%,transparent 86%), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
+}
+.course-choice[data-theme="producao"] strong { max-width: 67%; }
 .planner-banner::after { display: none; }
 .course-nav {
   display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 15px;
