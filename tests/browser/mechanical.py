@@ -34,7 +34,7 @@ with sync_playwright() as p:
         expect(page.locator('[data-course-id=ac] .tag')).to_have_text("24/64 h")
         page.locator("#close").click()
         page.locator('[data-course-id=pi1]').click()
-        expect(page.locator("#detail .hours-total")).to_have_text("Carga horária total: 96 h")
+        expect(page.locator("#detail .hours-total")).to_have_text("Total: 96 h")
         expect(page.locator("#detail .hours-breakdown")).to_contain_text("88 h")
         expect(page.locator('[data-course-id=intro]')).to_have_class(re.compile(r"pending-prereq"))
         page.locator("#close").click()

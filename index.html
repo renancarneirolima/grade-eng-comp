@@ -13,14 +13,13 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2447'/%3E%3Cpath d='M18 18h28v28H18z' fill='none' stroke='%236de0c5' stroke-width='4'/%3E%3Cpath d='M25 25h14v14H25z' fill='%236de0c5'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="css/styles.css?v=paletas-1" />
+    <link rel="stylesheet" href="css/styles.css?v=leitura-1" />
   </head>
   <body>
     <section id="course-home" hidden aria-labelledby="home-title">
       <header class="home-banner">
         <p class="eyebrow">Universidade Federal do Ceará</p>
         <h1 id="home-title">Grade Interativa UFC</h1>
-        <p>Acompanhe suas disciplinas, confira os pré-requisitos e planeje seus semestres.</p>
       </header>
       <div class="course-picker">
         <section id="current-course" hidden aria-labelledby="current-title">
@@ -67,18 +66,18 @@
     <section class="toolbar">
       <div class="metrics">
         <div class="metric">
-          <label>disciplinas</label
+          <label>Disciplinas</label
           ><strong id="completed">0 <em>/ 0</em></strong>
         </div>
         <div class="metric">
-          <label>carga concluída</label><strong id="hours">0 h</strong>
+          <label>Horas concluídas</label><strong id="hours">0 h</strong>
         </div>
         <div class="metric">
           <label>progresso em horas</label><strong id="percent">0%</strong>
           <div class="bar" aria-hidden="true"><i id="fill"></i></div>
         </div>
         <div class="metric">
-          <label>próximas liberadas</label><strong id="available">0</strong>
+          <label>Liberadas</label><strong id="available">0</strong>
         </div>
       </div>
       <p id="storage-status" class="storage-status" role="status"></p>
@@ -93,19 +92,18 @@
     </section>
     <main>
       <div class="help">
-        <span>Deslize a grade para ver outros semestres. Para mover uma matéria, arraste ou use os detalhes.</span
-        ><span id="plan-warning"></span><span id="semester-limit-warning" role="status"></span
-        ><span class="legend"
-          ><span><i class="dot dot-available"></i>disponível</span
-          ><span
-            ><i class="dot" style="background: #aebbd0"></i>aguarda
-            pré-requisito</span
-          ><span><i class="dot" style="background: #22a974"></i>concluída</span
-          ><span
-            ><i class="dot" style="background: #f3ca8a"></i>dependente
-            bloqueada</span
-          ></span
-        >
+        <span id="plan-warning"></span>
+        <span id="semester-limit-warning" role="status"></span>
+        <details class="grid-help">
+          <summary>Ajuda e legenda</summary>
+          <p>Deslize para ver mais semestres. Para mover uma disciplina, arraste o cartão ou abra a ficha.</p>
+          <div class="legend">
+            <span><i class="dot dot-available"></i>Disponível</span>
+            <span><i class="dot" style="background: #aebbd0"></i>Bloqueada</span>
+            <span><i class="dot" style="background: #22a974"></i>Concluída</span>
+            <span><i class="dot" style="background: #f3ca8a"></i>Dependente bloqueada</span>
+          </div>
+        </details>
       </div>
       <div class="grid" id="grid"></div>
       <p class="foot"></p>
@@ -129,8 +127,8 @@
     <script src="js/cargas-horarias.js?v=catalog-1" defer></script>
     <script src="js/mecanica.js?v=1" defer></script>
     <script src="js/eletrica.js?v=1" defer></script>
-    <script src="js/app.js?v=eletrica-1" defer></script>
+    <script src="js/app.js?v=leitura-1" defer></script>
     <script src="js/alimentos.js?v=1" defer></script>
-    <script src="js/courses.js?v=paletas-1" defer></script>
+    <script src="js/courses.js?v=leitura-1" defer></script>
   </body>
 </html>

@@ -585,9 +585,9 @@ function flashPrereqs(course) {
 }
 function hoursDetails(id, total) {
   const values = config.hoursById?.[id];
-  const totalLine = `<p class="hours-total">Carga horária total: <strong>${total} h</strong></p>`;
+  const totalLine = `<p class="hours-total">Total: <strong>${total} h</strong></p>`;
   if (!values || values.reduce((sum, hours) => sum + hours, 0) !== total)
-    return totalLine + '<p class="hours-unavailable">Divisão da carga horária não informada.</p>';
+    return totalLine + '<p class="hours-unavailable">Sem detalhamento da carga horária.</p>';
   const practicalLabels = {
     est: "Estágio", TK0238: "Estágio",
     ac: "Atividades complementares", ZZ002: "Atividades complementares",
@@ -596,7 +596,7 @@ function hoursDetails(id, total) {
   return totalLine + `<dl class="hours-breakdown">${values
     .map((hours, i) => hours > 0 ? `<div><dt>${labels[i]}</dt><dd>${hours} h</dd></div>` : "")
     .join("")}</dl>` + (config.hoursFromOlderMatrix?.includes(id)
-      ? '<p class="hours-unavailable">Divisão conforme a matriz anterior da UFC.</p>' : "");
+      ? '<p class="hours-unavailable">Detalhamento da matriz anterior.</p>' : "");
 }
 let panelReturnTarget = null;
 function focusPanelHeading() {
@@ -622,10 +622,10 @@ function open(c) {
   if (c[3] === "continuous") {
     const current = continuousHours[c[0]] || 0;
     const extensionNote = config.electiveExtension?.continuousId === c[0]
-      ? `<p>Registre apenas horas de ações de extensão. Horas de extensão das optativas concluídas entram separadamente no progresso (até ${config.electiveExtension.maximum} h), sem duplicação.</p>`
+      ? `<p>Registre só as ações de extensão. Até ${config.electiveExtension.maximum} h de extensão em optativas contam à parte.</p>`
       : "";
     document.querySelector("#detail").innerHTML =
-      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${extensionNote}<div class="hour-entry"><label for="hours-input">Horas já concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
+      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${extensionNote}<div class="hour-entry"><label for="hours-input">Horas concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
     focusPanelHeading();
     document.querySelector("#save-hours").onclick = () => {
       const value = Math.max(
@@ -646,14 +646,14 @@ function open(c) {
   const prereq = prerequisiteGroups(c);
   const coreq = config.corequisites?.[c[0]] ?? [];
   const coreqSection = coreq.length
-    ? `<p><strong>Correquisitos</strong></p><ul>${coreq.map((id) => `<li>${displayCourseName(byId[id][2])}</li>`).join("")}</ul><p>Planeje cursar junto ou após concluir o correquisito. O planejador não confirma matrículas.</p>`
+    ? `<p><strong>Correquisitos</strong></p><ul>${coreq.map((id) => `<li>${displayCourseName(byId[id][2])}</li>`).join("")}</ul><p>Curse junto ou depois. Matrículas não são verificadas.</p>`
     : "";
   const guidance = config.guidance?.[c[0]],
     minimum = config.minimumBefore?.[c[0]],
     alternate = config.enrolmentAlternatives?.[c[0]];
   const moveSection = `<details class="move-course"><summary>Mover de semestre</summary><label class="semester-select" for="move-semester">Novo semestre</label><select id="move-semester">${semesterOptions(c[3])}</select><button id="move-course">Mover disciplina</button></details>`;
   const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">Manual oficial</a>.</p>` : "";
-  const hoursSection = minimum ? `<p><strong>Horas registradas que contam:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
+  const hoursSection = minimum ? `<p><strong>Horas válidas:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
   const enrolmentSection = alternate && !validCompletion(alternate)
     ? `<p><label><input type="checkbox" id="stage-enrolled" ${enrolled.has(alternate) ? "checked" : ""}> Já estou matriculado em Estágio Supervisionado</label></p>` : "";
   const historical = isHistorical(c[0]);
@@ -663,7 +663,7 @@ function open(c) {
       ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => prerequisiteMet(c, id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
       : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${coreqSection}${electiveRequirementsUnknown(c[0]) ? `<p>${config.electiveNotice}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa do catálogo anterior, mantida no seu plano. Não é contabilizada no progresso da matriz atual sem confirmação de equivalência.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">A conclusão foi mantida, mas só conta para o progresso e libera outras disciplinas depois que os pré-requisitos forem regularizados.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${coreqSection}${electiveRequirementsUnknown(c[0]) ? `<p>${config.electiveNotice}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   focusPanelHeading();
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
@@ -729,7 +729,7 @@ function placeOptative(choice, warning = "") {
     savePlan(() => {
       if (byId[choice.id]) return false;
       if (!Number.isInteger(semester) || semester < 1 || semester > semesterCount) {
-        placeOptative(choice, "Esse semestre não está mais na grade. Escolha outro.");
+        placeOptative(choice, "Semestre removido. Escolha outro.");
         document.querySelector("#optative-semester").focus();
         return false;
       }

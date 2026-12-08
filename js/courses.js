@@ -90,6 +90,7 @@
       },
     },
   ];
+  const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
   const promptKey = "ufcPlanner:coursePrompt";
   const get = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -112,7 +113,7 @@
     link.className = "course-choice";
     link.dataset.theme = course.id;
     link.href = `?curso=${encodeURIComponent(course.id)}`;
-    if (course.location) {
+    if (showCourseLocation && course.location) {
       const meta = document.createElement("small");
       meta.textContent = course.location;
       link.append(meta);
@@ -120,7 +121,9 @@
     const title = document.createElement("strong");
     title.textContent = course.name;
     const action = document.createElement("span");
-    action.textContent = "Abrir grade →";
+    action.className = "course-arrow";
+    action.setAttribute("aria-hidden", "true");
+    action.textContent = "→";
     link.append(title, action);
     return link;
   }
@@ -161,7 +164,7 @@
         const result = count === 1 ? "1 curso encontrado." : `${count} cursos encontrados.`;
         status.textContent = preferredMatches
           ? (count ? `${result} Seu curso aparece acima.` : "Seu curso corresponde à busca e aparece acima.")
-          : (count ? result : "Nenhum curso encontrado. Tente outro nome.");
+          : (count ? result : "Nenhum curso encontrado.");
       }
     }
 

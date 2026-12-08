@@ -28,7 +28,7 @@ with sync_playwright() as p:
         page.locator("#save-hours").click()
         page.locator("#close").click()
         page.locator('[data-course-id=intro]').click()
-        expect(page.locator("#detail .hours-total")).to_have_text("Carga horária total: 64 h")
+        expect(page.locator("#detail .hours-total")).to_have_text("Total: 64 h")
         expect(page.locator("#detail .hours-breakdown")).to_contain_text("Extensão")
         page.locator("#toggle").click()
         page.locator("#close").click()
