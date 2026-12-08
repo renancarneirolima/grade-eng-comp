@@ -71,6 +71,24 @@
       source: "https://ccee.ufc.br/pt/ppc-do-curso/",
       electiveNotice: "O catálogo mostra as horas oficiais. Os pré-requisitos e a oferta das optativas devem ser confirmados no SIGAA.",
     },
+    {
+      id: "alimentos",
+      name: "Engenharia de Alimentos",
+      location: "Fortaleza",
+      courses: foodCourses,
+      hoursById: foodHoursById,
+      optatives: foodOptatives,
+      storagePrefix: "ufcPlanner:alimentos:2027.1:",
+      totalMinimum: 3868,
+      electiveMinimum: 320,
+      freeHours: 64,
+      practicalLabels: { estagio: "Estágio (prática)" },
+      source: "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=61",
+      sourceNote: "Esta grade segue o currículo de 2027.1. Se seu currículo é o ED206, confira a estrutura correspondente no SIGAA.",
+      guidance: {
+        estagio: ["A grade sugere o 9º semestre. O PPC permite cursar a partir do 4º, cumpridos os pré-requisitos e as demais exigências da coordenação.", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=181"],
+      },
+    },
   ];
   const preferenceKey = "ufcPlanner:preferredCourse";
   const promptKey = "ufcPlanner:coursePrompt";
@@ -181,9 +199,13 @@
       const source = document.createElement("a");
       source.href = selected.source;
       source.textContent = `Matriz Curricular de ${selected.name}`;
-      document.querySelector(".foot").replaceChildren(
-        "Fonte - ", source,
-      );
+      const footer = document.querySelector(".foot");
+      footer.replaceChildren("Fonte - ", source);
+      if (selected.sourceNote) {
+        const note = document.createElement("span");
+        note.textContent = selected.sourceNote;
+        footer.append(document.createElement("br"), note);
+      }
     }
     const pinButton = document.querySelector("#pin-course");
     const pinnedLabel = document.querySelector("#pinned-label");

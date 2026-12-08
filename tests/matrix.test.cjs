@@ -4,13 +4,14 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
   ["Produção", productionCourses, productionOptatives, productionHoursById, 3376, 25, 1120],
   ["Mecânica", mechanicalCourses, mechanicalOptatives, mechanicalHoursById, 3344, 32, 2016],
   ["Elétrica", electricalCourses, electricalOptatives, electricalHoursById, 3212, 40, 2448],
+  ["Alimentos", foodCourses, foodOptatives, foodHoursById, 3548, 24, 1488],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -82,4 +83,17 @@ test("Elétrica: total oficial, correquisitos e horas de extensão", () => {
       assert.ok(!byId.get(lab)[6].includes(id), lab);
     }
   }
+});
+
+test("Alimentos: matriz de 2027.1, carga por semestre e extensão sem dupla contagem", () => {
+  const [rows, courses] = runInNewContext(source + "\n[foodRegular, foodCourses]");
+  const terms = [416, 384, 416, 432, 368, 352, 304, 192, 276, 64];
+  for (const [i, hours] of terms.entries()) {
+    assert.equal(courses.filter((row) => row[3] === i + 1).reduce((sum, row) => sum + row[5], 0), hours);
+  }
+  assert.equal(rows.filter((row) => row[2] !== "continuous").reduce((sum, row) => sum + row[3][2], 0), 176);
+  assert.deepEqual(Array.from(rows.filter((row) => row[2] === "continuous"), (row) => [row[0], row[3].reduce((sum, h) => sum + h, 0)]), [
+    ["ac", 120], ["ucee", 224],
+  ]);
+  assert.equal(courses.reduce((sum, row) => sum + row[5], 0) + 320, 3868);
 });

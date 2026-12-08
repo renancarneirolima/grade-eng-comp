@@ -8,6 +8,7 @@ cases = [
     ("producao", "CB0704", "CB0705"),
     ("mecanica", "calc1", "calc2"),
     ("eletrica", "calc1", "calc2"),
+    ("alimentos", "calc1", "calc2"),
 ]
 
 with sync_playwright() as p:

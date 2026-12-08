@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 300">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".65"/><stop offset=".94" stop-color="white"/></linearGradient>
+    <mask id="edge"><rect width="630" height="300" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#F5F2E6" stroke-width=".8" opacity=".18"/>
+      <circle cx="0" cy="0" r="1.5" fill="#F5F2E6" opacity=".27"/>
+    </pattern>
+    <linearGradient id="fruit" x2=".88" y2="1">
+      <stop stop-color="#C55746"/><stop offset=".6" stop-color="#9E2A22"/><stop offset="1" stop-color="#731F20"/>
+    </linearGradient>
+    <path id="tooth" d="M-9-69v-11a3 3 0 0 1 3-3H6a3 3 0 0 1 3 3v11z"/>
+  </defs>
+  <g mask="url(#edge)">
+    <path d="M55 0h575v300H55z" fill="url(#grid)"/>
+    <g fill="none" stroke="#F5F2E6" opacity=".23">
+      <path d="M147 213h178l27-27h43m-227 71h195l28-28h239M262 71h85l32 32h60M365 30h164l26 26h75M577 216h36m-12-12v24" stroke-width="1.3"/>
+      <path d="M382 255h214m-214-6v12m214-12v12m-201-3v6m188-6v6" stroke-width="1.2"/>
+      <circle cx="347" cy="71" r="3"/><circle cx="325" cy="213" r="4"/><circle cx="555" cy="56" r="3"/>
+    </g>
+    <!-- Nearly all of the gear sits behind the apple. -->
+    <g transform="translate(533 149) rotate(8)" fill="#A06A63" stroke="#5A1E1A" stroke-width="1.6" opacity=".82">
+      <use href="#tooth"/><use href="#tooth" transform="rotate(30)"/><use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(150)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(210)"/><use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(300)"/><use href="#tooth" transform="rotate(330)"/>
+      <circle r="71"/>
+      <circle r="61" fill="none" stroke="#F5F2E6" opacity=".42"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M498 100q6-26-12-49" fill="none" stroke="#5A1E1A" stroke-width="9"/>
+      <path d="M499 75c9-27 32-35 56-30-9 22-26 38-56 30z" fill="#91B46C" stroke="#5A1E1A" stroke-width="2.5"/>
+      <path d="M501 74q20-14 43-23" fill="none" stroke="#F5F2E6" stroke-width="1.5" opacity=".45"/>
+      <path d="M501 100c-17-5-35-17-60-9-36 11-51 45-46 80 4 34 26 71 55 78 21 5 35-7 49-7 15 0 29 12 48 6 29-9 49-54 51-86 3-35-15-66-48-73-19-4-34 8-49 11z" fill="url(#fruit)" stroke="#5A1E1A" stroke-width="3"/>
+      <path d="M417 141c5-16 14-27 28-33m-29 46-.5 3" fill="none" stroke="#F5F2E6" stroke-width="3" opacity=".68"/>
+      <path d="M563 201q-13 25-29 30m30-93c-4-14-12-22-21-25" fill="none" stroke="#5A1E1A" stroke-width="1.5" opacity=".64"/>
+    </g>
+  </g>
+</svg>
