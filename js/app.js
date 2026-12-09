@@ -119,27 +119,44 @@ loadPlan(currentRaw);
 const termName = (t) => `${t}º semestre`;
 const prerequisiteGroups = (c) => c[6].map((group) => Array.isArray(group) ? group : [group]);
 const needsCourse = (course, id) => prerequisiteGroups(course).some((group) => group.includes(id));
-function prerequisiteMet(course, id, path, includeThresholds) {
+function prerequisiteMet(course, id, path, qualifiedThresholds) {
   return (config.enrolmentAlternatives?.[course[0]] === id && enrolled.has(id))
-    || validCompletion(id, path, includeThresholds);
+    || validCompletion(id, path, qualifiedThresholds);
 }
-function validCompletion(id, path = new Set(), includeThresholds = true) {
+function validCompletion(id, path = new Set(), qualifiedThresholds) {
   if (!done.has(id) || !byId[id] || path.has(id)) return false;
   const course = byId[id], nextPath = new Set([...path, id]);
-  return prerequisiteGroups(course).every((group) => group.some((req) => prerequisiteMet(course, req, nextPath, includeThresholds)))
-    && (!includeThresholds || !academicHoursMissing(course));
+  if (config.minimumBefore?.[id]
+      && (qualifiedThresholds ? !qualifiedThresholds.has(id) : academicHoursMissing(course))) return false;
+  return prerequisiteGroups(course).every((group) => group.some((req) => prerequisiteMet(course, req, nextPath, qualifiedThresholds)));
 }
 function academicHoursBefore(id) {
-  const valid = courses.filter((c) => c[0] !== id && validCompletion(c[0], new Set(), false));
-  const requiredHours = valid.filter((c) => baseCourseIds.has(c[0]) && c[3] !== "continuous")
-    .reduce((sum, c) => sum + c[5], 0);
-  const validIds = new Set(valid.map((c) => c[0]));
-  const electives = selectedOptatives.filter((item) => !item.historical && validIds.has(item.id));
-  const sumHours = (items) => items.reduce((sum, item) => sum + item.hours, 0);
-  const electiveHours = sumHours(electives.filter((item) => !item.free))
-    + Math.min(config.freeHours, sumHours(electives.filter((item) => item.free)));
-  return requiredHours + Math.min(config.electiveMinimum, electiveHours)
-    + Object.values(continuousHours).reduce((sum, hours) => sum + hours, 0);
+  const qualifiedThresholds = new Set();
+  function count() {
+    const valid = courses.filter((course) => validCompletion(course[0], new Set([id]), qualifiedThresholds));
+    const requiredHours = valid.filter((c) => baseCourseIds.has(c[0]) && c[3] !== "continuous")
+      .reduce((sum, c) => sum + c[5], 0);
+    const validIds = new Set(valid.map((c) => c[0]));
+    const electives = selectedOptatives.filter((item) => !item.historical && validIds.has(item.id));
+    const sumHours = (items) => items.reduce((sum, item) => sum + item.hours, 0);
+    const electiveHours = sumHours(electives.filter((item) => !item.free))
+      + Math.min(config.freeHours, sumHours(electives.filter((item) => item.free)));
+    return requiredHours + Math.min(config.electiveMinimum, electiveHours)
+      + Object.values(continuousHours).reduce((sum, hours) => sum + hours, 0);
+  }
+  // Count threshold-gated components only after qualifying without their own hours.
+  // A later milestone (such as TCC) cannot count toward an earlier one (estágio).
+  const candidates = Object.entries(config.minimumBefore ?? {}).filter(
+    ([key]) => key !== id && done.has(key) && defaultSemesters[key] <= defaultSemesters[id],
+  );
+  let total = count();
+  let eligible = candidates.filter(([key, minimum]) => total >= minimum && !qualifiedThresholds.has(key));
+  while (eligible.length) {
+    for (const [key] of eligible) qualifiedThresholds.add(key);
+    total = count();
+    eligible = candidates.filter(([key, minimum]) => total >= minimum && !qualifiedThresholds.has(key));
+  }
+  return total;
 }
 function academicHoursMissing(course) {
   const minimum = config.minimumBefore?.[course[0]];
@@ -652,7 +669,7 @@ function open(c) {
     minimum = config.minimumBefore?.[c[0]],
     alternate = config.enrolmentAlternatives?.[c[0]];
   const moveSection = `<details class="move-course"><summary>Mover de semestre</summary><label class="semester-select" for="move-semester">Novo semestre</label><select id="move-semester">${semesterOptions(c[3])}</select><button id="move-course">Mover disciplina</button></details>`;
-  const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">Manual oficial</a>.</p>` : "";
+  const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">${guidance[2] ?? "Manual oficial"}</a>.</p>` : "";
   const hoursSection = minimum ? `<p><strong>Horas válidas:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
   const enrolmentSection = alternate && !validCompletion(alternate)
     ? `<p><label><input type="checkbox" id="stage-enrolled" ${enrolled.has(alternate) ? "checked" : ""}> Já estou matriculado em Estágio Supervisionado</label></p>` : "";

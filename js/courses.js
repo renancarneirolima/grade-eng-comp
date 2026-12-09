@@ -32,9 +32,10 @@
       storagePrefix: "ufcPlanner:producao:2023.1:",
       totalMinimum: 3696,
       electiveMinimum: 320,
-      minimumBefore: { TK0277: 2700 },
+      minimumBefore: { TK0238: 2700, TK0277: 2700 },
       enrolmentAlternatives: { TK0277: "TK0238" },
       guidance: {
+        TK0238: ["O estágio obrigatório exige 2.700 h integralizadas no histórico. A coordenação confirma as horas e formaliza a matrícula.", "https://producao.ufc.br/wp-content/uploads/2025/05/pop-009.pdf#page=6", "Procedimento oficial"],
         TK0277: ["A matrícula exige 2.700 h concluídas, Projeto de Graduação concluído e Estágio Supervisionado concluído ou com matrícula ativa. A grade não consulta o SIGAA.", "https://producao.ufc.br/wp-content/uploads/2025/04/manual-tcc-depro-2025-versAo-final.pdf#page=2"],
       },
       freeHours: 128,

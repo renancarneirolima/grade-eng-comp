@@ -246,7 +246,7 @@ const productionCourses = [
   ["TK0233", "TK0233", "Finanças empresariais", 8, 4, 64, ["TK0265"]],
   ["TK0271", "TK0271", "Inovação, empreendedorismo e modelagem de negócios", 8, 4, 64, ["TK0259"]],
   ["TK0272", "TK0272", "Administração mercadológica", 8, 4, 64, ["TK0142"]],
-  ["TK0238", "TK0238", "Estágio supervisionado", 9, 10, 160, [], "A matriz posiciona o estágio no 9º semestre. Consulte as normas da Coordenação antes de iniciar."],
+  ["TK0238", "TK0238", "Estágio supervisionado", 9, 10, 160, []],
   ["TK0273", "TK0273", "Ergonomia", 9, 4, 64, ["TK0266"]],
   ["TK0274", "TK0274", "Projeto integrador", 9, 4, 64, ["TK0259"]],
   ["TK0275", "TK0275", "Projeto de graduação", 9, 2, 32, ["TK0259"]],

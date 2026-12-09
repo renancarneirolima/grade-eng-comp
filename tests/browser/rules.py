@@ -21,6 +21,12 @@ with sync_playwright() as p:
   plan={'done':required,'hours':{'EXT0018':min(160,p_hours),'ZZ002':max(0,p_hours-160)}}
   pg.evaluate('(d) => localStorage.setItem("ufcPlanner:producao:2023.1:PlanV1",JSON.stringify(d))',plan)
   pg.reload()
+  stage=pg.locator('[data-course-id=TK0238]')
+  expect(stage).to_have_class(re.compile(r'\b'+('available' if n==2700 else 'locked')+r'\b'))
+  stage.click()
+  expect(pg.locator('#detail')).to_contain_text(f'{n:,}'.replace(',', '.')+' / 2.700 h')
+  expect(pg.get_by_role('link',name='Procedimento oficial')).to_have_attribute('href',re.compile('pop-009'))
+  pg.locator('#close').click()
   tcc=pg.locator('[data-course-id=TK0277]')
   expect(tcc).to_have_class(re.compile(r'\blocked\b'))
   tcc.click()
@@ -30,6 +36,24 @@ with sync_playwright() as p:
   assert 'TK0238' not in pg.evaluate('JSON.parse(localStorage.getItem("ufcPlanner:producao:2023.1:PlanV1")).done')
   pg.reload()
   expect(tcc).to_have_class(re.compile(r'\b'+('available' if n==2700 else 'locked')+r'\b'))
+ p_hours=2699-raw
+ stale={'done':required+['TK0238','TK0277'],'hours':{'EXT0018':min(160,p_hours),'ZZ002':max(0,p_hours-160)},'enrolled':['TK0238']}
+ pg.evaluate('(d) => localStorage.setItem("ufcPlanner:producao:2023.1:PlanV1",JSON.stringify(d))',stale)
+ pg.reload()
+ expect(pg.locator('[data-course-id=TK0238]')).to_have_class(re.compile(r'\binconsistent\b'))
+ expect(pg.locator('[data-course-id=TK0277]')).to_have_class(re.compile(r'\binconsistent\b'))
+ pg.locator('[data-course-id=TK0277]').click()
+ expect(pg.locator('#detail')).to_contain_text('2.699 / 2.700 h')
+ pg.locator('#close').click()
+ p_hours=2700-raw
+ stale['hours']={'EXT0018':min(160,p_hours),'ZZ002':max(0,p_hours-160)}
+ pg.evaluate('(d) => localStorage.setItem("ufcPlanner:producao:2023.1:PlanV1",JSON.stringify(d))',stale)
+ pg.reload()
+ expect(pg.locator('[data-course-id=TK0238]')).to_have_class(re.compile(r'\bdone\b'))
+ expect(pg.locator('[data-course-id=TK0277]')).to_have_class(re.compile(r'\bdone\b'))
+ pg.locator('[data-course-id=TK0277]').click()
+ expect(pg.locator('#detail')).to_contain_text('2.860 / 2.700 h')
+ print('OK: estágio e TCC não usam suas próprias horas para alcançar a carga mínima.')
  print('OK: TCC de Produção bloqueado a 2.699 h, liberado a 2.700 h com estágio matriculado sem contar as 160 h.')
  pg.goto(base+'computacao')
  rows=pg.evaluate('computingCourses')
