@@ -1408,3 +1408,38 @@ body { min-height: 100vh; background-repeat: no-repeat; }
   .panel:has(#toggle, #save-hours) :is(button, #hours-input, #move-semester) { min-height: 44px; }
   .panel:has(#toggle, #save-hours) .close { top: 1px; right: 5px; min-width: 44px; }
 }
+
+body[data-course-theme="quimica"] {
+  --ui-accent: #226355;
+  --ui-title: #174b42;
+  --ui-muted-accent: #47645e;
+  --ui-soft: #e2f2eb;
+  --ui-hover: #f4faf7;
+  --ui-border: #c9e1d6;
+  --ui-outline: #638e83;
+  --ui-glow: #dbf2e7;
+  --ui-shadow: #284f4730;
+  --paper: #f5faf7;
+  --line: #dcebe3;
+}
+[data-theme="quimica"] {
+  --course-accent: #aee7d3;
+  --course-border: #5c8a89;
+  --banner-image: url("../assets/quimica.svg?v=1");
+  --banner-color: linear-gradient(108deg, #172429, #21463f 68%, #40304b);
+}
+.planner-banner[data-theme="quimica"] .course-nav :is(a, button) {
+  background: #203834; border-color: #6d9287;
+}
+.planner-banner[data-theme="quimica"] .course-nav :is(a, button):hover { background: #31544b; }
+.planner-banner[data-theme="quimica"] .course-nav :is(a, button):focus-visible { outline-color: #aee7d3; }
+.planner-banner[data-theme="quimica"] .course-nav span { background: #aee7d3; color: #172d27; }
+.elective-groups { margin: 0 0 12px; padding: 3px 10px; border: 1px solid var(--ui-border); border-radius: 7px; }
+.elective-groups div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.elective-groups dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ui-title); }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="quimica"] {
+    background: linear-gradient(90deg,#162729ed 8%,#16272999 58%,transparent 96%),
+      var(--banner-image) calc(100% + 53px) center / auto 100% no-repeat, var(--banner-color);
+  }
+}

@@ -205,6 +205,27 @@
         TJ0105: ["A segunda etapa exige a conclusão da primeira e segue o cronograma de orientação e apresentação da UFC.", "https://engmet.ufc.br/wp-content/uploads/2025/04/manual-de-projeto-de-final-de-curso.pdf"],
       },
     },
+    {
+      id: "quimica",
+      name: "Engenharia Química",
+      location: "Fortaleza",
+      courses: chemicalCourses,
+      hoursById: chemicalHoursById,
+      optatives: chemicalOptatives,
+      electiveGroups: chemicalElectiveGroups,
+      electiveNotices: chemicalElectiveNotices,
+      storagePrefix: "ufcPlanner:quimica:2023.1:",
+      totalMinimum: 3600,
+      electiveMinimum: 144,
+      freeHours: 0,
+      practicalLabels: { TF0336: "Estágio (prática)" },
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657478&lc=pt_BR",
+      sourceNote: "Formação regular. Optativas suplementares não substituem as 32 h de Humanidades.",
+      guidance: {
+        TF0336: ["Previsto no 10º semestre. O PPC recomenda estagiar depois do 5º semestre, mas não impõe pré-requisito.", "https://si3.ufc.br/sigaa/verProducao?idProducao=2778566&key=da8d946d081eea7fe6b0692d4e2956de"],
+        TF0337: ["O Quadro 4.12(J) do PPC indica Projeto Industrial I; o SIGAA público não lista esse requisito. Confirme com a coordenação antes da matrícula.", "https://si3.ufc.br/sigaa/verProducao?idProducao=2778566&key=da8d946d081eea7fe6b0692d4e2956de"],
+      },
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

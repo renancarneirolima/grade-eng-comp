@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -17,6 +17,7 @@ const matrices = runInNewContext(source + `\n[
   ["Energias Renováveis", renewableCourses, renewableOptatives, renewableHoursById, 3280, 39, 2448],
   ["Telecomunicações", telecomCourses, telecomOptatives, telecomHoursById, 2832, 40, 2416],
   ["Metalúrgica", metallurgyCourses, metallurgyOptatives, metallurgyHoursById, 3024, 41, 2560],
+  ["Química", chemicalCourses, chemicalOptatives, chemicalHoursById, 3456, 35, 1856],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -204,4 +205,21 @@ test("Metalúrgica: matriz regular, extensão e quatro ênfases da UFC", () => {
   assert.ok(tracks.every((t) => t.ids.reduce((sum, id) => sum + opts.get(id)[1], 0) >= t.minimum));
   assert.ok(tracks.every((t) => !t.ids.includes("opt-TJ0090")));
   assert.deepEqual(Array.from(opts.get("opt-TJ0093")[3]), ["opt-TJ0090"]);
+});
+
+test("Engenharia Química: matriz regular, extensão e grupos optativos", () => {
+  const [, required, electives, hours] = matrices[10];
+  assert.equal(required.length, 53);
+  const sum = (rows, index) => rows.reduce((total, row) => total + row[index], 0);
+  assert.equal(sum(required.filter((c) => c[3] !== "continuous"), 5), 3008);
+  assert.equal(sum(required.filter((c) => c[3] === "continuous"), 5), 448);
+  assert.equal(required.reduce((total, row) => total + hours[row[0]][2], 0), 360);
+  assert.equal(hours.TF0021[2], 16);
+  assert.equal(hours.TF0023[2], 16);
+  assert.equal(hours.TF0336[1], 160);
+  assert.equal(hours.TF0337[1], 48);
+  const groups = runInNewContext(source + "\nchemicalElectiveGroups");
+  assert.equal(groups[0].minimum, 32);
+  assert.equal(groups[0].ids.join(","), "opt-HLL0077,opt-LAB0026,opt-PC0353,opt-TL0002");
+  assert.equal(sum(required, 5) + groups[0].minimum + 112, 3600);
 });

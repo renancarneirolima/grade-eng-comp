@@ -132,6 +132,27 @@ function validCompletion(id, path = new Set(), qualifiedThresholds) {
       && (qualifiedThresholds ? !qualifiedThresholds.has(id) : academicHoursMissing(course))) return false;
   return prerequisiteGroups(course).every((group) => group.some((req) => prerequisiteMet(course, req, nextPath, qualifiedThresholds)));
 }
+// Named buckets are disjoint. Extra hours in one do not substitute for another.
+function electiveCredits(items, separateExtension = false) {
+  const groups = (config.electiveGroups ?? []).map((group) => ({ ...group, completed: 0 }));
+  let listed = 0, free = 0;
+  for (const item of items) {
+    if (item.historical) continue;
+    if (item.free) {
+      free += item.hours;
+      continue;
+    }
+    const hours = item.hours - (separateExtension ? (config.hoursById[item.id]?.[2] ?? 0) : 0);
+    const group = groups.find((entry) => entry.ids.includes(item.id));
+    if (group) group.completed += hours;
+    else listed += hours;
+  }
+  const ordinaryMinimum = config.electiveMinimum - groups.reduce((sum, group) => sum + group.minimum, 0);
+  const ordinary = listed + Math.min(config.freeHours, free);
+  return { groups, ordinaryMinimum, ordinary,
+    counted: Math.min(ordinaryMinimum, ordinary)
+      + groups.reduce((sum, group) => sum + Math.min(group.minimum, group.completed), 0) };
+}
 function academicHoursBefore(id) {
   const qualifiedThresholds = new Set();
   function count() {
@@ -140,10 +161,7 @@ function academicHoursBefore(id) {
       .reduce((sum, c) => sum + c[5], 0);
     const validIds = new Set(valid.map((c) => c[0]));
     const electives = selectedOptatives.filter((item) => !item.historical && validIds.has(item.id));
-    const sumHours = (items) => items.reduce((sum, item) => sum + item.hours, 0);
-    const electiveHours = sumHours(electives.filter((item) => !item.free))
-      + Math.min(config.freeHours, sumHours(electives.filter((item) => item.free)));
-    return requiredHours + Math.min(config.electiveMinimum, electiveHours)
+    return requiredHours + electiveCredits(electives).counted
       + Object.values(continuousHours).reduce((sum, hours) => sum + hours, 0);
   }
   // Count threshold-gated components only after qualifying without their own hours.
@@ -566,7 +584,7 @@ function render() {
           Math.max(0, byId[extensionTarget][5] - (continuousHours[extensionTarget] || 0)))
       : 0,
     countedHours = eligibleRequired + recordedContinuous + extensionContribution
-      + Math.min(config.electiveMinimum, validListed - electiveExtension + Math.min(config.freeHours, validFree)),
+      + electiveCredits(validElectives, !!config.electiveExtension).counted,
     available = regular.filter((c) => state(c) === "available" && !electiveRequirementsUnknown(c[0])).length,
     pct = Math.min(100, Math.floor(countedHours * 10000 / config.totalMinimum) / 100);
   document.querySelector("#plan-warning").textContent = issues.length
@@ -847,6 +865,8 @@ function electiveTrackDetails() {
 }
 function electiveTrackLabel(id) {
   const track = config.electiveTracks?.find((t) => t.ids.includes(id));
+  const group = config.electiveGroups?.find((entry) => entry.ids.includes(id));
+  if (group) return `<p><strong>Grupo:</strong> ${escapeHTML(group.name)}</p>`;
   return track ? `<p><strong>Ênfase:</strong> ${escapeHTML(track.name)}</p>` : "";
 }
 function openOptatives() {
@@ -854,20 +874,28 @@ function openOptatives() {
   clearDependentPreview();
   previewPendingPrereqs();
   const freeHours = usedFreeHours();
+  const freeButton = config.freeHours > 0 || freeHours > 0
+    ? `<button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}`
+    : "";
+  const progress = electiveCredits(selectedOptatives.filter((item) => validCompletion(item.id)));
+  const groups = progress.groups.length
+    ? `<dl class="elective-groups"><div><dt>Optativas Gerais</dt><dd>${Math.min(progress.ordinary, progress.ordinaryMinimum)} / ${progress.ordinaryMinimum} h</dd></div>${progress.groups.map((g) => `<div><dt>${escapeHTML(g.name)}</dt><dd>${Math.min(g.completed, g.minimum)} / ${g.minimum} h</dd></div>`).join("")}</dl>`
+    : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3>${electiveTrackDetails()}${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}<button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>Optativas</h3>${electiveTrackDetails()}${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}${groups}${freeButton}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(({ id, name, hours }, index) => {
         const selected = selectedOptatives.some((item) => item.id === id);
-        return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;
+        const group = config.electiveGroups?.find((entry) => entry.ids.includes(id));
+        return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : group ? `${escapeHTML(group.name)} · ${hours} h` : `${hours} h`}</small></button>`;
       })
       .join("")}</div>`;
   focusPanelHeading();
-  document.querySelector("#free-optative").onclick = openFreeOptative;
+  document.querySelector("#free-optative")?.addEventListener("click", openFreeOptative);
   document.querySelector("#optative-search").oninput = (e) => {
     const query = normalizeSearch(e.target.value.trim());
     document.querySelectorAll(".optative-choice").forEach((button) => {
       const { name, id } = optatives[Number(button.dataset.index)];
-      const trackName = config.electiveTracks?.find((t) => t.ids.includes(id))?.name ?? "";
+      const trackName = [...(config.electiveTracks ?? []), ...(config.electiveGroups ?? [])].find((t) => t.ids.includes(id))?.name ?? "";
       button.hidden = !!query && !normalizeSearch(name).includes(query) && !normalizeSearch(trackName).includes(query);
     });
   };
