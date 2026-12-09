@@ -67,6 +67,21 @@ test("Mecânica: extensão, etapas acadêmicas e equivalências do PPC", () => {
   assert.deepEqual(plain(list.get("tribologia")[3]), ["qui", "estatica"]);
 });
 
+test("Computação: matriz 2024.1 e pré-requisito de estágio do manual", () => {
+  const [, required, elective, hours] = matrices[0];
+  const byId = new Map(required.map(row => [row[0], row]));
+  const regular = required.filter(row => row[3] !== "continuous");
+  assert.equal(byId.get("ed")[2], "Estruturas de Dados");
+  assert.equal(byId.get("ac")[5], 136);
+  assert.equal(byId.get("ext")[5], 264);
+  assert.equal(regular.reduce((sum, row) => sum + hours[row[0]][2], 0), 96);
+  assert.equal(required.reduce((sum, row) => sum + row[5], 0) + 512, 3600);
+  assert.deepEqual(Array.from(byId.get("est")[6]), Array.from(regular.filter(row => row[3] <= 6), row => row[0]));
+  assert.deepEqual(Array.from(byId.get("pfc1")[6]), ["pi4"]);
+  assert.deepEqual(Array.from(byId.get("pfc2")[6]), ["pfc1"]);
+  assert.ok(elective.filter(row => ["TI0189", "TI0190"].includes(row[2])).every(row => !row[3].length));
+});
+
 test("Elétrica: total oficial, correquisitos e horas de extensão", () => {
   const [, required, elective, hours] = matrices[3];
   const [, coreqs] = runInNewContext(source + "\n[electricalCourses,electricalCorequisites]");

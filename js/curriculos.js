@@ -12,7 +12,7 @@ const computingCourses = [
   ["fmc", "", "Fundamentos Matemáticos da Computação", 2, 4, 64, []],
   ["poo", "", "Programação Orientada a Objetos", 2, 4, 64, ["prog"]],
   ["calc3", "", "Cálculo Fundamental III", 3, 4, 64, ["calc2"]],
-  ["ed", "", "Estrutura de Dados", 3, 4, 64, ["fmc", "prog"]],
+  ["ed", "", "Estruturas de Dados", 3, 4, 64, ["fmc", "prog"]],
   ["eletro", "", "Eletromagnetismo Básico", 3, 4, 64, ["calc2", "fis2"]],
   ["dig", "", "Eletrônica Digital", 3, 6, 96, ["prog"]],
   ["circ", "", "Circuitos Elétricos", 3, 4, 64, ["alg"]],
