@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -14,6 +14,7 @@ const matrices = runInNewContext(source + `\n[
   ["Alimentos", foodCourses, foodOptatives, foodHoursById, 3548, 24, 1488],
   ["Ambiental e Sanitária", environmentalCourses, environmentalOptatives, environmentalHoursById, 3520, 25, 1440],
   ["Civil", civilCourses, civilOptatives, civilHoursById, 3360, 65, 3152],
+  ["Energias Renováveis", renewableCourses, renewableOptatives, renewableHoursById, 3280, 39, 2448],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -141,4 +142,19 @@ test("Civil: distribuição por semestre, extensão, estágio e correquisitos", 
   assert.deepEqual([...stage[4]].sort(), Array.from(regular.filter(r => r[2]===6), r => r[0]).sort());
   assert.equal(coreqs["eletrotecnica-residencial"][0],"laboratorio-de-eletrotecnica-residencial");
   assert.equal(coreqs["projeto-final-de-curso-1"][0],"projeto-integrador-3-desenvolvimento-de-projetos-multidisciplinares");
+});
+
+test("Energias Renováveis: matriz 2026.1, extensão e pré-requisitos de PFC", () => {
+  const [regular, elective] = runInNewContext(source + "\n[renewableRegular,renewableElectives]");
+  const rows = new Map(regular.map(row => [row[0], row]));
+  assert.deepEqual(Array.from(regular.filter(row => row[2] === "continuous"), row => [row[0], row[3].reduce((a, b) => a + b)]), [
+    ["EER0002", 64], ["EXT0052", 160],
+  ]);
+  assert.equal(regular.filter(row => row[2] !== "continuous").reduce((sum, row) => sum + row[3][2], 0), 200);
+  assert.deepEqual(Array.from(rows.get("TE0423")[4]), ["TE0433", "TL0026", "TE0419", "TE0409", "TE0408"]);
+  assert.equal(rows.get("TE0423")[2], 9);
+  assert.deepEqual(Array.from(rows.get("TE0435")[4]), ["TE0404", "TE0430"]);
+  assert.equal(elective.find(row => row[0] === "TH0179")[2], 96);
+  assert.deepEqual(Array.from(elective.find(row => row[0] === "TH0179")[3]), [64, 32, 0, 0]);
+  assert.equal(regular.reduce((sum, row) => sum + row[3].reduce((a, b) => a + b), 0) + 320, 3600);
 });

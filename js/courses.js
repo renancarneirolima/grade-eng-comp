@@ -129,6 +129,26 @@
         "estagio-curricular-supervisionado": ["O estágio exige aprovação em todas as obrigatórias do 6º semestre. Consulte o PPC e o manual para a formalização.", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2766544&key=cb4d980bbead023a8b88b71127a9a472#page=67"],
       },
     },
+    {
+      id: "renovaveis",
+      name: "Engenharia de Energias Renováveis",
+      location: "Fortaleza",
+      courses: renewableCourses,
+      hoursById: renewableHoursById,
+      optatives: renewableOptatives,
+      storagePrefix: "ufcPlanner:renovaveis:2026.1:",
+      totalMinimum: 3600,
+      electiveMinimum: 320,
+      freeHours: 128,
+      practicalLabels: { EER0002: "Atividades Complementares", TE0264: "Estágio (prática)", TE0423: "Prática" },
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=75776991&lc=pt_BR",
+      sourceNote: "O SIGAA define os totais e o catálogo. Confira com a coordenação os códigos antigos nos requisitos do Projeto Final de Curso.",
+      electiveNotice: "Os requisitos disponíveis seguem o PPC. Confirme no SIGAA antes de se matricular.",
+      guidance: {
+        TE0264: ["A matriz sugere o 9º semestre. O PPC permite a matrícula a partir do 5º semestre, após formalizar o estágio.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3788490&key=1e04228f6b704d6e994246c9e4955468#page=95"],
+        TE0423: ["Atividade anual (9º e 10º semestres). O PPC indica Projeto Integrador I, mas o código listado no SIGAA não é o do componente atual. Confirme a matrícula com a coordenação.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3788490&key=1e04228f6b704d6e994246c9e4955468#page=78"],
+      },
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

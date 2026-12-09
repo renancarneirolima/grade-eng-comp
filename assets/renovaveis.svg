@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#24223c" stop-opacity="0"/><stop offset=".46" stop-color="#303052"/><stop offset="1" stop-color="#424664"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ddd3ff" stroke-opacity=".1"/>
+    </pattern>
+    <linearGradient id="glass" x2=".75" y2="1">
+      <stop stop-color="#687fbc"/><stop offset="1" stop-color="#334575"/>
+    </linearGradient>
+    <path id="blade" d="M2-5Q6-36 2-75Q0-93-4-88L-9-13-5-4Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h780v300H0z"/>
+  <path fill="url(#grid)" d="M300 0h480v300H300z"/>
+  <circle cx="656" cy="117" r="76" fill="#e5bb79"/>
+  <path d="M579 128h152m-146 13h145m-138 14h132m-122 14h112m-98 14h83" stroke="#bd8b66" fill="none" opacity=".65"/>
+  <path fill="#353454" d="m285 224 98-32 65 17 76-31 87 34 80-24 89 19v93H285z"/>
+  <path d="m345 225 86-18 68 22 62-22 96 26 54-10 69 15v62H345z" fill="#252843"/>
+  <g transform="translate(566 132)">
+    <path d="M-2 4-6 99H7L2 4Z" fill="#e6e2ef"/>
+    <path d="m2 4 3 95h3L4 5" fill="#a79cb9"/>
+    <g fill="#f3edf7">
+      <use href="#blade" transform="rotate(14)"/>
+      <use href="#blade" transform="rotate(134)"/>
+      <use href="#blade" transform="rotate(254)"/>
+    </g>
+    <circle r="6" fill="#a59dbb" stroke="#eee8f6" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(714 157) scale(.62)" opacity=".86">
+    <path d="M-2 3-6 95H6L2 3Z" fill="#d8d2e6"/>
+    <g fill="#f1e7ed">
+      <use href="#blade" transform="rotate(-23)"/>
+      <use href="#blade" transform="rotate(97)"/>
+      <use href="#blade" transform="rotate(217)"/>
+    </g>
+    <circle r="6" fill="#b9a7c2"/>
+  </g>
+  <g transform="translate(602 222)">
+    <path d="m0 0 146 0 27 44H-36z" fill="url(#glass)" stroke="#bec9e8" stroke-width="2"/>
+    <path d="M-11 13h164m-174 14h184m-140-27-26 44m51-44-14 44M74 0l-3 44m27-44 10 44m14-44 23 44" stroke="#a7b4db" stroke-width="1.2"/>
+    <path d="M-36 44v5h209v-5M-13 49v10m165-10v10" fill="none" stroke="#857ea2" stroke-width="3"/>
+  </g>
+</svg>

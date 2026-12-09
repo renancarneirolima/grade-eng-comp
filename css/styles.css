@@ -106,6 +106,19 @@ body[data-course-theme="civil"] {
   --paper: #fbf8f2;
   --line: #e9ded0;
 }
+body[data-course-theme="renovaveis"] {
+  --ui-accent: #57457e;
+  --ui-title: #453263;
+  --ui-muted-accent: #655674;
+  --ui-soft: #eee8f6;
+  --ui-hover: #f7f3fc;
+  --ui-border: #d9cdea;
+  --ui-outline: #9480b2;
+  --ui-glow: #ece2f6;
+  --ui-shadow: #4a345527;
+  --paper: #faf7fc;
+  --line: #e7ddef;
+}
 * {
   box-sizing: border-box;
 }
@@ -1114,6 +1127,12 @@ main {
   --banner-image: url("../assets/civil.svg?v=1");
   --banner-color: linear-gradient(112deg, #29211e 0%, #503627 60%, #64462f 100%);
 }
+[data-theme="renovaveis"] {
+  --course-accent: #f3cd8c;
+  --course-border: #6f6587;
+  --banner-image: url("../assets/renovaveis.svg?v=1");
+  --banner-color: linear-gradient(112deg, #221e36 0%, #2d2846 58%, #3f415d 100%);
+}
 @media (min-width: 801px) {
   #explore-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -1211,6 +1230,10 @@ body[data-course-theme] #planner :is(.course, .toolbar button, .panel button, .p
   .planner-banner[data-theme="mecanica"] {
     background: linear-gradient(90deg, #111a25 13%, #111a258c 54%, transparent 90%),
       var(--banner-image) right 55% / auto 107% no-repeat, #111a25;
+  }
+  .planner-banner[data-theme="renovaveis"] {
+    background: linear-gradient(90deg, #24223ced, #24223c73 55%, transparent 93%),
+      var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
   }
   .planner-banner[data-theme="alimentos"] {
     background: linear-gradient(90deg,#5a1e1ab0 24%,#5a1e1a35 69%,transparent), var(--banner-image) right 3px top 3px / auto 74% no-repeat, var(--banner-color);

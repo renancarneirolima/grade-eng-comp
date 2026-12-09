@@ -1,10 +1,10 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos, Engenharia Ambiental e Sanitária e Engenharia Civil em Fortaleza.
+Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos, Engenharia Ambiental e Sanitária, Engenharia Civil e Engenharia de Energias Renováveis em Fortaleza.
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
-Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) Alimentos (maçã em terracota), Ambiental e Sanitária (tratamento de água em verde-petróleo) e Civil (ponte estaiada em tons de cobre). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
+Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) Alimentos (maçã em terracota), Ambiental e Sanitária (tratamento de água em verde-petróleo) Civil (ponte estaiada em tons de cobre) e Energias Renováveis (eólicas e painel solar ao entardecer). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 
@@ -38,3 +38,9 @@ O Quadro XI rege a divisão e os pré-requisitos de obrigatórias; as horas soma
 ### Engenharia Civil
 
 Fonte: [matriz 2023.1 no SIGAA de Fortaleza](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657474&lc=pt_BR) e [PPC, Quadros 4-8 e 4-9](https://www.si3.ufc.br/sigaa/verProducao?idProducao=2766544&key=cb4d980bbead023a8b88b71127a9a472#page=48). São 3.600 h: 3.056 h dos 62 componentes regulares (incluindo 180 h de extensão, 160 h de estágio e 32 h de PFC), 180 h na UCEE, 124 h complementares e 240 h optativas (até 120 h livres). O catálogo cobre as 65 optativas do Quadro 4-8. Horas de extensão das optativas ficam discriminadas, mas não são descontadas automaticamente da UCEE. Equivalências da última coluna do PPC não são pré-requisitos. Estágio exige todas as obrigatórias do 6º semestre; correquisitos simultâneos de Eletrotécnica, Projetos Integradores e PFC I são representados separadamente.
+
+### Engenharia de Energias Renováveis
+
+A [matriz 2026.1 do SIGAA](https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=75776991&lc=pt_BR) e os [Quadros VIII, IX e XII do PPC](https://si3.ufc.br/sigaa/verProducao?idProducao=3788490&key=1e04228f6b704d6e994246c9e4955468#page=72) indicam 3.600 h: 3.056 h de disciplinas, estágio e PFC (com 200 h de extensão já contabilizadas), 64 h de atividades complementares, 160 h de atividades de extensão e 320 h de optativas (até 128 h livres).
+
+O catálogo e os totais das 39 optativas seguem o SIGAA, que diverge do Quadro IX em dez entradas (três adicionais e sete cargas diferentes). O PFC é anual e seu cartão fica no 9º semestre. O planejador usa Metodologia Científica e Tecnológica (equivalência no Quadro XIII) e Projeto Integrador I (nome indicado no Quadro VIII); o SIGAA ainda lista dois códigos antigos. Confirme o requisito de Projeto Integrador I com a coordenação antes da matrícula.
