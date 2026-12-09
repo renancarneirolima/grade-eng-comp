@@ -124,7 +124,9 @@ function prerequisiteMet(course, id, path, qualifiedThresholds) {
     || validCompletion(id, path, qualifiedThresholds);
 }
 function validCompletion(id, path = new Set(), qualifiedThresholds) {
-  if (!done.has(id) || !byId[id] || path.has(id)) return false;
+  if (!byId[id] || path.has(id)) return false;
+  if (byId[id][3] === "continuous") return (continuousHours[id] || 0) >= byId[id][5];
+  if (!done.has(id)) return false;
   const course = byId[id], nextPath = new Set([...path, id]);
   if (config.minimumBefore?.[id]
       && (qualifiedThresholds ? !qualifiedThresholds.has(id) : academicHoursMissing(course))) return false;

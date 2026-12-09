@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -15,6 +15,7 @@ const matrices = runInNewContext(source + `\n[
   ["Ambiental e Sanitária", environmentalCourses, environmentalOptatives, environmentalHoursById, 3520, 25, 1440],
   ["Civil", civilCourses, civilOptatives, civilHoursById, 3360, 65, 3152],
   ["Energias Renováveis", renewableCourses, renewableOptatives, renewableHoursById, 3280, 39, 2448],
+  ["Telecomunicações", telecomCourses, telecomOptatives, telecomHoursById, 2832, 40, 2416],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -157,4 +158,20 @@ test("Energias Renováveis: matriz 2026.1, extensão e pré-requisitos de PFC", 
   assert.equal(elective.find(row => row[0] === "TH0179")[2], 96);
   assert.deepEqual(Array.from(elective.find(row => row[0] === "TH0179")[3]), [64, 32, 0, 0]);
   assert.equal(regular.reduce((sum, row) => sum + row[3].reduce((a, b) => a + b), 0) + 320, 3600);
+});
+
+test("Telecomunicações: extensão, alternativas, correquisitos e PFC", () => {
+  const [, required, elective, hours] = matrices.at(-1);
+  const coreq = runInNewContext(source + "\ntelecomCorequisites");
+  const req = (id) => required.find(([key]) => key === id)[6];
+  assert.equal(required.length, 46);
+  assert.deepEqual(JSON.parse(JSON.stringify(hours.EXT0043)), [0, 0, 368, 0]);
+  assert.equal(hours.ECT0003.reduce((sum, value) => sum + value, 0), 48);
+  assert.equal(required.filter((row) => Number.isInteger(row[3]) && row[3] < 10).length, 42);
+  assert.equal(req("TI0212").length, 43);
+  assert.ok(req("TI0212").includes("ECT0003"));
+  assert.deepEqual(JSON.parse(JSON.stringify(coreq.TI0195)), ["TI0194"]);
+  assert.equal(Object.keys(coreq).length, 5);
+  const startup = elective.find((row) => row[2] === "TI0230");
+  assert.deepEqual(JSON.parse(JSON.stringify(startup[3])), ["opt-TI0129", ["opt-TI0130", "opt-TI0121"]]);
 });

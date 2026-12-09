@@ -150,6 +150,26 @@
         TE0423: ["Atividade anual (9º e 10º semestres). O PPC indica Projeto Integrador I, mas o código listado no SIGAA não é o do componente atual. Confirme a matrícula com a coordenação.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3788490&key=1e04228f6b704d6e994246c9e4955468#page=78"],
       },
     },
+    {
+      id: "telecom",
+      name: "Engenharia de Telecomunicações",
+      location: "Fortaleza",
+      courses: telecomCourses,
+      hoursById: telecomHoursById,
+      optatives: telecomOptatives,
+      corequisites: telecomCorequisites,
+      storagePrefix: "ufcPlanner:telecom:2024.1:",
+      totalMinimum: 3600,
+      electiveMinimum: 768,
+      freeHours: 128,
+      minimumBefore: { TI0134: 2520, TI0212: 2960 },
+      practicalLabels: { TI0134: "Estágio (prática)", TI0211: "Prática", TI0212: "Prática" },
+      source: "https://telecom.ufc.br/estrutura/",
+      guidance: {
+        TI0134: ["A matrícula exige 2.520 h integralizadas no histórico e a formalização do estágio.", "https://telecom.ufc.br/wp-content/uploads/2025/04/manual-de-estagio-2023.pdf"],
+        TI0212: ["O manual exige 2.960 h integralizadas, as obrigatórias até o 9º semestre e as atividades complementares. A coordenação também precisa aprovar a proposta e a orientação.", "https://telecom.ufc.br/wp-content/uploads/2025/04/manual-de-pfc-2023.pdf#page=3"],
+      },
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

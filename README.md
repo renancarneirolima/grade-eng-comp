@@ -1,10 +1,10 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos, Engenharia Ambiental e Sanitária, Engenharia Civil e Engenharia de Energias Renováveis em Fortaleza.
+Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos, Engenharia Ambiental e Sanitária, Engenharia Civil, Engenharia de Energias Renováveis e Engenharia de Telecomunicações em Fortaleza.
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
-Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) Alimentos (maçã em terracota), Ambiental e Sanitária (tratamento de água em verde-petróleo) Civil (ponte estaiada em tons de cobre) e Energias Renováveis (eólicas e painel solar ao entardecer). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
+Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) Alimentos (maçã em terracota), Ambiental e Sanitária (tratamento de água em verde-petróleo) Civil (ponte estaiada em tons de cobre) e Energias Renováveis (eólicas e painel solar ao entardecer), e Telecomunicações (antena parabólica em vinho e coral). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 
@@ -44,3 +44,10 @@ Fonte: [matriz 2023.1 no SIGAA de Fortaleza](https://www.si3.ufc.br/sigaa/public
 A [matriz 2026.1 do SIGAA](https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=75776991&lc=pt_BR) e os [Quadros VIII, IX e XII do PPC](https://si3.ufc.br/sigaa/verProducao?idProducao=3788490&key=1e04228f6b704d6e994246c9e4955468#page=72) indicam 3.600 h: 3.056 h de disciplinas, estágio e PFC (com 200 h de extensão já contabilizadas), 64 h de atividades complementares, 160 h de atividades de extensão e 320 h de optativas (até 128 h livres).
 
 O catálogo e os totais das 39 optativas seguem o SIGAA, que diverge do Quadro IX em dez entradas (três adicionais e sete cargas diferentes). O PFC é anual e seu cartão fica no 9º semestre. O planejador usa Metodologia Científica e Tecnológica (equivalência no Quadro XIII) e Projeto Integrador I (nome indicado no Quadro VIII); o SIGAA ainda lista dois códigos antigos. Confirme o requisito de Projeto Integrador I com a coordenação antes da matrícula.
+
+
+### Engenharia de Telecomunicações
+
+A matriz 2024.1 de Fortaleza segue o [SIGAA](https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=1994679) e o [PPC, Quadros IX, X e XIII](https://telecom.ufc.br/wp-content/uploads/2025/04/ppc-engtelecom-out2023-final.pdf#page=42). São 3.600 h: 2.416 h de componentes regulares (incluindo estágio e PFC), 48 h de Atividades Complementares, 368 h de UCEE e 768 h de optativas, das quais até 128 h livres. O catálogo contém 40 optativas. A divisão por componente usa o Quadro X quando o SIGAA não detalha; a soma teórica/prática do quadro-resumo diverge em 16 h da soma das linhas, sem diferença no total do curso.
+
+Os pré e correquisitos das obrigatórias seguem a matriz do SIGAA; os das optativas seguem o Quadro X. O [manual de estágio](https://telecom.ufc.br/wp-content/uploads/2025/04/manual-de-estagio-2023.pdf) exige 2.520 h integralizadas. O [manual de PFC](https://telecom.ufc.br/wp-content/uploads/2025/04/manual-de-pfc-2023.pdf#page=3) detalha 2.960 h, obrigatórias até o 9º semestre e atividades complementares para PFC II. A grade estima as horas a partir do plano local, não consulta o histórico acadêmico.
