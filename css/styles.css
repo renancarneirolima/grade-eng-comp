@@ -106,6 +106,19 @@ body[data-course-theme="civil"] {
   --paper: #fbf8f2;
   --line: #e9ded0;
 }
+body[data-course-theme="metalurgica"] {
+  --ui-accent: #904b32;
+  --ui-title: #683521;
+  --ui-muted-accent: #795547;
+  --ui-soft: #f4e7df;
+  --ui-hover: #fdf7f3;
+  --ui-border: #e9cfc0;
+  --ui-outline: #b0795d;
+  --ui-glow: #f4e0d3;
+  --ui-shadow: #66433229;
+  --paper: #fcf8f4;
+  --line: #edddd4;
+}
 body[data-course-theme="telecom"] {
   --ui-accent: #843d59;
   --ui-title: #652b46;
@@ -1140,6 +1153,24 @@ main {
   --banner-image: url("../assets/civil.svg?v=1");
   --banner-color: linear-gradient(112deg, #29211e 0%, #503627 60%, #64462f 100%);
 }
+[data-theme="metalurgica"] {
+  --course-accent: #ffd5ad;
+  --course-border: #996b51;
+  --banner-image: url("../assets/metalurgica.svg?v=1");
+  --banner-color: linear-gradient(109deg, #211e1b 3%, #342821 62%, #533523 100%);
+}
+.planner-banner[data-theme="metalurgica"] .course-nav :is(a, button) {
+  background: #332823; border-color: #92725f;
+}
+.planner-banner[data-theme="metalurgica"] .course-nav :is(a, button):hover { background: #57392a; }
+.planner-banner[data-theme="metalurgica"] .course-nav :is(a, button):focus-visible { outline-color: #ffd5ad; }
+.planner-banner[data-theme="metalurgica"] .course-nav span { background: #ffd5ad; color: #392219; }
+.track-status { margin: 5px 0 0; color: var(--ui-title); font-size: .84rem; }
+.elective-tracks { padding: 9px 11px; margin: 0 0 10px; border: 1px solid var(--ui-border); border-radius: 7px; }
+.elective-tracks summary { cursor: pointer; }
+.elective-tracks dl { margin-bottom: 0; }
+.elective-tracks dl div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+.elective-tracks dd { flex-shrink: 0; margin: 0; }
 [data-theme="telecom"] {
   --course-accent: #ffd5ba;
   --course-border: #85566c;
@@ -1258,6 +1289,10 @@ body[data-course-theme] #planner :is(.course, .toolbar button, .panel button, .p
   .planner-banner[data-theme="mecanica"] {
     background: linear-gradient(90deg, #111a25 13%, #111a258c 54%, transparent 90%),
       var(--banner-image) right 55% / auto 107% no-repeat, #111a25;
+  }
+  .planner-banner[data-theme="metalurgica"] {
+    background: linear-gradient(90deg,#2a221ded 8%,#2a221d99 58%,transparent),
+      var(--banner-image) calc(100% + 63px) center / auto 100% no-repeat, var(--banner-color);
   }
   .planner-banner[data-theme="telecom"] {
     background: linear-gradient(90deg, #32192bf0 8%, #32192bba 60%, transparent),

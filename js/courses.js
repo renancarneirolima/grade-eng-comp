@@ -183,6 +183,28 @@
         TI0212: ["O manual exige 2.960 h integralizadas, as obrigatórias até o 9º semestre e as atividades complementares. A coordenação também precisa aprovar a proposta e a orientação.", "https://telecom.ufc.br/wp-content/uploads/2025/04/manual-de-pfc-2023.pdf#page=3"],
       },
     },
+    {
+      id: "metalurgica",
+      name: "Engenharia Metalúrgica",
+      location: "Fortaleza",
+      courses: metallurgyCourses,
+      hoursById: metallurgyHoursById,
+      optatives: metallurgyOptatives,
+      corequisites: metallurgyCorequisites,
+      electiveTracks: metallurgyTracks,
+      storagePrefix: "ufcPlanner:metalurgica:2023.1:",
+      totalMinimum: 3600,
+      electiveMinimum: 576,
+      freeHours: 128,
+      practicalLabels: { TJ0043: "Estágio (prática)", TJ0104: "Prática", TJ0105: "Prática" },
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657477&lc=pt_BR",
+      sourceNote: "Esta é a formação regular. A Habilitação em Materiais tem matriz própria.",
+      guidance: {
+        TJ0043: ["Previsto no 10º semestre. Para antecipar o estágio obrigatório, o manual exige pelo menos 1.800 h integralizadas e a formalização da matrícula.", "https://engmet.ufc.br/wp-content/uploads/2025/04/manual-de-estagio-supervisionado.pdf#page=4"],
+        TJ0104: ["Exige a formalização da orientação. Confira os prazos e procedimentos de matrícula com a coordenação.", "https://engmet.ufc.br/wp-content/uploads/2025/04/manual-de-projeto-de-final-de-curso.pdf"],
+        TJ0105: ["A segunda etapa exige a conclusão da primeira e segue o cronograma de orientação e apresentação da UFC.", "https://engmet.ufc.br/wp-content/uploads/2025/04/manual-de-projeto-de-final-de-curso.pdf"],
+      },
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

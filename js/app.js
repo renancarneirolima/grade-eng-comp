@@ -576,6 +576,15 @@ function render() {
   document.querySelector("#hours").textContent = `${completedHours} h`;
   document.querySelector("#percent").textContent = `${pct.toLocaleString("pt-BR")}%`;
   document.querySelector("#percent").title = `${countedHours} de ${config.totalMinimum} h curriculares`;
+  const trackStatus = document.querySelector("#track-status");
+  const tracks = electiveTrackProgress();
+  trackStatus.hidden = !tracks.length;
+  if (tracks.length) {
+    const completed = tracks.filter((track) => track.completed >= track.minimum);
+    trackStatus.textContent = completed.length
+      ? `Ênfase concluída: ${completed.map((track) => track.name).join(", ")}.`
+      : "Falta concluir uma ênfase. Acompanhe em Optativas.";
+  }
   document.querySelector("#available").textContent = available;
   document.querySelector("#fill").style.width = pct + "%";
   document.querySelector("#remove-semester").hidden = semesterCount <= 10;
@@ -693,7 +702,7 @@ function open(c) {
   const inconsistent = state(c) === "inconsistent";
   const can = state(c) !== "locked";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveRequirementsUnknown(c[0]) ? `<p>${escapeHTML(electiveRequirementNotice(c[0]))}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveTrackLabel(c[0])}${electiveRequirementsUnknown(c[0]) ? `<p>${escapeHTML(electiveRequirementNotice(c[0]))}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   focusPanelHeading();
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
@@ -752,7 +761,7 @@ function semesterOptions(current = 0) {
 }
 function placeOptative(choice, warning = "") {
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveRequirementsUnknown(choice.id) ? `<p>${escapeHTML(electiveRequirementNotice(choice.id))}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveTrackLabel(choice.id)}${electiveRequirementsUnknown(choice.id) ? `<p>${escapeHTML(electiveRequirementNotice(choice.id))}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
   focusPanelHeading();
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value);
@@ -823,13 +832,30 @@ const normalizeSearch = (value) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+function electiveTrackProgress() {
+  return (config.electiveTracks ?? []).map((track) => ({
+    ...track,
+    completed: track.ids.reduce((sum, id) => sum + (validCompletion(id) ? byId[id][5] : 0), 0),
+  }));
+}
+function electiveTrackDetails() {
+  const tracks = electiveTrackProgress();
+  if (!tracks.length) return "";
+  return `<details class="elective-tracks"><summary>Ênfases: ${tracks.filter((t) => t.completed >= t.minimum).length} concluídas</summary>
+    <p>O SIGAA exige uma ênfase. As horas dela fazem parte das optativas.</p>
+    <dl>${tracks.map((t) => `<div><dt>${escapeHTML(t.name)}</dt><dd>${t.completed} / ${t.minimum} h</dd></div>`).join("")}</dl></details>`;
+}
+function electiveTrackLabel(id) {
+  const track = config.electiveTracks?.find((t) => t.ids.includes(id));
+  return track ? `<p><strong>Ênfase:</strong> ${escapeHTML(track.name)}</p>` : "";
+}
 function openOptatives() {
   panelReturnTarget = "#optatives";
   clearDependentPreview();
   previewPendingPrereqs();
   const freeHours = usedFreeHours();
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3>${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}<button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>Optativas</h3>${electiveTrackDetails()}${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}<button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(({ id, name, hours }, index) => {
         const selected = selectedOptatives.some((item) => item.id === id);
         return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : `${hours} h`}</small></button>`;
@@ -840,8 +866,9 @@ function openOptatives() {
   document.querySelector("#optative-search").oninput = (e) => {
     const query = normalizeSearch(e.target.value.trim());
     document.querySelectorAll(".optative-choice").forEach((button) => {
-      const { name } = optatives[Number(button.dataset.index)];
-      button.hidden = !!query && !normalizeSearch(name).includes(query);
+      const { name, id } = optatives[Number(button.dataset.index)];
+      const trackName = config.electiveTracks?.find((t) => t.ids.includes(id))?.name ?? "";
+      button.hidden = !!query && !normalizeSearch(name).includes(query) && !normalizeSearch(trackName).includes(query);
     });
   };
   document

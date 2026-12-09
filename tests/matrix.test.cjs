@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -16,6 +16,7 @@ const matrices = runInNewContext(source + `\n[
   ["Civil", civilCourses, civilOptatives, civilHoursById, 3360, 65, 3152],
   ["Energias Renováveis", renewableCourses, renewableOptatives, renewableHoursById, 3280, 39, 2448],
   ["Telecomunicações", telecomCourses, telecomOptatives, telecomHoursById, 2832, 40, 2416],
+  ["Metalúrgica", metallurgyCourses, metallurgyOptatives, metallurgyHoursById, 3024, 41, 2560],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -172,7 +173,7 @@ test("Energias Renováveis: matriz 2026.1, extensão e pré-requisitos de PFC", 
 });
 
 test("Telecomunicações: extensão, alternativas, correquisitos e PFC", () => {
-  const [, required, elective, hours] = matrices.at(-1);
+  const [, required, elective, hours] = matrices[8];
   const coreq = runInNewContext(source + "\ntelecomCorequisites");
   const req = (id) => required.find(([key]) => key === id)[6];
   assert.equal(required.length, 46);
@@ -185,4 +186,22 @@ test("Telecomunicações: extensão, alternativas, correquisitos e PFC", () => {
   assert.equal(Object.keys(coreq).length, 5);
   const startup = elective.find((row) => row[2] === "TI0230");
   assert.deepEqual(JSON.parse(JSON.stringify(startup[3])), ["opt-TI0129", ["opt-TI0130", "opt-TI0121"]]);
+});
+
+test("Metalúrgica: matriz regular, extensão e quatro ênfases da UFC", () => {
+  const [, required, elective, hours] = matrices[9];
+  const tracks = runInNewContext(source + "\nmetallurgyTracks");
+  const requirements = (id) => Array.from(required.find((r) => r[0] === id)[6]);
+  const opts = new Map(elective.map((r) => [`opt-${r[2]}`, r]));
+  assert.equal(required.length, 50);
+  assert.equal(required.filter((r) => r[3] !== "continuous").reduce((sum, r) => sum + hours[r[0]][2], 0), 144);
+  assert.deepEqual(Array.from(hours.EXT0020), [0, 0, 216, 0]);
+  assert.deepEqual(requirements("TJ0105"), ["TJ0104"]);
+  assert.deepEqual(requirements("TJ0043"), []);
+  assert.deepEqual(Array.from(tracks, (t) => t.minimum), [256, 224, 256, 256]);
+  assert.deepEqual(Array.from(tracks, (t) => t.ids.length), [7, 4, 10, 6]);
+  assert.equal(new Set(tracks.flatMap((t) => t.ids)).size, 27);
+  assert.ok(tracks.every((t) => t.ids.reduce((sum, id) => sum + opts.get(id)[1], 0) >= t.minimum));
+  assert.ok(tracks.every((t) => !t.ids.includes("opt-TJ0090")));
+  assert.deepEqual(Array.from(opts.get("opt-TJ0093")[3]), ["opt-TJ0090"]);
 });
