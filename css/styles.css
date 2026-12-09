@@ -80,6 +80,19 @@ body[data-course-theme="alimentos"] {
   --indigo: #512d24;
   --muted: #665348;
 }
+body[data-course-theme="ambiental"] {
+  --ui-accent: #216553;
+  --ui-title: #1b4d40;
+  --ui-muted-accent: #496e61;
+  --ui-soft: #e6f2eb;
+  --ui-hover: #f1f7f3;
+  --ui-border: #c6dfd1;
+  --ui-outline: #68a591;
+  --ui-glow: #d9eee3;
+  --ui-shadow: #183c3327;
+  --paper: #f5faf7;
+  --line: #d7e7de;
+}
 * {
   box-sizing: border-box;
 }
@@ -1075,6 +1088,12 @@ main {
   --course-border: #ad6b55;
   --banner-image: url("../assets/alimentos.svg?v=corte-1");
   --banner-color: linear-gradient(116deg, #5a1e1a 0%, #83251f 50%, #9e2a22 100%);
+}
+[data-theme="ambiental"] {
+  --course-accent: #c5edce;
+  --course-border: #416e60;
+  --banner-image: url("../assets/ambiental.svg?v=1");
+  --banner-color: linear-gradient(110deg, #102b27 0%, #154438 64%, #216359 100%);
 }
 @media (min-width: 801px) {
   #explore-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }

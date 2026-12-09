@@ -1,6 +1,6 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica e Engenharia de Alimentos em Fortaleza.
+Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos e Engenharia Ambiental e Sanitária em Fortaleza.
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
@@ -28,3 +28,9 @@ Autor: Renan Lima
 
 - Rode `node --test tests/matrix.test.cjs` para conferir cargas horárias e referências de pré-requisitos.
 - Para os testes de interface, instale o Playwright de Python (`python -m pip install playwright`), prepare o Chromium (`python -m playwright install chromium`) e rode `bash tests/run-browser.sh`. A suíte abre perfis temporários e não altera os planos reais.
+
+### Engenharia Ambiental e Sanitária
+
+Fonte: [estrutura publicada pela coordenação (Fortaleza)](https://engeambiental.ufc.br/pt/estrutura-curricular/estrutura-curricular-2023/) e [PPC, Quadros XI, XIII e XVI e ementário](https://drive.google.com/file/d/1yxb_d5hVlDP0fXdNICJ1p-6X33Co-EEf/view). Total: 3.776 h = 3.280 h regulares, 64 h complementares, 176 h de extensão escolhida pelo estudante e 256 h optativas. As 202 h de extensão incorporadas às obrigatórias já integram as 3.280 h. O limite de livres usa 5% de 3.776 h, sem exceder a regra do PPC ao registrar horas inteiras (188 h).
+
+O Quadro XI rege a divisão e os pré-requisitos de obrigatórias; as horas somadas dos componentes fecham com o total oficial. Há sete divergências de carga entre o Quadro XI e as páginas por semestre (TL0015, TL0021, TB0792, TD0034, TL0009, TK0294, TD0052); as ementas do mesmo PPC dão a segunda verificação. Geologia não exige Cálculo I no Quadro XI ou no ementário, mas a página do 3º semestre lista esse requisito. O identificador duplicado de Projeto Final I no 9º semestre foi resolvido pelo pré-requisito do 10º (TD0551). Projeto Temático III exige Projeto Temático II, escrito TL0046 erroneamente na página do 9º semestre. O laboratório de Eletrotécnica tem Eletrotécnica como correquisito. As 25 optativas constam no portal e no Quadro XIII; o aplicativo não assume que todos os requisitos delas foram confirmados.

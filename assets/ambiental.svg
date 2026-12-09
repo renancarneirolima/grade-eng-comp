@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="310" viewBox="0 0 730 310" fill="none">
+  <defs>
+    <pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#9bd4be" opacity=".2"/></pattern>
+    <linearGradient id="fade"><stop stop-color="black"/><stop offset=".61" stop-color="white"/></linearGradient>
+    <mask id="crop"><rect width="730" height="310" fill="url(#fade)"/></mask>
+    <pattern id="settled" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#b4dbc1" opacity=".3"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" fill="none" stroke="#b6e6ca"/></marker>
+  </defs>
+  <g mask="url(#crop)">
+    <rect width="730" height="310" fill="url(#mesh)"/>
+    <g stroke="#9cc8a9" stroke-width="1.4" opacity=".52">
+      <path d="M267 82c63 11 87-66 180-66 45 0 66 40 109 33 31-4 65-34 127-34h47"/>
+      <path d="M237 100c126 8 133-61 208-65 36-1 64 41 113 34 45-6 88-42 172-35"/>
+      <path d="M244 122c139 4 129-62 200-67 37-3 63 43 117 35 48-7 104-37 169-36"/>
+      <path d="M267 260c99-33 142 16 192 14 61-3 80-32 120-32 53 0 86 23 151 18"/>
+      <path d="M258 284c97-36 144 17 203 14 61-2 76-34 121-35 57 0 76 24 148 19"/>
+    </g>
+    <g stroke="#c3ead2" stroke-width="2">
+      <path d="M277 160h101m86 0h39m107 0h94" marker-end="url(#arrow)"/>
+      <path d="M400 137v-24h28v24m112-6v-22h38v22" opacity=".6"/>
+      <circle cx="418" cy="169" r="52" fill="#1d5048"/>
+      <circle cx="418" cy="169" r="41" stroke-dasharray="3 5"/>
+      <path d="M380 172h76m-38-39v72"/>
+      <circle cx="418" cy="169" r="8" fill="#a5d7bb"/>
+      <path d="M505 130h111v66H505z" fill="#18594f"/>
+      <path d="M505 166h111v30H505z" fill="url(#settled)"/>
+      <path d="M542 130v36m37-36v36m-74 0h111"/>
+      <path d="M633 209q9-18 22 0t22 0 22 0m-66 13q9-17 22 0t22 0 22 0" stroke="#8dd8ca" opacity=".75"/>
+    </g>
+    <g stroke="#afd5ae" opacity=".54" stroke-width="1.1"><path d="M367 105h103m-103-5v10m103-10v10M510 216h106m-106-5v10m106-10v10"/><circle cx="688" cy="116" r="10"/><path d="M674 116h28m-14-14v28"/></g>
+  </g>
+</svg>

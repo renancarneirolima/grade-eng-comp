@@ -89,6 +89,23 @@
         estagio: ["A grade sugere o 9º semestre. O PPC permite cursar a partir do 4º, cumpridos os pré-requisitos e as demais exigências da coordenação.", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=181"],
       },
     },
+    {
+      id: "ambiental",
+      name: "Engenharia Ambiental e Sanitária",
+      location: "Fortaleza",
+      courses: environmentalCourses,
+      hoursById: environmentalHoursById,
+      optatives: environmentalOptatives,
+      corequisites: environmentalCorequisites,
+      storagePrefix: "ufcPlanner:ambiental:2023:",
+      totalMinimum: 3776,
+      electiveMinimum: 256,
+      freeHours: 188,
+      practicalLabels: { TD0050: "Estágio (prática)", TL0015: "Prática", TC0593: "Prática" },
+      source: "https://engeambiental.ufc.br/pt/estrutura-curricular/estrutura-curricular-2023/",
+      sourceNote: "Usa o Quadro XI do PPC para cargas e pré-requisitos. Algumas páginas por semestre da UFC divergem; confirme sua matrícula no SIGAA.",
+      electiveNotice: "Confirme a oferta e os pré-requisitos das optativas no SIGAA.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

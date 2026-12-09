@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -12,6 +12,7 @@ const matrices = runInNewContext(source + `\n[
   ["Mecânica", mechanicalCourses, mechanicalOptatives, mechanicalHoursById, 3344, 32, 2016],
   ["Elétrica", electricalCourses, electricalOptatives, electricalHoursById, 3212, 40, 2448],
   ["Alimentos", foodCourses, foodOptatives, foodHoursById, 3548, 24, 1488],
+  ["Ambiental e Sanitária", environmentalCourses, environmentalOptatives, environmentalHoursById, 3520, 25, 1440],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -96,4 +97,18 @@ test("Alimentos: matriz de 2027.1, carga por semestre e extensão sem dupla cont
     ["ac", 120], ["ucee", 224],
   ]);
   assert.equal(courses.reduce((sum, row) => sum + row[5], 0) + 320, 3868);
+});
+
+test("Ambiental: cargas por semestre, extensão e correquisito do Quadro XI", () => {
+  const [regular, coreqs] = runInNewContext(source + "\n[environmentalRegular, environmentalCorequisites]");
+  const byId = new Map(regular.map(row => [row[0], row]));
+  const totals = [352, 416, 384, 384, 384, 400, 432, 256, 240, 32];
+  for (const [i, expected] of totals.entries()) {
+    assert.equal(regular.filter(row => row[2] === i + 1).reduce((n, row) => n + row[3].reduce((a,b) => a + b, 0), 0), expected);
+  }
+  assert.equal(regular.filter(row => row[2] !== "continuous").reduce((n, row) => n + row[3][2], 0), 202);
+  assert.equal(totals.reduce((n, h) => n + h, 0) + 64 + 176 + 256, 3776);
+  assert.equal(byId.get("TD0552")[4][0], "TD0551");
+  assert.equal(byId.get("TD0052")[4][0], "TD0046");
+  assert.equal(coreqs.TH0236[0], "TH0235");
 });
