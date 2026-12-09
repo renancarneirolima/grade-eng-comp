@@ -9,7 +9,7 @@ const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
   ["Produção", productionCourses, productionOptatives, productionHoursById, 3376, 25, 1120],
-  ["Mecânica", mechanicalCourses, mechanicalOptatives, mechanicalHoursById, 3344, 32, 2016],
+  ["Mecânica", mechanicalCourses, mechanicalOptatives, mechanicalHoursById, 3344, 33, 2080],
   ["Elétrica", electricalCourses, electricalOptatives, electricalHoursById, 3212, 40, 2448],
   ["Alimentos", foodCourses, foodOptatives, foodHoursById, 3548, 24, 1488],
   ["Ambiental e Sanitária", environmentalCourses, environmentalOptatives, environmentalHoursById, 3520, 25, 1440],
@@ -61,6 +61,9 @@ test("Mecânica: extensão, etapas acadêmicas e equivalências do PPC", () => {
   assert.equal(rows.get("ac")[5], 64);
   assert.equal(rows.get("ucee")[5], 80);
   assert.equal(rows.get("ac")[5] + rows.get("ucee")[5] + 3200 + 256, 3600);
+  assert.deepEqual(Array.from(rows.get("termo")[6]), ["calc2", "fis1"]);
+  assert.deepEqual(Array.from(rows.get("fis3")[6]), ["fis2"]);
+  assert.deepEqual(Array.from(hours["opt-monitoracao"]), [64, 0, 0, 0]);
   const plain = (value) => JSON.parse(JSON.stringify(value));
   assert.deepEqual(plain(rows.get("est")[6]), ["solidos2", "calor2", "fundicao"]);
   assert.deepEqual(plain(rows.get("pfc1")[6]), ["solidos2", "calor2", "fundicao"]);

@@ -1,4 +1,4 @@
-// UFC, PPC de Engenharia Mecânica, Quadro X (p. 51–60).
+// UFC, matriz SIGAA 2024.1 e PPC de Engenharia Mecânica, Quadro X (p. 51–60).
 // Quadro VII/ XI: 80 h de UCEE; Atividades Complementares: 64 h (seção 4.8).
 // IDs internos não são códigos do SIGAA. Horas: [aulas, prática, extensão, EaD].
 const mechanicalRegular = [
@@ -15,7 +15,7 @@ const mechanicalRegular = [
   ["calc3", "Cálculo Fundamental III", 3, [64, 0, 0, 0], ["calc2"]],
   ["fis2", "Fundamentos de Física II", 3, [64, 0, 0, 0], ["fis1"]],
   ["engmat", "Engenharia dos Materiais", 3, [64, 0, 0, 0], ["qui"]],
-  ["termo", "Termodinâmica Aplicada", 3, [64, 0, 0, 0], ["calc2"]],
+  ["termo", "Termodinâmica Aplicada", 3, [64, 0, 0, 0], ["calc2", "fis1"]],
   ["estatica", "Estática dos Sistemas Mecânicos", 3, [56, 0, 8, 0], ["fis1"]],
   ["desenho", "Desenho Técnico Mecânico", 3, [64, 0, 0, 0], ["graf"]],
   ["adm", "Fundamentos de Administração e Economia", 3, [32, 0, 0, 0], ["intro"]],
@@ -93,6 +93,7 @@ const mechanicalElectives = [
   ["topmec1", "Tópicos Especiais em Sistemas Mecânicos I", [64, 0, 0, 0]],
   ["topmec2", "Tópicos Especiais em Sistemas Mecânicos II", [64, 0, 0, 0]],
   ["pi3", "Projeto Integrador III", [8, 0, 88, 0], ["pi2"]],
+  ["monitoracao", "Monitoração e Diagnóstico de Máquinas", [64, 0, 0, 0]],
 ];
 
 const mechanicalTotal = (hours) => hours.reduce((sum, h) => sum + h, 0);

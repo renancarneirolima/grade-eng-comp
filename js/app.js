@@ -169,8 +169,11 @@ function pendingPrereqs(c) {
     .filter((group) => !group.some((id) => prerequisiteMet(c, id)))
     .flat();
 }
+function electiveRequirementNotice(id) {
+  return optativeById.has(id) ? config.electiveNotices?.[id] ?? config.electiveNotice : undefined;
+}
 function electiveRequirementsUnknown(id) {
-  return Boolean(config.electiveNotice && optativeById.has(id));
+  return Boolean(electiveRequirementNotice(id));
 }
 function isHistorical(id) {
   return selectedOptatives.some((item) => item.id === id && item.historical);
@@ -690,7 +693,7 @@ function open(c) {
   const inconsistent = state(c) === "inconsistent";
   const can = state(c) !== "locked";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveRequirementsUnknown(c[0]) ? `<p>${config.electiveNotice}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveRequirementsUnknown(c[0]) ? `<p>${escapeHTML(electiveRequirementNotice(c[0]))}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   focusPanelHeading();
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
@@ -749,7 +752,7 @@ function semesterOptions(current = 0) {
 }
 function placeOptative(choice, warning = "") {
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveRequirementsUnknown(choice.id) ? `<p>${config.electiveNotice}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveRequirementsUnknown(choice.id) ? `<p>${escapeHTML(electiveRequirementNotice(choice.id))}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
   focusPanelHeading();
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value);

@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
-    for width in (360, 1440):
+    for width in (320, 390, 1440):
         page = browser.new_page(viewport={"width": width, "height": 860}, reduced_motion="reduce")
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -42,11 +42,33 @@ with sync_playwright() as p:
         page.locator("#toggle").click()
         page.locator("#close").click()
         expect(page.locator('[data-course-id=pi1]')).to_have_class(re.compile(r"available"))
+        page.locator('[data-course-id=termo]').click()
+        expect(page.locator("#detail")).to_contain_text("Fundamentos de Física I (pendente)")
+        expect(page.locator('[data-course-id=fis1]')).to_have_class(re.compile("pending-prereq"))
+        page.locator("#close").click()
+        for id in ("calc1", "calc2"):
+            page.locator(f'[data-course-id={id}]').click()
+            page.locator("#toggle").click()
+            page.locator("#close").click()
+        expect(page.locator('[data-course-id=termo]')).to_have_class(re.compile(r"\blocked\b"))
+        page.locator('[data-course-id=fis1]').click()
+        page.locator("#toggle").click()
+        page.locator("#close").click()
+        expect(page.locator('[data-course-id=termo]')).to_have_class(re.compile(r"\bavailable\b"))
+        expect(page.locator('[data-course-id=fis3]')).to_have_class(re.compile(r"\blocked\b"))
         page.locator("#optatives").click()
-        expect(page.locator(".optative-choice")).to_have_count(32)
+        expect(page.locator(".optative-choice")).to_have_count(33)
         page.locator("#optative-search").fill("Dinâmica dos Fluidos II")
         expect(page.locator(".optative-choice:visible")).to_have_count(1)
         page.locator("#close").click()
+        page.locator("#optatives").click()
+        page.locator("#optative-search").fill("monitoracao e diagnostico")
+        page.locator(".optative-choice:visible").click()
+        expect(page.locator("#detail")).to_contain_text("Dinâmica das Máquinas")
+        expect(page.locator("#detail")).to_contain_text("Confirme o pré-requisito")
+        expect(page.locator(".hours-breakdown")).to_contain_text("64 h")
+        page.locator("#confirm-optative").click()
+        expect(page.locator('[data-course-id=opt-monitoracao] .tag')).to_have_text("requisitos a conferir")
         page.get_by_role("link", name="Todos os cursos").click()
         expect(page.locator("#current-card .course-choice")).to_have_attribute("data-theme", "mecanica")
         expect(page.locator("#explore-cards .course-choice")).to_have_count(8)

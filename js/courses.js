@@ -54,6 +54,16 @@
       electiveMinimum: 256,
       freeHours: 128,
       source: "https://mecanica.ufc.br/wp-content/uploads/2023/12/ppc-2024.pdf#page=51",
+      electiveNotices: {
+        "opt-monitoracao": "A ementa de 2005.1 indicava Dinâmica das Máquinas. Confirme o pré-requisito da matriz atual no SIGAA antes de se matricular.",
+      },
+      guidance: {
+        termo: ["O SIGAA exige Cálculo II e Fundamentos de Física I. O Quadro X do PPC lista apenas Cálculo II.", "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=757056870", "Matriz no SIGAA"],
+        fis3: ["O Quadro X do PPC prevê Fundamentos de Física II; o visualizador público do SIGAA não exibe esse pré-requisito.", "https://mecanica.ufc.br/wp-content/uploads/2023/12/ppc-2024.pdf#page=54", "Quadro X do PPC"],
+        pi1: ["Projeto anual, normalmente do 3º ao 4º semestre.", "https://mecanica.ufc.br/wp-content/uploads/2024/03/manual-do-projeto-integradorengenharia-mecanica-fortaleza.pdf"],
+        pi2: ["Projeto anual, normalmente do 6º ao 7º semestre.", "https://mecanica.ufc.br/wp-content/uploads/2024/03/manual-do-projeto-integradorengenharia-mecanica-fortaleza.pdf"],
+        "opt-pi3": ["Projeto anual optativo, normalmente do 8º ao 9º semestre.", "https://mecanica.ufc.br/wp-content/uploads/2024/03/manual-do-projeto-integradorengenharia-mecanica-fortaleza.pdf"],
+      },
     },
     {
       id: "eletrica",
