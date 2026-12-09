@@ -243,6 +243,27 @@
       practicalLabels: { CI0993: "Estágio (prática)", CI0994: "Estágio (prática)" },
       source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657502&lc=pt_BR",
     },
+    {
+      id: "ciencia-computacao",
+      name: "Ciência da Computação",
+      location: "Fortaleza",
+      courses: csCourses,
+      optatives: csOptatives,
+      hoursById: csHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 672,
+      freeHours: 192,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      electiveExtension: { continuousId: "gcee", maximum: 320, automatic: true, ids: csExtensionIds },
+      electiveNotice: "A UFC prevê optativas a partir do 2º semestre.",
+      practicalLabels: { CCP0001: "Atividades complementares", "opt-tcc": "Prática" },
+      guidance: {
+        "opt-tcc": ["O TCC é optativo. A coordenação faz a matrícula mediante termo de orientação; planeje a conclusão no mesmo semestre.", "https://cc.ufc.br/pt/vida-academica/orientacoes-praticas-para-o-tcc/#matricula"],
+      },
+      storagePrefix: "ufcPlanner:ciencia-computacao:2024.1:",
+      source: "https://cc.ufc.br/pt/sobre-o-curso/matriz-curricular/",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -263,7 +284,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?)( .+)$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {

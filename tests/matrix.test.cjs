@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -19,6 +19,7 @@ const matrices = runInNewContext(source + `\n[
   ["Metalúrgica", metallurgyCourses, metallurgyOptatives, metallurgyHoursById, 3024, 41, 2560],
   ["Química", chemicalCourses, chemicalOptatives, chemicalHoursById, 3456, 35, 1856],
   ["Biotecnologia", biotechCourses, biotechOptatives, biotechHoursById, 3062, 46, 2816],
+  ["Ciência da Computação", csCourses, csOptatives, csHoursById, 2528, 115, 7824],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -241,4 +242,19 @@ test("Biotecnologia: oito semestres, estágio, TCC e horas de extensão", () => 
   assert.equal(elective.find((c) => c[2] === "AJ0056")[3].join(","), "opt-AJ0055");
   assert.equal(hours["opt-CI1091"][2], 16);
   assert.ok(!elective.some((c) => c[2] === "AE0399"));
+});
+
+test("Ciência da Computação: extensão vale 64 h no grupo e 16 h nas optativas", () => {
+  const [, required, elective, hours] = matrices[12];
+  assert.equal(required.filter((c) => c[3] !== "continuous").reduce((sum, c) => sum + c[5], 0), 2144);
+  assert.equal(required.length, 33);
+  assert.equal(required.reduce((sum, c) => sum + c[5], 0) + 672, 3200);
+  const ids = runInNewContext(source + "\ncsExtensionIds");
+  assert.equal(ids.length, 9);
+  for (const id of ids) assert.equal(hours[id].join(","), "16,0,64,0");
+  assert.ok(!ids.includes("opt-TI0165"));
+  assert.equal(hours["opt-TI0165"][2], 16);
+  assert.equal(elective.find((c) => c[2] === "tcc")[1], 96);
+  assert.equal(JSON.stringify(elective.find((c) => c[2] === "CK0410")[3]),
+    JSON.stringify(["opt-CK0411", ["opt-CK0284", "opt-CK0266"]]));
 });

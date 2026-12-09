@@ -1478,3 +1478,35 @@ body[data-course-theme="biotecnologia"] {
     overflow-wrap: anywhere;
   }
 }
+
+body[data-course-theme="ciencia-computacao"] {
+  --ui-accent: #385538;
+  --ui-title: #263d26;
+  --ui-muted-accent: #53634f;
+  --ui-soft: #e8efdc;
+  --ui-hover: #f6f8ef;
+  --ui-border: #d6e1c6;
+  --ui-outline: #839777;
+  --ui-glow: #e7efd9;
+  --ui-shadow: #34432b27;
+  --paper: #f8faf4;
+  --line: #e0e7d6;
+}
+[data-theme="ciencia-computacao"] {
+  --course-accent: #d2e899;
+  --course-border: #92a16e;
+  --banner-image: url("../assets/ciencia-computacao.svg?v=1");
+  --banner-color: linear-gradient(110deg, #212822, #314031 65%, #424730);
+}
+.planner-banner[data-theme="ciencia-computacao"] .course-nav :is(a, button) {
+  background: #2c3a2a; border-color: #81936c;
+}
+.planner-banner[data-theme="ciencia-computacao"] .course-nav :is(a, button):hover { background: #3e5035; }
+.planner-banner[data-theme="ciencia-computacao"] .course-nav :is(a, button):focus-visible { outline-color: #d2e899; }
+.planner-banner[data-theme="ciencia-computacao"] .course-nav span { background: #d2e899; color: #273822; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencia-computacao"] {
+    background: linear-gradient(90deg,#222d23f6 8%,#222d23a8 56%,transparent 98%),
+      var(--banner-image) calc(100% + 71px) center / auto 100% no-repeat, var(--banner-color);
+  }
+}

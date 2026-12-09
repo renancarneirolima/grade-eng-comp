@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380">
+  <defs>
+    <linearGradient id="field"><stop stop-color="#2b3529" stop-opacity="0"/><stop offset=".58" stop-color="#354733"/><stop offset="1" stop-color="#485033"/></linearGradient>
+    <pattern id="dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.15" fill="#ced9a8" opacity=".31"/></pattern>
+    <linearGradient id="cell" x2="1" y2="1"><stop stop-color="#627456"/><stop offset="1" stop-color="#2e3c32"/></linearGradient>
+  </defs>
+  <path d="M310 0h810v380H310z" fill="url(#field)"/>
+  <path d="M566 0h554v380H566z" fill="url(#dot)"/>
+  <g fill="none" stroke="#18251d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path id="links" d="M862 87v34l-122 68m122-68 136 63M740 189v39l-88 54m88-54 66 56m192-100v43l-70 57m70-57 66 57"/>
+  </g>
+  <use href="#links" fill="none" stroke="#c2d584" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M740 189 998 184M805 284h123m70-100 86-37m-430 36h69" fill="none" stroke="#d7a971" stroke-width="2" stroke-dasharray="5 7" opacity=".78"/>
+  <g fill="url(#cell)" stroke="#c6d593" stroke-width="2.5">
+    <rect x="817" y="55" width="90" height="64" rx="14"/>
+    <rect x="704" y="163" width="74" height="50" rx="12"/>
+    <rect x="962" y="157" width="74" height="50" rx="12"/>
+  </g>
+  <g fill="#d4e49c">
+    <rect x="838" y="82" width="47" height="7" rx="3.5"/>
+    <rect x="720" y="185" width="41" height="6" rx="3"/>
+    <rect x="978" y="179" width="41" height="6" rx="3"/>
+  </g>
+  <g stroke="#ccda9e" stroke-width="2" fill="#314635">
+    <circle cx="652" cy="282" r="20"/><circle cx="806" cy="283" r="20"/><circle cx="928" cy="283" r="20"/><circle cx="1064" cy="283" r="20"/>
+  </g>
+  <g fill="#d3b486"><circle cx="652" cy="282" r="6"/><circle cx="806" cy="283" r="6"/><circle cx="928" cy="283" r="6"/><circle cx="1064" cy="283" r="6"/></g>
+  <path d="M655 109h56m-56 11h29m312-68h68m-30 11h30m-371 273h269m14 0h38" fill="none" stroke="#b9c48e" stroke-opacity=".62"/>
+</svg>
