@@ -1443,3 +1443,38 @@ body[data-course-theme="quimica"] {
       var(--banner-image) calc(100% + 53px) center / auto 100% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="biotecnologia"] {
+  --ui-accent: #605078;
+  --ui-title: #45355e;
+  --ui-muted-accent: #65566e;
+  --ui-soft: #eee8f4;
+  --ui-hover: #faf7fc;
+  --ui-border: #dfd3e8;
+  --ui-outline: #927ea5;
+  --ui-glow: #ebe1f3;
+  --ui-shadow: #4c355528;
+  --paper: #faf7fc;
+  --line: #e8dfeb;
+}
+[data-theme="biotecnologia"] {
+  --course-accent: #ead7a9;
+  --course-border: #9e86a9;
+  --banner-image: url("../assets/biotecnologia.svg?v=1");
+  --banner-color: linear-gradient(110deg, #241f35, #3f3155 65%, #584167);
+}
+.planner-banner[data-theme="biotecnologia"] .course-nav :is(a, button) {
+  background: #382b4c; border-color: #8d799d;
+}
+.planner-banner[data-theme="biotecnologia"] .course-nav :is(a, button):hover { background: #503861; }
+.planner-banner[data-theme="biotecnologia"] .course-nav :is(a, button):focus-visible { outline-color: #ead7a9; }
+.planner-banner[data-theme="biotecnologia"] .course-nav span { background: #ead7a9; color: #342b45; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="biotecnologia"] {
+    background: linear-gradient(90deg,#261e36f6 8%,#261e36ad 54%,transparent 98%),
+      var(--banner-image) calc(100% + 76px) center / auto 105% no-repeat, var(--banner-color);
+  }
+  :is(.planner-banner,.course-choice)[data-theme="biotecnologia"] :is(h1,strong) {
+    overflow-wrap: anywhere;
+  }
+}

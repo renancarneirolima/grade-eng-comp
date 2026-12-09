@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -18,6 +18,7 @@ const matrices = runInNewContext(source + `\n[
   ["Telecomunicações", telecomCourses, telecomOptatives, telecomHoursById, 2832, 40, 2416],
   ["Metalúrgica", metallurgyCourses, metallurgyOptatives, metallurgyHoursById, 3024, 41, 2560],
   ["Química", chemicalCourses, chemicalOptatives, chemicalHoursById, 3456, 35, 1856],
+  ["Biotecnologia", biotechCourses, biotechOptatives, biotechHoursById, 3062, 46, 2816],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -222,4 +223,22 @@ test("Engenharia Química: matriz regular, extensão e grupos optativos", () => 
   assert.equal(groups[0].minimum, 32);
   assert.equal(groups[0].ids.join(","), "opt-HLL0077,opt-LAB0026,opt-PC0353,opt-TL0002");
   assert.equal(sum(required, 5) + groups[0].minimum + 112, 3600);
+});
+
+test("Biotecnologia: oito semestres, estágio, TCC e horas de extensão", () => {
+  const [, required, elective, hours] = matrices[11];
+  const courses = Object.fromEntries(required.map((c) => [c[0], c]));
+  assert.equal(required.length, 43);
+  for (const [i, total] of [384, 384, 432, 416, 352, 288, 160, 224].entries()) {
+    assert.equal(required.filter((c) => c[3] === i + 1).reduce((sum, c) => sum + c[5], 0), total);
+  }
+  assert.equal(courses.BTNC001[5], 96);
+  assert.equal(courses.EXT0002[5], 326);
+  assert.equal(required.reduce((sum, c) => sum + hours[c[0]][2], 0), 340);
+  assert.equal(courses.CI0993[6].join(","), "CI0985,CH0929,CI0968,CI0990,CI0991,CI0992,CI1000");
+  assert.equal(courses.CI0994[6].join(","), "CI0993");
+  assert.equal(courses.CI0995[6].join(","), "CI0993");
+  assert.equal(elective.find((c) => c[2] === "AJ0056")[3].join(","), "opt-AJ0055");
+  assert.equal(hours["opt-CI1091"][2], 16);
+  assert.ok(!elective.some((c) => c[2] === "AE0399"));
 });

@@ -46,6 +46,8 @@ function optativeCourse(item) {
   return [item.id, item.code ?? "", item.name, item.semester,
     item.credits ?? 0, item.hours, item.prerequisites ?? []];
 }
+const initialSemesters = config.initialSemesters ?? 10;
+const officialMaximumSemesters = config.officialMaximumSemesters ?? 15;
 const baseCourseIds = new Set(courses.map((c) => c[0]));
 const defaultSemesters = Object.fromEntries(courses.map((c) => [c[0], c[3]]));
 const defaultSemesterOrder = courses
@@ -69,7 +71,7 @@ function loadPlan(raw) {
   const data = raw === null ? {
     done: legacy("Done", []), hours: legacy("ContinuousHours", {}),
     optatives: legacy("SelectedOptatives", []), layout: legacy("SemesterLayout", {}),
-    order: legacy("SemesterOrder", {}), count: legacy("SemesterCount", 10),
+    order: legacy("SemesterOrder", {}), count: legacy("SemesterCount", initialSemesters),
   } : objectOrEmpty(readJSON(raw, {}));
   courses.splice(0, courses.length, ...courses.filter((c) => baseCourseIds.has(c[0])));
   const validSemester = (value) => Number.isInteger(value) && value >= 1 && value <= 18;
@@ -103,8 +105,8 @@ function loadPlan(raw) {
       : validSemester(defaultSemesters[c[0]]) ? defaultSemesters[c[0]]
       : validSemester(c[3]) ? c[3] : 1;
   });
-  semesterCount = Math.max(validSemester(Number(data.count)) ? Number(data.count) : 10,
-    10, ...courses.map((c) => c[3] === "continuous" ? 0 : c[3]));
+  semesterCount = Math.max(validSemester(Number(data.count)) ? Number(data.count) : initialSemesters,
+    initialSemesters, ...courses.map((c) => c[3] === "continuous" ? 0 : c[3]));
   semesterOrder = Object.fromEntries(Object.entries(objectOrEmpty(data.order))
     .map(([term, order]) => [term, arrayOrEmpty(order).map(savedId)]));
   done = new Set(arrayOrEmpty(data.done).map(savedId).filter((id) => ids.has(id)));
@@ -605,10 +607,10 @@ function render() {
   }
   document.querySelector("#available").textContent = available;
   document.querySelector("#fill").style.width = pct + "%";
-  document.querySelector("#remove-semester").hidden = semesterCount <= 10;
+  document.querySelector("#remove-semester").hidden = semesterCount <= initialSemesters;
   document.querySelector("#add-semester").disabled = semesterCount >= 18;
-  document.querySelector("#semester-limit-warning").textContent = semesterCount > 15
-    ? "A matriz da UFC prevê até 15 semestres. Os extras servem só para simulação."
+  document.querySelector("#semester-limit-warning").textContent = semesterCount > officialMaximumSemesters
+    ? `A matriz da UFC prevê até ${officialMaximumSemesters} semestres. Os extras servem só para simulação.`
     : "";
 }
 function flashPrereqs(course) {
@@ -936,7 +938,7 @@ function restartGrade() {
   );
   selectedOptatives = [];
   courses.forEach((c) => (c[3] = defaultSemesters[c[0]]));
-  semesterCount = 10;
+  semesterCount = initialSemesters;
   semesterOrder = JSON.parse(JSON.stringify(defaultSemesterOrder));
   previewFadeIds.clear();
   clearDependentPreview();
@@ -975,7 +977,7 @@ document.querySelector("#remove-semester").onclick = () => {
     return;
   }
   savePlan(() => {
-    if (semesterCount <= 10 || courses.some((c) => c[3] === semesterCount)) return false;
+    if (semesterCount <= initialSemesters || courses.some((c) => c[3] === semesterCount)) return false;
     delete semesterOrder[String(semesterCount)];
     semesterCount--;
     render();

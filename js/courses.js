@@ -226,6 +226,23 @@
         TF0337: ["O Quadro 4.12(J) do PPC indica Projeto Industrial I; o SIGAA público não lista esse requisito. Confirme com a coordenação antes da matrícula.", "https://si3.ufc.br/sigaa/verProducao?idProducao=2778566&key=da8d946d081eea7fe6b0692d4e2956de"],
       },
     },
+    {
+      id: "biotecnologia",
+      name: "Biotecnologia",
+      location: "Fortaleza",
+      courses: biotechCourses,
+      hoursById: biotechHoursById,
+      optatives: biotechOptatives,
+      electiveNotices: biotechElectiveNotices,
+      storagePrefix: "ufcPlanner:biotecnologia:2019.1:",
+      totalMinimum: 3382,
+      electiveMinimum: 320,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { CI0993: "Estágio (prática)", CI0994: "Estágio (prática)" },
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657502&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
