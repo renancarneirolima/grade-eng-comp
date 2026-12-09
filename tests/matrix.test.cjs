@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -13,6 +13,7 @@ const matrices = runInNewContext(source + `\n[
   ["Elétrica", electricalCourses, electricalOptatives, electricalHoursById, 3212, 40, 2448],
   ["Alimentos", foodCourses, foodOptatives, foodHoursById, 3548, 24, 1488],
   ["Ambiental e Sanitária", environmentalCourses, environmentalOptatives, environmentalHoursById, 3520, 25, 1440],
+  ["Civil", civilCourses, civilOptatives, civilHoursById, 3360, 65, 3152],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -111,4 +112,18 @@ test("Ambiental: cargas por semestre, extensão e correquisito do Quadro XI", ()
   assert.equal(byId.get("TD0552")[4][0], "TD0551");
   assert.equal(byId.get("TD0052")[4][0], "TD0046");
   assert.equal(coreqs.TH0236[0], "TH0235");
+});
+
+test("Civil: distribuição por semestre, extensão, estágio e correquisitos", () => {
+  const [rows, coreqs] = runInNewContext(source + "\n[civilRegular,civilCorequisites]");
+  const terms = [352, 320, 304, 288, 352, 368, 512, 336, 208, 16];
+  for (const [i, h] of terms.entries())
+    assert.equal(rows.filter(r => r[2] === i+1).reduce((a,r) => a+r[3].reduce((n,x) => n+x,0),0),h);
+  const regular = rows.filter(r => r[2] !== "continuous");
+  assert.equal(regular.reduce((n,r) => n+r[3][2],0),180);
+  assert.equal(terms.reduce((a,h)=>a+h,0)+124+180+240,3600);
+  const stage = rows.find(r => r[0] === "estagio-curricular-supervisionado");
+  assert.deepEqual([...stage[4]].sort(), Array.from(regular.filter(r => r[2]===6), r => r[0]).sort());
+  assert.equal(coreqs["eletrotecnica-residencial"][0],"laboratorio-de-eletrotecnica-residencial");
+  assert.equal(coreqs["projeto-final-de-curso-1"][0],"projeto-integrador-3-desenvolvimento-de-projetos-multidisciplinares");
 });

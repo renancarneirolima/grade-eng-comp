@@ -1,10 +1,10 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos e Engenharia Ambiental e Sanitária em Fortaleza.
+Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos, Engenharia Ambiental e Sanitária e Engenharia Civil em Fortaleza.
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
 
-Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) e Alimentos (corte técnico de maçã em terracota, creme e sálvia). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
+Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar) Alimentos (maçã em terracota), Ambiental e Sanitária (tratamento de água em verde-petróleo) e Civil (ponte estaiada em tons de cobre). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 
@@ -34,3 +34,7 @@ Autor: Renan Lima
 Fonte: [estrutura publicada pela coordenação (Fortaleza)](https://engeambiental.ufc.br/pt/estrutura-curricular/estrutura-curricular-2023/) e [PPC, Quadros XI, XIII e XVI e ementário](https://drive.google.com/file/d/1yxb_d5hVlDP0fXdNICJ1p-6X33Co-EEf/view). Total: 3.776 h = 3.280 h regulares, 64 h complementares, 176 h de extensão escolhida pelo estudante e 256 h optativas. As 202 h de extensão incorporadas às obrigatórias já integram as 3.280 h. O limite de livres usa 5% de 3.776 h, sem exceder a regra do PPC ao registrar horas inteiras (188 h).
 
 O Quadro XI rege a divisão e os pré-requisitos de obrigatórias; as horas somadas dos componentes fecham com o total oficial. Há sete divergências de carga entre o Quadro XI e as páginas por semestre (TL0015, TL0021, TB0792, TD0034, TL0009, TK0294, TD0052); as ementas do mesmo PPC dão a segunda verificação. Geologia não exige Cálculo I no Quadro XI ou no ementário, mas a página do 3º semestre lista esse requisito. O identificador duplicado de Projeto Final I no 9º semestre foi resolvido pelo pré-requisito do 10º (TD0551). Projeto Temático III exige Projeto Temático II, escrito TL0046 erroneamente na página do 9º semestre. O laboratório de Eletrotécnica tem Eletrotécnica como correquisito. As 25 optativas constam no portal e no Quadro XIII; o aplicativo não assume que todos os requisitos delas foram confirmados.
+
+### Engenharia Civil
+
+Fonte: [matriz 2023.1 no SIGAA de Fortaleza](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657474&lc=pt_BR) e [PPC, Quadros 4-8 e 4-9](https://www.si3.ufc.br/sigaa/verProducao?idProducao=2766544&key=cb4d980bbead023a8b88b71127a9a472#page=48). São 3.600 h: 3.056 h dos 62 componentes regulares (incluindo 180 h de extensão, 160 h de estágio e 32 h de PFC), 180 h na UCEE, 124 h complementares e 240 h optativas (até 120 h livres). O catálogo cobre as 65 optativas do Quadro 4-8. Horas de extensão das optativas ficam discriminadas, mas não são descontadas automaticamente da UCEE. Equivalências da última coluna do PPC não são pré-requisitos. Estágio exige todas as obrigatórias do 6º semestre; correquisitos simultâneos de Eletrotécnica, Projetos Integradores e PFC I são representados separadamente.

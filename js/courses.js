@@ -106,6 +106,29 @@
       sourceNote: "Usa o Quadro XI do PPC para cargas e pré-requisitos. Algumas páginas por semestre da UFC divergem; confirme sua matrícula no SIGAA.",
       electiveNotice: "Confirme a oferta e os pré-requisitos das optativas no SIGAA.",
     },
+    {
+      id: "civil",
+      name: "Engenharia Civil",
+      location: "Fortaleza",
+      courses: civilCourses,
+      hoursById: civilHoursById,
+      optatives: civilOptatives,
+      corequisites: civilCorequisites,
+      storagePrefix: "ufcPlanner:civil:2023.1:",
+      totalMinimum: 3600,
+      electiveMinimum: 240,
+      freeHours: 120,
+      practicalLabels: {
+        "estagio-curricular-supervisionado": "Estágio (prática)",
+        "projeto-final-de-curso-1": "Prática",
+        "projeto-final-de-curso-2": "Prática",
+        "topografia": "Prática",
+      },
+      source: "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2766544&key=cb4d980bbead023a8b88b71127a9a472#page=48",
+      guidance: {
+        "estagio-curricular-supervisionado": ["O estágio exige aprovação em todas as obrigatórias do 6º semestre. Consulte o PPC e o manual para a formalização.", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2766544&key=cb4d980bbead023a8b88b71127a9a472#page=67"],
+      },
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

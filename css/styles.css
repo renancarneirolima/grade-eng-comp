@@ -93,6 +93,19 @@ body[data-course-theme="ambiental"] {
   --paper: #f5faf7;
   --line: #d7e7de;
 }
+body[data-course-theme="civil"] {
+  --ui-accent: #80522d;
+  --ui-title: #684224;
+  --ui-muted-accent: #735c49;
+  --ui-soft: #f5ebdc;
+  --ui-hover: #fcf6ed;
+  --ui-border: #e4d4bf;
+  --ui-outline: #ad825e;
+  --ui-glow: #f4e8d8;
+  --ui-shadow: #53382026;
+  --paper: #fbf8f2;
+  --line: #e9ded0;
+}
 * {
   box-sizing: border-box;
 }
@@ -1094,6 +1107,12 @@ main {
   --course-border: #416e60;
   --banner-image: url("../assets/ambiental.svg?v=1");
   --banner-color: linear-gradient(110deg, #102b27 0%, #154438 64%, #216359 100%);
+}
+[data-theme="civil"] {
+  --course-accent: #f4d4a2;
+  --course-border: #8e6a48;
+  --banner-image: url("../assets/civil.svg?v=1");
+  --banner-color: linear-gradient(112deg, #29211e 0%, #503627 60%, #64462f 100%);
 }
 @media (min-width: 801px) {
   #explore-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }

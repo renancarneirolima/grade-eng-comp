@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="310" viewBox="0 0 780 310" fill="none">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" stroke="#edc287" stroke-opacity=".17"/></pattern>
+    <linearGradient id="fade"><stop stop-color="black"/><stop offset=".65" stop-color="white"/></linearGradient>
+    <mask id="left"><rect width="780" height="310" fill="url(#fade)"/></mask>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#f0cf9f" stroke-opacity=".35"/></pattern>
+  </defs>
+  <g mask="url(#left)">
+    <rect width="780" height="310" fill="url(#grid)"/>
+    <path d="M279 249h479M286 222h468M305 182h440M334 114h360" stroke="#e5b982" opacity=".33" stroke-dasharray="5 6"/>
+    <g stroke="#f4d4a2" stroke-width="2.3" stroke-linejoin="round">
+      <path d="M316 183h441v14H316z" fill="#725034"/>
+      <path d="M400 183V51h15v132M632 183V51h15v132" fill="#b28557"/>
+      <path d="M384 197h47v43h-47zm232 0h47v43h-47z" fill="url(#hatch)"/>
+      <path d="M317 180 407 58l221 123M757 180 639 58 418 181"/>
+      <path d="M407 69 546 182m-139-95 99 94m-99-74 65 74m167-112L503 182m136-95-95 94m95-74-62 74" stroke-width="1.35" opacity=".79"/>
+      <path d="M405 46v-9m234 9v-9M407 40h230m-230 0 8-5m-8 5 8 5m222-5-8-5m8 5-8 5" stroke-width="1" opacity=".65"/>
+    </g>
+    <g stroke="#91afa5" stroke-width="1.2" opacity=".61">
+      <path d="M287 269c44-21 66 18 109 0s67 18 109 0 67 18 109 0 67 18 109 0h57M323 281c48-18 67 18 110 0s66 18 110 0 67 18 110 0 68 18 111 0"/>
+      <path d="M702 85h39m-19-20v40"/><circle cx="722" cy="85" r="15"/>
+    </g>
+  </g>
+</svg>
