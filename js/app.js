@@ -634,6 +634,22 @@ function closePlannerPanel(restore = true) {
   if (restore && panelReturnTarget) document.querySelector(panelReturnTarget)?.focus();
   panelReturnTarget = null;
 }
+function requirementSections(c) {
+  const nameOf = (id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo");
+  const prerequisites = prerequisiteGroups(c);
+  const corequisites = config.corequisites?.[c[0]] ?? [];
+  const prereqSection = prerequisites.length
+    ? `<p><strong>Pré-requisitos</strong></p><ul>${prerequisites.map((group) =>
+        `<li>${group.map(nameOf).join(" ou ")} ${group.some((id) => prerequisiteMet(c, id)) ? "✓" : "(pendente)"}</li>`
+      ).join("")}</ul>`
+    : "";
+  const coreqSection = corequisites.length
+    ? `<p><strong>Correquisitos</strong></p><ul>${corequisites.map((id) =>
+        `<li>${nameOf(id)}${byId[id] ? "" : " (fora da sua grade)"}</li>`
+      ).join("")}</ul><p>Curse junto ou depois. Matrículas não são verificadas.</p>`
+    : "";
+  return prereqSection + coreqSection;
+}
 function open(c) {
   panelReturnTarget = `[data-course-id="${CSS.escape(c[0])}"]`;
   previewDependents(c[0]);
@@ -662,11 +678,6 @@ function open(c) {
     };
     return;
   }
-  const prereq = prerequisiteGroups(c);
-  const coreq = config.corequisites?.[c[0]] ?? [];
-  const coreqSection = coreq.length
-    ? `<p><strong>Correquisitos</strong></p><ul>${coreq.map((id) => `<li>${displayCourseName(byId[id][2])}</li>`).join("")}</ul><p>Curse junto ou depois. Matrículas não são verificadas.</p>`
-    : "";
   const guidance = config.guidance?.[c[0]],
     minimum = config.minimumBefore?.[c[0]],
     alternate = config.enrolmentAlternatives?.[c[0]];
@@ -677,12 +688,9 @@ function open(c) {
     ? `<p><label><input type="checkbox" id="stage-enrolled" ${enrolled.has(alternate) ? "checked" : ""}> Já estou matriculado em Estágio Supervisionado</label></p>` : "";
   const historical = isHistorical(c[0]);
   const inconsistent = state(c) === "inconsistent";
-  const can = state(c) !== "locked",
-    prereqSection = prereq.length
-      ? `<p><strong>Pré-requisitos</strong></p><ul>${prereq.map((group) => `<li>${group.map((id) => displayCourseName(byId[id]?.[2] ?? optativeById.get(id)?.name ?? "Componente fora do catálogo")).join(" ou ")} ${group.some((id) => prerequisiteMet(c, id)) ? "✓" : "(pendente)"}</li>`).join("")}</ul>`
-      : "";
+  const can = state(c) !== "locked";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${prereqSection}${coreqSection}${electiveRequirementsUnknown(c[0]) ? `<p>${config.electiveNotice}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveRequirementsUnknown(c[0]) ? `<p>${config.electiveNotice}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
   focusPanelHeading();
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
@@ -741,7 +749,7 @@ function semesterOptions(current = 0) {
 }
 function placeOptative(choice, warning = "") {
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${electiveRequirementsUnknown(choice.id) ? `<p>${config.electiveNotice}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveRequirementsUnknown(choice.id) ? `<p>${config.electiveNotice}</p>` : ""}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
   focusPanelHeading();
   document.querySelector("#confirm-optative").onclick = () => {
     const semester = Number(document.querySelector("#optative-semester").value);

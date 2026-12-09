@@ -95,11 +95,19 @@ test("Elétrica: total oficial, correquisitos e horas de extensão", () => {
   assert.equal(byId.get("ucee")[5], 300);
   assert.equal(byId.get("ac")[5], 64);
   assert.equal(regular.reduce((sum,c) => sum + c[5], 0) + 300 + 64 + 576, 3788);
-  assert.equal(Object.keys(coreqs).length, 10);
+  assert.equal(Object.keys(coreqs).length, 12);
+  const opts = new Map(elective.map((row) => [`opt-${row[2]}`, row[3]]));
+  assert.equal(elective.filter((row) => row[3].length > 0).length, 35);
+  assert.deepEqual(Array.from(coreqs["opt-labprotecao"]), ["opt-protecao"]);
+  assert.deepEqual(Array.from(coreqs["opt-labind"]), ["ind"]);
+  assert.deepEqual(Array.from(opts.get("opt-fontes")), ["circ2"]);
+  assert.deepEqual(Array.from(opts.get("opt-projetos-renovaveis")), ["opt-fontes", "predial"]);
+  assert.deepEqual(Array.from(hours.graf), [32, 32, 0, 0]);
   for (const [lab, subjects] of Object.entries(coreqs)) {
     for (const id of subjects) {
-      assert.equal(byId.get(lab)[3], byId.get(id)[3], lab);
-      assert.ok(!byId.get(lab)[6].includes(id), lab);
+      if (byId.has(lab)) assert.equal(byId.get(lab)[3], byId.get(id)[3], lab);
+      else assert.ok(byId.has(id) || opts.has(id), id);
+      assert.ok(!(byId.get(lab)?.[6] ?? opts.get(lab)).includes(id), lab);
     }
   }
 });

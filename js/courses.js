@@ -69,8 +69,11 @@
       freeHours: 192,
       electiveExtension: { continuousId: "ucee", maximum: 88 },
       practicalLabels: { tcc: "Prática" },
-      source: "https://ccee.ufc.br/pt/ppc-do-curso/",
-      electiveNotice: "O catálogo mostra as horas oficiais. Os pré-requisitos e a oferta das optativas devem ser confirmados no SIGAA.",
+      source: "https://ccee.ufc.br/wp-content/uploads/2025/05/ementas-2023.1-pagina1-2.pdf",
+      guidance: {
+        est: ["O PPC prevê o estágio obrigatório a partir do 8º semestre, com as disciplinas prediais concluídas e matrícula formalizada.", "https://ccee.ufc.br/pt/ppc-do-curso/1531-2/", "PPC da UFC"],
+        tcc: ["O PPC recomenda o último semestre. Para se matricular, apresente a proposta e o aceite da orientação à coordenação.", "https://ccee.ufc.br/pt/ppc-do-curso/1531-2/", "PPC da UFC"],
+      },
     },
     {
       id: "alimentos",

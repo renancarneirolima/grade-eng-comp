@@ -4,7 +4,7 @@ from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
-    for width in (390, 1440):
+    for width in (320, 390, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
         page.add_init_script('localStorage.setItem("ufcPlanner:preferredCourse", "eletrica")')
         page.goto(BASE + "/?curso=eletrica")
@@ -36,23 +36,39 @@ with sync_playwright() as p:
         page.locator("#optative-search").fill("fontes alternativas")
         page.locator(".optative-choice:visible").click()
         expect(page.locator(".hours-breakdown")).to_contain_text("8 h")
-        expect(page.locator("#detail")).to_contain_text("confirmados no SIGAA")
+        expect(page.locator("#detail")).to_contain_text("Circuitos Elétricos II (pendente)")
         page.locator("#confirm-optative").click()
-        expect(page.locator('[data-course-id=opt-fontes] .tag')).to_have_text("requisitos a conferir")
+        fonts = page.locator('[data-course-id=opt-fontes]')
+        expect(fonts).to_have_class(re.compile(r"\blocked\b"))
+        fonts.click()
+        expect(page.locator("[data-course-id=circ2]")).to_have_class(re.compile("pending-prereq"))
+        page.locator("#close").click()
+
+        page.locator("#optatives").click()
+        page.locator("#optative-search").fill("laboratorio de protecao")
+        page.locator(".optative-choice:visible").click()
+        expect(page.locator("#detail")).to_contain_text("Geração, Transmissão e Distribuição de Energia Elétrica (pendente)")
+        expect(page.locator("#detail")).to_contain_text("Proteção de Sistemas Elétricos de Potência (fora da sua grade)")
+        page.locator("#confirm-optative").click()
+        page.locator('[data-course-id=opt-labprotecao]').click()
+        expect(page.locator("#detail")).to_contain_text("Correquisitos")
+        expect(page.locator("#detail")).to_contain_text("Proteção de Sistemas Elétricos de Potência (fora da sua grade)")
+        page.locator("#close").click()
         page.locator("[data-course-id=ucee]").click()
         expect(page.locator("#detail")).to_contain_text("contam à parte")
         page.locator("#close").click()
 
         # One 64 h elective has 56 h of ordinary workload and 8 h of extension.
         # With a full UCEE, those 8 h cannot inflate the remaining workload.
-        for ucee, expected in ((300, 356), (292, 356), (291, 355)):
-            page.evaluate("""(ucee) => localStorage.setItem("ufcPlanner:eletrica:2023.1:PlanV1", JSON.stringify({
-                done: ["opt-fontes"], hours: {ucee},
+        chain = ["calc1","calc2","calc3","fis1","fis2","ed","eletromag1","eletromag2","circ1","labcirc1","circ2","labcirc2","conversao"]
+        for ucee, expected in ((300, 1124), (292, 1124), (291, 1123)):
+            page.evaluate("""([ucee, chain]) => localStorage.setItem("ufcPlanner:eletrica:2023.1:PlanV1", JSON.stringify({
+                done: ["opt-fontes", ...chain], hours: {ucee},
                 optatives: [{id:"opt-fontes", name:"Fontes Alternativas de Energia", hours:64, semester:9}]
-            }))""", ucee)
+            }))""", [ucee,chain])
             page.reload()
             expect(page.locator("#percent")).to_have_attribute("title", f"{expected} de 3788 h curriculares")
-            expect(page.locator("#hours")).to_have_text(f"{ucee + 64} h")
+            expect(page.locator("#hours")).to_have_text(f"{ucee + 64 + 768} h")
         assert page.evaluate("document.documentElement.scrollWidth") == width
         page.close()
         print(f"Elétrica {width}px: banner, catálogo, correquisitos e extensão sem duplicação")
