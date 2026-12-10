@@ -514,6 +514,32 @@
       storagePrefix: "ufcPlanner:matematica-bacharelado:2024.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=755227910&lc=pt_BR",
     },
+    {
+      id: "matematica-licenciatura",
+      name: "Matemática (Licenciatura)",
+      location: "Fortaleza",
+      courses: mathLicCourses,
+      optatives: mathLicOptatives,
+      hoursById: mathLicHoursById,
+      electiveGroups: mathLicElectiveGroups,
+      manualElectiveGroups: true,
+      totalMinimum: 3200,
+      electiveMinimum: 160,
+      freeHours: 64,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: {
+        MAT0003: "Atividades complementares", CB0671: "Estágio", CB0600: "Estágio",
+        "opt-CB0620": "Prática de Ensino", "opt-CB0621": "Prática de Ensino",
+      },
+      electiveNotice: 'A grade usa as metas por área da seção 6.3 do <a href="https://si3.ufc.br/sigaa/verProducao?idProducao=3064496&amp;key=28afe99e3284d84930e2e73b4c8ab3a2#page=36" target="_blank" rel="noopener">PPC</a>. A seção 7.1 numera os grupos de outra forma. Confirme o enquadramento de optativas sem grupo indicado com a coordenação.',
+      guidance: {
+        EXT0049: ["Registre as 320 h de ações de extensão validadas. As práticas de ensino das disciplinas já estão incluídas nas próprias disciplinas.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3064496&key=28afe99e3284d84930e2e73b4c8ab3a2#page=35", "Organização curricular"],
+        CB0671: ["A Licenciatura tem dois estágios de 200 h em escolas. Combine a formalização com a orientação de estágio da UFC.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3064496&key=28afe99e3284d84930e2e73b4c8ab3a2#page=42", "Regras de estágio"],
+      },
+      storagePrefix: "ufcPlanner:matematica-licenciatura:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=757340040&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

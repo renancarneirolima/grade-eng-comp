@@ -1830,3 +1830,35 @@ body[data-course-theme="matematica-bacharelado"] {
       var(--banner-image) calc(100% + 38px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="matematica-licenciatura"] {
+  --ui-accent: #385972;
+  --ui-title: #2b4357;
+  --ui-muted-accent: #4e6575;
+  --ui-soft: #e4edf2;
+  --ui-hover: #f4f9fb;
+  --ui-border: #c9d8df;
+  --ui-outline: #7796a7;
+  --ui-glow: #e6eff1;
+  --ui-shadow: #304e6028;
+  --paper: #f6f9fb;
+  --line: #dde8ee;
+}
+[data-theme="matematica-licenciatura"] {
+  --course-accent: #f5e3cb;
+  --course-border: #91adba;
+  --banner-image: url("../assets/matematica-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(105deg, #26384b, #3b5a6c 73%, #4d6d79);
+}
+.planner-banner[data-theme="matematica-licenciatura"] .course-nav :is(a, button) {
+  background: #314e60; border-color: #89aeba;
+}
+.planner-banner[data-theme="matematica-licenciatura"] .course-nav :is(a, button):hover { background: #46697a; }
+.planner-banner[data-theme="matematica-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f5e3cb; }
+.planner-banner[data-theme="matematica-licenciatura"] .course-nav span { background: #f5e3cb; color: #26384b; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="matematica-licenciatura"] {
+    background: linear-gradient(90deg,#26384bfb 8%,#26384b9a 56%,transparent 98%),
+      var(--banner-image) calc(100% + 41px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}

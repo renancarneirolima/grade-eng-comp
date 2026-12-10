@@ -130,3 +130,9 @@ Matriz 2024.1 de Fortaleza, conferida no [SIGAA](https://si3.ufc.br/sigaa/public
 ## Matemática (Bacharelado)
 
 Matriz 2024.1 de Fortaleza, conferida no [SIGAA](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=755227910&lc=pt_BR) e no [PPC, seção 3.4](https://si3.ufc.br/sigaa/verProducao?idProducao=3546076&key=7ad22b07fa4bc2d54e76fbca70b4f06a#page=29). São 2.774 h: 2.016 h nas disciplinas obrigatórias, 128 h de atividades complementares, 278 h de ações de extensão e 352 h de optativas (até 96 h livres). Não há estágio nem TCC obrigatórios; a monografia opcional validada pode contar 96 h nas atividades complementares.
+
+## Matemática (Licenciatura)
+
+Matriz 2024.1 de Fortaleza, conferida no [SIGAA](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=757340040&lc=pt_BR) e no [PPC, seções 6 e 7](https://si3.ufc.br/sigaa/verProducao?idProducao=3064496&key=28afe99e3284d84930e2e73b4c8ab3a2#page=36). São 3.200 h: 2.240 h em disciplinas obrigatórias, dois estágios de 200 h, 80 h de atividades complementares, 320 h de ações de extensão e 160 h de optativas. A prática como componente curricular já está nas horas das disciplinas e não é somada novamente. Monografia é optativa.
+
+As metas de optativas seguem as áreas detalhadas na seção 6.3: 96 h de Matemática e Ciências e 64 h de Formação Pedagógica. A seção 7.1 inverte os números dos grupos; o planejador usa os nomes das áreas para evitar confusão. Até 64 h podem vir de optativas livres. Nas livres ou nas optativas sem classificação explícita, somente a parcela atribuída à área pela coordenação deve ser informada, sem contar a mesma hora em dois grupos.

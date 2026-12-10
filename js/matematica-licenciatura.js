@@ -1,0 +1,73 @@
+// Matemática (Licenciatura), UFC Fortaleza, matriz 2024.1 (SIGAA 757340040).
+const mathLicRequired = [
+  ["CB0534", "Cálculo Diferencial e Integral I", 1, [96, 0, 0, 0], []],
+  ["CB0715", "Geometria Plana e Raciocínio Geométrico", 1, [96, 0, 0, 0], []],
+  ["CB0716", "Matemática Básica e Desenhos Curriculares", 1, [64, 0, 0, 0], []],
+  ["PB0092", "Estrutura, Política e Gestão Educacional", 1, [64, 0, 0, 0], []],
+  ["CB0535", "Cálculo Diferencial e Integral II", 2, [96, 0, 0, 0], ["CB0534"]],
+  ["CB0608", "Geometria Espacial e Descritiva", 2, [64, 0, 0, 0], ["CB0715"]],
+  ["CB0717", "Álgebra Linear e Geometria Analítica", 2, [96, 0, 0, 0], []],
+  ["PB0090", "Psicologia do Desenvolvimento e Aprendizagem na Adolescência", 2, [64, 0, 0, 0], []],
+  ["CB0536", "Cálculo Diferencial e Integral III", 3, [96, 0, 0, 0], ["CB0535"]],
+  ["CD0505", "Física I", 3, [96, 0, 0, 0], ["CB0534"]],
+  ["CK0211", "Fundamentos de Programação", 3, [32, 32, 0, 0], []],
+  ["PC0208", "Didática I", 3, [64, 0, 0, 0], []],
+  ["CB0722", "Geometria Projetiva", 4, [64, 0, 0, 0], ["CB0717"]],
+  ["CB0723", "Álgebra, Geometria e Movimento", 4, [96, 0, 0, 0], ["CB0717"]],
+  ["CD0507", "Física II", 4, [96, 0, 0, 0], ["CD0505"]],
+  ["PB0091", "Estudos Sócio-Históricos e Culturais da Educação", 4, [64, 0, 0, 0], []],
+  ["CB0642", "Introdução às Variáveis Complexas", 5, [64, 0, 0, 0], ["CB0536"]],
+  ["CB0671", "Estágio Supervisionado de Matemática I", 5, [0, 200, 0, 0], ["PB0090", "PC0208"]],
+  ["CB0719", "Tecnologias Educacionais, Materiais e Plataformas para o Ensino e Aprendizagem de Matemática", 5, [64, 0, 0, 0], []],
+  ["CB0724", "Introdução às Equações Diferenciais e ao Cálculo das Variações", 5, [96, 0, 0, 0], ["CB0536"]],
+  ["CB0725", "Probabilidade, Estatística e Educação", 5, [96, 0, 0, 0], []],
+  ["CB0508", "Introdução à Teoria dos Números", 6, [96, 0, 0, 0], []],
+  ["CB0600", "Estágio Supervisionado de Matemática II", 6, [0, 200, 0, 0], ["PB0090", "PC0208"]],
+  ["CB0611", "História da Matemática", 6, [64, 0, 0, 0], ["CB0536"]],
+  ["CB0720", "Matemática Discreta e Combinatória para Licenciatura", 6, [96, 0, 0, 0], []],
+  ["CB0721", "Matemática nas Ciências e Tecnologia", 6, [64, 0, 0, 0], []],
+  ["CB0613", "Análise I", 7, [96, 0, 0, 0], ["CB0535"]],
+  ["CB0653", "Estruturas Algébricas", 7, [96, 0, 0, 0], ["CB0508"]],
+  ["CB0726", "Competências e Habilidades Profissionais para o Ensino de Matemática I", 7, [64, 0, 0, 0], []],
+  ["HLL0077", "Língua Brasileira de Sinais (Libras)", 7, [64, 0, 0, 0], []],
+  ["EXT0049", "Unidade Curricular Especial de Extensão", "continuous", [0, 0, 320, 0], []],
+  ["MAT0003", "Atividades Complementares", "continuous", [0, 80, 0, 0], []],
+];
+const mathLicElectives = [
+  ["CB0625", "Monografia", 96, [96, 0, 0, 0], []],
+  ["CB0800", "Álgebra Linear", 96, [96, 0, 0, 0], []],
+  ["CB0542", "Álgebra Linear II", 96, [96, 0, 0, 0], ["CB0535"]],
+  ["CB0620", "Instrumentação para o Ensino da Matemática I", 64, [0, 64, 0, 0], ["CB0723"]],
+  ["CB0621", "Instrumentação para o Ensino da Matemática II", 64, [0, 64, 0, 0], ["opt-CB0620"]],
+  ["CB0656", "Matemática Financeira", 96, [96, 0, 0, 0], []],
+  ["CB0811", "Tópicos em Combinatória", 96, [96, 0, 0, 0], ["CB0720"]],
+  ["CB0678", "Elementos de Topologia", 64, [64, 0, 0, 0], []],
+  ["CB0614", "Análise II", 96, [96, 0, 0, 0], ["CB0613"]],
+  ["CB0520", "Álgebra Abstrata", 96, [96, 0, 0, 0], ["CB0717"]],
+  ["CB0680", "Introdução à Geometria Diferencial", 64, [64, 0, 0, 0], ["CB0536"]],
+  ["CD0501", "Elementos de Física I", 64, [64, 0, 0, 0], []],
+  ["CD0502", "Elementos de Física II", 64, [64, 0, 0, 0], []],
+  ["HB0752", "Língua Portuguesa", 64, [64, 0, 0, 0], []],
+  ["PB0028", "História da Educação I", 64, [64, 0, 0, 0], []],
+  ["PB0030", "História da Educação II", 64, [64, 0, 0, 0], ["opt-PB0028"]],
+  ["PB0074", "Informática na Educação", 64, [32, 32, 0, 0], []],
+  ["PB0087", "Estrutura e Funcionamento do Ensino Fundamental e Médio", 64, [64, 0, 0, 0], []],
+  ["PC0353", "Educação em Direitos Humanos", 64, [64, 0, 0, 0], []],
+  ["PD0075", "Cosmovisão Africana e Cultura dos Afrodescendentes no Brasil", 64, [64, 0, 0, 0], []],
+  ["LAB0026", "Educação Ambiental", 64, [64, 0, 0, 0], []],
+  ["IUV0005", "Diferença e Enfrentamento Profissional nas Desigualdades Sociais", 64, [0, 0, 0, 64], []],
+];
+const mathLicCourses = mathLicRequired.map(([id, name, term, hours, requirements]) =>
+  [id, "", name, term, 0, hours.reduce((sum, value) => sum + value, 0), requirements],
+);
+const mathLicOptatives = mathLicElectives.map(([id, name, hours, , requirements]) =>
+  [name, hours, id, requirements],
+);
+const mathLicHoursById = Object.fromEntries([
+  ...mathLicRequired.map(([id, , , hours]) => [id, hours]),
+  ...mathLicElectives.map(([id, , , hours]) => [`opt-${id}`, hours]),
+]);
+const mathLicElectiveGroups = [
+  { id: "mat", name: "Matemática e Ciências", minimum: 96, ids: ["opt-CB0800", "opt-CB0542", "opt-CB0656", "opt-CB0811", "opt-CB0678", "opt-CB0614", "opt-CB0520", "opt-CB0680", "opt-CD0501", "opt-CD0502"] },
+  { id: "ped", name: "Formação Pedagógica", minimum: 64, ids: ["opt-HB0752", "opt-PB0028", "opt-PB0030", "opt-PB0074", "opt-PB0087", "opt-PC0353", "opt-PD0075", "opt-LAB0026", "opt-IUV0005"] },
+];

@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -30,6 +30,7 @@ const matrices = runInNewContext(source + `\n[
   ["Geografia (Licenciatura)", geographyLicCourses, geographyLicOptatives, geographyLicHoursById, 3008, 47, 3168],
   ["Geologia", geologyCourses, geologyOptatives, geologyHoursById, 3768, 41, 2624],
   ["Matemática (Bacharelado)", mathBscCourses, mathBscOptatives, mathBscHoursById, 2422, 34, 2432],
+  ["Matemática (Licenciatura)", mathLicCourses, mathLicOptatives, mathLicHoursById, 3040, 22, 1632],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -441,4 +442,21 @@ test("Matemática (Bacharelado): seis semestres de obrigatórias e extensão ape
   assert.equal(hours.MAT0002[1], 128);
   assert.equal(required.find((c) => c[0] === "CB0614")[6].join(","), "CB0613,CB0710");
   assert.equal(optatives.find((c) => c[2] === "CB0804")[3].join(","), "CB0613,CB0682");
+});
+
+test("Matemática (Licenciatura): estágios, extensão e horas das optativas", () => {
+  const [, required, optatives, hours] = matrices[23];
+  const regular = required.filter((c) => c[3] !== "continuous");
+  assert.equal(regular.length, 30);
+  assert.equal(regular.reduce((sum, c) => sum + c[5], 0), 2640);
+  assert.equal(hours.EXT0049[2], 320);
+  assert.equal(hours.MAT0003[1], 80);
+  for (const id of ["CB0671", "CB0600"]) {
+    const course = required.find((c) => c[0] === id);
+    assert.equal(course[5], 200);
+    assert.equal(course[6].join(","), "PB0090,PC0208");
+  }
+  assert.equal(optatives.find((c) => c[2] === "CB0621")[3].join(","), "opt-CB0620");
+  assert.deepEqual(Array.from(hours["opt-PB0074"]), [32, 32, 0, 0]);
+  assert.deepEqual(Array.from(hours["opt-IUV0005"]), [0, 0, 0, 64]);
 });
