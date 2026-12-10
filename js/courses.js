@@ -98,9 +98,10 @@
       freeHours: 64,
       practicalLabels: { estagio: "Estágio (prática)" },
       source: "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=61",
-      sourceNote: "Esta grade segue o currículo de 2027.1. Se seu currículo é o ED206, confira a estrutura correspondente no SIGAA.",
+      sourceNote: "Esta grade segue o currículo de 2027.1. Se no seu SIGAA consta ED206, use a matriz anterior.",
+      sourceNoteLink: ["Consultar matriz ED206", "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=33186100&lc=pt_BR"],
       guidance: {
-        estagio: ["A grade sugere o 9º semestre. O PPC permite cursar a partir do 4º, cumpridos os pré-requisitos e as demais exigências da coordenação.", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=181"],
+        estagio: ["A grade sugere o 9º semestre. O PPC permite cursar a partir do 4º, cumpridos os pré-requisitos e as demais exigências da coordenação.", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=173"],
       },
     },
     {
@@ -762,6 +763,11 @@
       if (selected.sourceNote) {
         const note = document.createElement("span");
         note.textContent = selected.sourceNote;
+        if (selected.sourceNoteLink) {
+          const relatedSource = document.createElement("a");
+          [relatedSource.textContent, relatedSource.href] = selected.sourceNoteLink;
+          note.append(" ", relatedSource);
+        }
         footer.append(document.createElement("br"), note);
       }
     }

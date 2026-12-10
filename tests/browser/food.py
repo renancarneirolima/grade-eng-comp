@@ -4,7 +4,7 @@ from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as p:
     browser = p.chromium.launch(**chromium_options())
-    for width in (360, 1440):
+    for width in (320, 390, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900})
         page.goto(BASE + "/")
         page.locator('#explore-cards [data-theme=alimentos]').click()
@@ -19,6 +19,9 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth") == width
         expect(page.locator("#percent")).to_have_attribute("title", "0 de 3868 h curriculares")
         expect(page.locator(".foot")).to_contain_text("currículo de 2027.1")
+        expect(page.get_by_role("link", name="Consultar matriz ED206")).to_have_attribute(
+            "href", re.compile(r"^https://si3\.ufc\.br/.*[?]idCurriculo=33186100&")
+        )
         expect(page.locator(".parallel-cards .name")).to_have_text([
             "Atividades Complementares", "Unidade Curricular Especial de Extensão",
         ])
@@ -36,6 +39,19 @@ with sync_playwright() as p:
         expect(page.locator('[data-course-id=ucee] .tag')).to_have_text("16/224 h")
         page.locator('[data-course-id=calc2]').click()
         expect(page.locator('[data-course-id=calc1]')).to_have_class(re.compile(r"pending-prereq"))
+        page.locator("#close").click()
+        page.locator('[data-course-id=desenho]').click()
+        expect(page.locator("#detail .hours-total")).to_have_text("Total: 64 h")
+        assert page.locator("#detail .hours-breakdown").inner_text().count("32 h") == 2
+        page.locator("#close").click()
+        page.locator('[data-course-id=inst]').click()
+        for prereq in ("opera1", "desenho"):
+            expect(page.locator(f'[data-course-id={prereq}]')).to_have_class(re.compile(r"pending-prereq"))
+        page.locator("#close").click()
+        page.locator('[data-course-id=estagio]').click()
+        expect(page.locator("#detail .hours-total")).to_have_text("Total: 180 h")
+        expect(page.locator("#detail .hours-breakdown")).to_contain_text("Estágio (prática)")
+        expect(page.locator("#detail")).to_contain_text("a partir do 4º")
         page.locator("#close").click()
         page.locator("#optatives").click()
         expect(page.locator(".optative-choice")).to_have_count(24)

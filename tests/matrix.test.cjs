@@ -144,6 +144,7 @@ test("Alimentos: matriz de 2027.1, carga por semestre e extensão sem dupla cont
   assert.deepEqual(Array.from(rows.filter((row) => row[2] === "continuous"), (row) => [row[0], row[3].reduce((sum, h) => sum + h, 0)]), [
     ["ac", 120], ["ucee", 224],
   ]);
+  assert.deepEqual(Array.from(rows.find(([id]) => id === "desenho")[3]), [32, 32, 0, 0]);
   assert.equal(courses.reduce((sum, row) => sum + row[5], 0) + 320, 3868);
 });
 

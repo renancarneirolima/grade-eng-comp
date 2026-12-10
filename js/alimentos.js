@@ -5,7 +5,7 @@ const foodRegular = [
   ["quim", "Química Geral", 1, [64, 32, 0, 0]],
   ["micro", "Microbiologia Básica", 1, [32, 32, 0, 0]],
   ["intro", "Introdução à Engenharia de Alimentos", 1, [32, 0, 32, 0]],
-  ["desenho", "Desenho Técnico para Ciências Agrárias", 1, [64, 0, 0, 0]],
+  ["desenho", "Desenho Técnico para Ciências Agrárias", 1, [32, 32, 0, 0]],
   ["prog", "Programação Computacional para Engenharia", 1, [32, 32, 0, 0]],
   ["calc2", "Cálculo Fundamental II", 2, [64, 0, 0, 0], ["calc1"]],
   ["organica", "Química Orgânica Teórica I", 2, [64, 0, 0, 0], ["quim"]],
