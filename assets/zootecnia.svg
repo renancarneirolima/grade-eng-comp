@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 280" aria-hidden="true">
+  <defs>
+    <linearGradient id="soil"><stop stop-color="#30271c"/><stop offset=".52" stop-color="#57422a"/><stop offset="1" stop-color="#83643d"/></linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0v6" stroke="#4b3823" stroke-opacity=".46" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path fill="url(#soil)" d="M0 0h832v280H0z"/>
+  <circle cx="695" cy="86" r="102" fill="#caaa6a" opacity=".18"/>
+  <g fill="none" stroke="#e7c98a" opacity=".26">
+    <circle cx="695" cy="86" r="113"/>
+    <path d="M315 190q86-29 149-2t162-6 206-7M307 203q87-19 151 4t157-8 217-8M363 223q61-4 108 14t143-20 218-11M400 242q68 20 132 8t89-16 211-16M500 278q54-1 125-24t207-23"/>
+  </g>
+  <g transform="translate(446 63)">
+    <path d="M20 53q-12 5-14 20l-3 56m0-3-3 10 6 4 4-6" fill="none" stroke="#e5c588" stroke-width="3" stroke-linecap="round"/>
+    <path d="M20 49q15-22 68-24l75 1c30 3 52-8 71-12l30 14 20 7 25 42q10 21-7 32l-26 3-24-21-17-18-22 23-10 24-8 52h-16l3-57-20 11-43-1-33-10-15 25-11 34H48l4-44 11-24-25-7Q11 86 20 49Z" fill="#d9b77a" stroke="#33271a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M31 88q44 14 68 15t71-5l16-14-4 32-20 10-43-1-33-10-15 25-11 34H48l4-44 11-24-25-7zm192-15 13-23 16 12 14 21 18 4 23-8q11 18-7 30l-24 3-24-21-17-18-22 23z" fill="url(#hatch)"/>
+    <path d="M93 38q50 8 88 0m-91 59q43 17 87-2m-110 77h14m114 0h12m54-113 10 7m24 27 9-2" fill="none" stroke="#64482c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M241 26q14-19 11-27-13 13-25 15m37 15q20-9 24-19-2 17-13 27m-36 1q-23 0-34 4 7 15 24 13" fill="#ead299" stroke="#5a4026" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="274" cy="66" r="3" fill="#34291c"/>
+    <circle cx="299" cy="91" r="2" fill="#34291c"/>
+  </g>
+  <g fill="none" stroke="#e5c588" stroke-width="1.5" stroke-linecap="round" opacity=".75">
+    <path d="M781 228q-3-37 13-65m-13 54q-7-25-18-32m21 17q12-12 22-14m-23 23q-8-12-16-16m15 23q11-9 19-11M436 228q-3-14-13-25m13 25q1-19 15-28m-15 28 19-9"/>
+    <path d="M747 50h61m-31-12v25m-18-17v8m36-8v8"/>
+  </g>
+</svg>

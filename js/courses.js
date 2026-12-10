@@ -655,6 +655,30 @@
       storagePrefix: "ufcPlanner:pesca:2025.2:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=776010080&lc=pt_BR",
     },
+    {
+      id: "zootecnia",
+      name: "Zootecnia",
+      location: "Fortaleza",
+      courses: zootechnicsCourses,
+      optatives: zootechnicsOptatives,
+      hoursById: zootechnicsHoursById,
+      totalMinimum: 3616,
+      electiveMinimum: 412,
+      freeHours: 160,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: {
+        ZOO0002: "Atividades complementares", ZOO0003: "Estágio (prática)", ZOO0004: "Estágio (prática)",
+        ZOO0005: "Estágio (prática)", ZOO0006: "Estágio (prática)",
+      },
+      guidance: {
+        EXT0077: ["Registre apenas horas de extensão validadas. A UFC pede 80% da carga em ciências agrárias e permite até 20% de livre escolha. Não conte essas horas também nas atividades complementares.", "https://cursodezootecnia.ufc.br/wp-content/uploads/2025/03/normas-extensao.pdf", "Normas de extensão"],
+        ZOO0003: ["Os quatro estágios têm 60 h cada, do 7º ao 10º semestre. A UFC permite cumprir até 60 h nas próprias dependências.", "https://cursodezootecnia.ufc.br/wp-content/uploads/2025/03/normas-estagio-curricular-supervisionado.pdf", "Normas de estágio"],
+        ZOO0007: ["O TCC tem 32 h no 10º semestre. A matrícula é feita pela coordenação.", "https://cursodezootecnia.ufc.br/wp-content/uploads/2025/03/normas-trabalho-de-conclusao-de-curso.pdf", "Normas do TCC"],
+      },
+      storagePrefix: "ufcPlanner:zootecnia:2025.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=767414541&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

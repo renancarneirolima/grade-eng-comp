@@ -2022,3 +2022,35 @@ body[data-course-theme="pesca"] {
       var(--banner-image) calc(100% + 38px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="zootecnia"] {
+  --ui-accent: #76532c;
+  --ui-title: #51391f;
+  --ui-muted-accent: #6d593e;
+  --ui-soft: #f4ecda;
+  --ui-hover: #fcf9f1;
+  --ui-border: #e4d6b6;
+  --ui-outline: #ae8756;
+  --ui-glow: #f5eddb;
+  --ui-shadow: #47351c25;
+  --paper: #faf8f2;
+  --line: #eee6d7;
+}
+[data-theme="zootecnia"] {
+  --course-accent: #f1d196;
+  --course-border: #cfad74;
+  --banner-image: url("../assets/zootecnia.svg?v=1");
+  --banner-color: linear-gradient(107deg, #30271c, #513e29 67%, #745637);
+}
+.planner-banner[data-theme="zootecnia"] .course-nav :is(a, button) {
+  background: #543e28; border-color: #b49463;
+}
+.planner-banner[data-theme="zootecnia"] .course-nav :is(a, button):hover { background: #6f5233; }
+.planner-banner[data-theme="zootecnia"] .course-nav :is(a, button):focus-visible { outline-color: #f1d196; }
+.planner-banner[data-theme="zootecnia"] .course-nav span { background: #f1d196; color: #3d2c19; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="zootecnia"] {
+    background: linear-gradient(90deg, #30271cfa 10%, #30271ca5 57%, transparent 99%),
+      var(--banner-image) calc(100% + 26px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}
