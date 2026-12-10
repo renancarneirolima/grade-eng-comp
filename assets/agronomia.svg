@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <linearGradient id="fade"><stop offset=".43" stop-color="#000"/><stop offset=".72" stop-color="#fff"/></linearGradient>
+    <mask id="edge"><path fill="url(#fade)" d="M0 0h1120v330H0z"/></mask>
+    <clipPath id="field"><path d="M697 222q126-77 236-39 68 19 155-2v120H697z"/></clipPath>
+    <pattern id="plot" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#e3e5b6" opacity=".14"/></pattern>
+  </defs>
+  <g mask="url(#edge)">
+    <path fill="url(#plot)" d="M705 31h390v272H705z"/>
+    <path d="M697 222q126-77 236-39 68 19 155-2v120H697z" fill="#a5794e" opacity=".5"/>
+    <g fill="none" stroke="#e2bc83" stroke-width="2.2" opacity=".72" clip-path="url(#field)">
+      <path d="M658 231q151-63 284-24 71 20 172-16M657 251q171-63 292-23 75 20 160-11M655 272q182-62 304-22 69 19 150-9M655 293q191-55 319-20 68 15 138-5M680 310q178-46 301-17 68 13 130-2"/>
+    </g>
+    <path d="M897 192q23-43 14-97m-11 76q-14-22-42-35m48 17q19-17 43-26" fill="none" stroke="#e7e8b6" stroke-linecap="round" stroke-width="3"/>
+    <path d="M911 117q-25-29-12-58 33 12 21 51zm-11 53q-49-2-62-38 40-7 62 38zm7-16q14-44 58-37-10 33-58 37z" fill="#a9be76" stroke="#e7e8b6" stroke-width="2"/>
+    <path d="M897 191q-1 21-22 31m22-31q0 28 14 43m-14-43q-12 20-11 37" fill="none" stroke="#f0cf96" stroke-width="1.5"/>
+    <path d="M783 76h33m-33 8h19m237 38h39m-20-19v38" fill="none" stroke="#d7dcad" stroke-opacity=".58" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -585,6 +585,34 @@
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=753275790&lc=pt_BR",
       sourceNote: "Referência para ingressos de 2024.1 a 2026.2. O SIGAA já lista uma estrutura diferente para 2027.1.",
     },
+    {
+      id: "agronomia",
+      name: "Agronomia",
+      location: "Fortaleza",
+      courses: agronomyCourses,
+      optatives: agronomyOptatives,
+      hoursById: agronomyHoursById,
+      electiveNotices: agronomyElectiveNotices,
+      totalMinimum: 4480,
+      electiveMinimum: 656,
+      freeHours: 80,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: {
+        AGRN0005: "Atividades complementares",
+        AGRN0002: "Estágio", AGRN0003: "Estágio", AGRN0004: "Estágio",
+        AGRN0007: "Prática", AGRN0008: "Prática",
+      },
+      guidance: {
+        AD0193: ["O SIGAA não lista pré-requisito para Agrometeorologia, mas o Quadro 06 do PPC indica Elementos de Física II. Confirme a regra com a coordenação antes da matrícula.", "https://agronomia.ufc.br/wp-content/uploads/2024/09/ppc-2023vf.pdf#page=188", "Quadro do PPC"],
+        AGRN0006: ["Registre apenas as 112 h de ações de extensão validadas. As 336 h de extensão nas disciplinas obrigatórias já fazem parte da carga delas.", "https://agronomia.ufc.br/wp-content/uploads/2024/09/ppc-2023vf.pdf#page=31", "Regras de extensão"],
+        AGRN0002: ["O percurso regular divide as 256 h de estágio em três etapas. O PPC também prevê concentrá-las no último semestre, com até duas disciplinas junto. Confirme esse percurso com a coordenação; não some as duas opções.", "https://agronomia.ufc.br/wp-content/uploads/2024/09/ppc-2023vf.pdf#page=196", "Regras do estágio"],
+        AGRN0008: ["O PPC orienta cursar TCC I e II separadamente, nos dois últimos semestres. No último, o TCC II pode acompanhar até duas disciplinas.", "https://agronomia.ufc.br/wp-content/uploads/2024/09/ppc-2023vf.pdf#page=197", "Regras do TCC"],
+      },
+      storagePrefix: "ufcPlanner:agronomia:2024.2:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=760226670&lc=pt_BR",
+      sourceNote: "Cargas como no SIGAA: 4.480 horas-aula de 50 min (3.733 h 20 min em horas de 60 min).",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
