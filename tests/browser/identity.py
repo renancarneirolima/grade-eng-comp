@@ -49,7 +49,8 @@ with sync_playwright() as p:
             }
             return [...rows.values()];
         }""")
-        assert row_sizes == [min(columns, 27 - i) for i in range(0, 27, columns)], row_sizes
+        count = nearby_courses.count()
+        assert row_sizes == [min(columns, count - i) for i in range(0, count, columns)], row_sizes
         expect(page.locator("[data-ui-theme], #theme-switch")).to_have_count(0)
         for course in courses:
             card = page.locator(f'.course-choice[data-theme="{course}"]')
