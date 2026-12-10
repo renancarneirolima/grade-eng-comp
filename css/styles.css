@@ -1542,3 +1542,35 @@ body[data-course-theme="ciencia-dados"] {
       var(--banner-image) calc(100% + 56px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="ciencias-biologicas-bacharelado"] {
+  --ui-accent: #51623a;
+  --ui-title: #39462a;
+  --ui-muted-accent: #616b52;
+  --ui-soft: #edf0df;
+  --ui-hover: #f7f8ee;
+  --ui-border: #dde1c7;
+  --ui-outline: #8d9a76;
+  --ui-glow: #eeefd8;
+  --ui-shadow: #41533626;
+  --paper: #f9faf2;
+  --line: #e3e7d5;
+}
+[data-theme="ciencias-biologicas-bacharelado"] {
+  --course-accent: #eee0a8;
+  --course-border: #899a6a;
+  --banner-image: url("../assets/ciencias-biologicas-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(110deg, #222c23, #344535 66%, #515c38);
+}
+.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav :is(a, button) {
+  background: #333f2c; border-color: #819168;
+}
+.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav :is(a, button):hover { background: #48573b; }
+.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #eee0a8; }
+.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav span { background: #eee0a8; color: #333f2c; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencias-biologicas-bacharelado"] {
+    background: linear-gradient(90deg,#222c23f6 8%,#222c23a6 55%,transparent 98%),
+      var(--banner-image) calc(100% + 45px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}

@@ -290,6 +290,30 @@
       storagePrefix: "ufcPlanner:ciencia-dados:2024.1:",
       source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=75287727",
     },
+    {
+      id: "ciencias-biologicas-bacharelado",
+      name: "Ciências Biológicas (Bacharelado)",
+      location: "Fortaleza",
+      courses: biologyBscCourses,
+      optatives: biologyBscOptatives,
+      hoursById: biologyBscHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 736,
+      freeHours: 256,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { BIO0002: "Atividades complementares", CH0016: "Estágio", CH0017: "Estágio", CH0018: "Prática" },
+      electiveNotices: biologyBscElectiveNotices,
+      electiveNotice: "A UFC sugere optativas do 5º ao 8º semestre. Você pode combinar Saúde, Meio Ambiente e Biodiversidade, e Biotecnologia e Produção.",
+      guidance: {
+        CH0016: ["Escolha um Núcleo de Formação Específica para o estágio e confirme a matrícula com a coordenação.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=166", "Manual de estágio"],
+        CH0017: ["Planeje o Estágio II depois do I, no mesmo Núcleo de Formação Específica. O SIGAA não lista pré-requisito formal.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=166", "Manual de estágio"],
+        CH0018: ["O TCC é obrigatório, individual e exige apresentação escrita e oral.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=193", "Manual de TCC"],
+        "opt-CH0020": ["O PPC aceita Fundamentos de Estatística ou Estatística Aplicada à Biologia. A segunda está fora da matriz; confirme a equivalência com a coordenação.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=46", "Quadro de optativas"],
+      },
+      storagePrefix: "ufcPlanner:ciencias-biologicas-bacharelado:2026.2:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=788207390&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -310,7 +334,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas)( \(.*\))$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {

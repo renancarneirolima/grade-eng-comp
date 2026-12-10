@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -21,6 +21,7 @@ const matrices = runInNewContext(source + `\n[
   ["Biotecnologia", biotechCourses, biotechOptatives, biotechHoursById, 3062, 46, 2816],
   ["Ciência da Computação", csCourses, csOptatives, csHoursById, 2528, 115, 7824],
   ["Ciência de Dados", dataScienceCourses, dataScienceOptatives, dataScienceHoursById, 2464, 94, 6592],
+  ["Ciências Biológicas (Bacharelado)", biologyBscCourses, biologyBscOptatives, biologyBscHoursById, 2464, 53, 3440],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -278,4 +279,21 @@ test("Ciência de Dados: SIGAA 2024.1, ações e disciplinas de extensão separa
   }
   assert.equal(elective.find((c) => c[2] === "CK0410")[3].join(","), "CK0441,opt-CK0411");
   assert.ok(!elective.some((c) => c[2] === "tcc"));
+});
+
+test("Ciências Biológicas (Bacharelado): matriz 2026.2 e horas sem dupla contagem", () => {
+  const [, required, elective, hours] = matrices[14];
+  const rows = new Map(required.map((row) => [row[0], row]));
+  assert.equal(required.length, 31);
+  assert.equal(required.filter((row) => row[3] !== "continuous").reduce((sum, row) => sum + hours[row[0]][2], 0), 134);
+  assert.equal(rows.get("BIO0002")[5], 190);
+  assert.equal(rows.get("EXT0104")[5], 186);
+  assert.equal(rows.get("CH0016")[5] + rows.get("CH0017")[5], 360);
+  assert.equal(rows.get("CH0018")[5], 32);
+  assert.equal(required.reduce((sum, row) => sum + row[5], 0) + 736, 3200);
+  assert.equal(rows.get("CH0012")[6].join(","), "CH0001,CH0875");
+  assert.equal(elective.find((row) => row[2] === "CH0877")[3].join(","), "CH0858,CH0005,CH0888");
+  assert.equal(elective.find((row) => row[2] === "CH0763")[3].join(","), "CH0009");
+  assert.equal(hours["opt-CI1091"][2], 16);
+  assert.ok(!elective.some((row) => /^(Micologia|Fundamentos de Química)$/.test(row[0])));
 });
