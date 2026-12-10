@@ -1990,3 +1990,35 @@ body[data-course-theme="economia-ecologica"] {
       var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="pesca"] {
+  --ui-accent: #145b6d;
+  --ui-title: #103d52;
+  --ui-muted-accent: #3c616e;
+  --ui-soft: #e2f1f0;
+  --ui-hover: #f3f9fa;
+  --ui-border: #c8dee1;
+  --ui-outline: #5c93a0;
+  --ui-glow: #e4f1f2;
+  --ui-shadow: #13364b26;
+  --paper: #f6fafa;
+  --line: #e0edf0;
+}
+[data-theme="pesca"] {
+  --course-accent: #f2bb79;
+  --course-border: #89bbc1;
+  --banner-image: url("../assets/pesca.svg?v=1");
+  --banner-color: linear-gradient(107deg, #092737, #103a4c 67%, #105165);
+}
+.planner-banner[data-theme="pesca"] .course-nav :is(a, button) {
+  background: #14465a; border-color: #74aeb9;
+}
+.planner-banner[data-theme="pesca"] .course-nav :is(a, button):hover { background: #205d73; }
+.planner-banner[data-theme="pesca"] .course-nav :is(a, button):focus-visible { outline-color: #f2bb79; }
+.planner-banner[data-theme="pesca"] .course-nav span { background: #f2bb79; color: #183544; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="pesca"] {
+    background: linear-gradient(90deg, #092737fa 10%, #092737a0 53%, transparent 98%),
+      var(--banner-image) calc(100% + 38px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

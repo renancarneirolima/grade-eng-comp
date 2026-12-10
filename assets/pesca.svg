@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 280" aria-hidden="true">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#092737"/>
+      <stop offset=".57" stop-color="#105165"/>
+      <stop offset="1" stop-color="#123445"/>
+    </linearGradient>
+    <pattern id="chart" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#a9e4db" stroke-opacity=".17"/>
+    </pattern>
+    <linearGradient id="fish">
+      <stop stop-color="#8fc6bf"/>
+      <stop offset=".53" stop-color="#e6d9a5"/>
+      <stop offset="1" stop-color="#f2b66d"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#water)" d="M0 0h832v280H0z"/>
+  <path fill="url(#chart)" d="M306 0h526v280H306z"/>
+  <g fill="none" stroke="#83c5c8" stroke-width="1.3" opacity=".48">
+    <path d="M320 30c122 8 137-58 246-34 85 19 113 23 275-7M331 54c103 10 147-63 244-35 82 24 129 31 257 0M360 75c113-3 128-62 236-31 85 24 146 20 236 0M379 96c96-18 140-51 212-29 98 29 155 24 241 2"/>
+    <path d="M311 255c121-68 151-47 248-22 103 26 200 29 279-25M305 276c126-66 161-45 249-21 105 29 204 29 278-22M384 281c70-23 100-12 174 9M603 209c97 20 172 9 235-25"/>
+  </g>
+  <g transform="translate(471 70)">
+    <path d="M2 75c39-2 84-58 151-62 56-4 111 15 138 49 3 4 3 8-2 10-31 14-66 43-117 48-64 6-120-34-171-33L-31 112-19 80-32 47z" fill="url(#fish)" stroke="#0a2d3f" stroke-width="3"/>
+    <path d="M101 31l35-31 43 14M144 117l19 20 33-23M220 70l-44 28 8-23z" fill="#8eb9a8" stroke="#164553" stroke-width="2"/>
+    <path d="M17 79c72-19 150-20 256-14M232 43q-13 24-1 48" fill="none" stroke="#275363" stroke-width="2" opacity=".72"/>
+    <path d="M79 66q13-10 23-6m4 24q13-10 23-6m4-22q13-10 23-6" fill="none" stroke="#275363" stroke-width="1.5" opacity=".55"/>
+    <circle cx="258" cy="54" r="5" fill="#14384a"/>
+    <circle cx="259" cy="53" r="1.4" fill="#fff3d3"/>
+  </g>
+  <g fill="none" stroke="#f2bb79" stroke-width="1.3" opacity=".8">
+    <path d="M514 235h259m-237-6v12m47-9v6m47-9v12m47-9v12m47-9v12m47-9v12"/>
+    <circle cx="768" cy="44" r="15"/>
+    <path d="M768 22v44m-22-22h44m-22-15 4 15-4 15-4-15z"/>
+  </g>
+</svg>

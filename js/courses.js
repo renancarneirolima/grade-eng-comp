@@ -635,6 +635,26 @@
       storagePrefix: "ufcPlanner:economia-ecologica:2026.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=781854570&lc=pt_BR",
     },
+    {
+      id: "pesca",
+      name: "Engenharia de Pesca",
+      location: "Fortaleza",
+      courses: fisheriesCourses,
+      optatives: fisheriesOptatives,
+      hoursById: fisheriesHoursById,
+      totalMinimum: 3600,
+      electiveMinimum: 240,
+      freeHours: 96,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: { EDP0002: "Atividades complementares", AE0426: "Estágio (prática)", AE0427: "Estágio (prática)", AE0428: "Prática" },
+      guidance: {
+        EXT0098: ["Registre 360 h de ações de extensão validadas. A disciplina Extensão Pesqueira é obrigatória, mas suas 64 h não substituem essas ações.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3595749&key=d1e52306d47bf08dd9985e58a9d5fee6#page=146", "PPC da UFC"],
+        AE0370: ["O PPC indica Cálculo Fundamental I, mas a matriz 2025.2 do SIGAA não lista esse pré-requisito. Confira no SIGAA ao se matricular.", "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=776010080&lc=pt_BR", "Matriz no SIGAA"],
+      },
+      storagePrefix: "ufcPlanner:pesca:2025.2:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=776010080&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
