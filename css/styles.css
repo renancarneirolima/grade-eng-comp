@@ -1574,3 +1574,35 @@ body[data-course-theme="ciencias-biologicas-bacharelado"] {
       var(--banner-image) calc(100% + 45px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="ciencias-biologicas-licenciatura"] {
+  --ui-accent: #68552b;
+  --ui-title: #493a21;
+  --ui-muted-accent: #6c604d;
+  --ui-soft: #f4ead6;
+  --ui-hover: #fbf6e9;
+  --ui-border: #e9dcc0;
+  --ui-outline: #ab9361;
+  --ui-glow: #f5ead0;
+  --ui-shadow: #51422526;
+  --paper: #fcf9ef;
+  --line: #eae3d3;
+}
+[data-theme="ciencias-biologicas-licenciatura"] {
+  --course-accent: #f5db9c;
+  --course-border: #a5915f;
+  --banner-image: url("../assets/ciencias-biologicas-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(110deg, #2e2b22, #463826 66%, #625135);
+}
+.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav :is(a, button) {
+  background: #463a28; border-color: #a59063;
+}
+.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav :is(a, button):hover { background: #615037; }
+.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f5db9c; }
+.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav span { background: #f5db9c; color: #443623; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencias-biologicas-licenciatura"] {
+    background: linear-gradient(90deg,#2e2b22fa 8%,#2e2b22b0 52%,transparent 98%),
+      var(--banner-image) calc(100% + 75px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}

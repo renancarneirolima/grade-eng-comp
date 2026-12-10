@@ -37,6 +37,10 @@ function displayCourseName(value) {
   return escapeHTML(title);
 }
 function continuousOrder(course) {
+  if (config.continuousOrder) {
+    const rank = config.continuousOrder.indexOf(course[0]);
+    return rank < 0 ? config.continuousOrder.length : rank;
+  }
   const name = normalizeSearch(course[2]).trim();
   if (name.startsWith("atividades complementares")) return 0;
   if (name.startsWith("unidade curricular especial de extensao")) return 1;

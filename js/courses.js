@@ -314,6 +314,34 @@
       storagePrefix: "ufcPlanner:ciencias-biologicas-bacharelado:2026.2:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=788207390&lc=pt_BR",
     },
+    {
+      id: "ciencias-biologicas-licenciatura",
+      name: "Ciências Biológicas (Licenciatura)",
+      location: "Fortaleza",
+      courses: biologyLicCourses,
+      optatives: biologyLicOptatives,
+      hoursById: biologyLicHoursById,
+      totalMinimum: 3388,
+      electiveMinimum: 128,
+      freeHours: 96,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["BIO0003", "EXT0105", "BIO0004"],
+      practicalLabels: {
+        BIO0003: "Atividades complementares", BIO0004: "Atividades complementares",
+        CH0028: "Estágio", CH0029: "Estágio", CH0030: "Estágio", CH0031: "Estágio",
+        CH0032: "Estágio", CH0033: "Estágio", CH0034: "Estágio", CH0035: "Estágio",
+        CH0041: "Prática", CH0042: "Prática",
+      },
+      electiveNotices: biologyLicElectiveNotices,
+      guidance: {
+        CH0028: ["A Licenciatura distribui 400 h de estágio obrigatório em oito componentes, do 1º ao 8º semestre.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=463", "Manual de estágio"],
+        CH0041: ["Para a matrícula no TCC, entregue a documentação indicada no manual do curso.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=495", "Manual de TCC"],
+        EXT0105: ["Lance apenas as ações de extensão validadas. As outras 144 h obrigatórias já estão nas disciplinas.", "https://si3.ufc.br/sigaa/verProducao?key=c3d665267853250081deb05502d34deb&idProducao=3816151#page=309", "Quadro de horas"],
+      },
+      storagePrefix: "ufcPlanner:ciencias-biologicas-licenciatura:2026.2:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=788691810&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

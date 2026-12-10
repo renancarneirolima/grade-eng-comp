@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -22,6 +22,7 @@ const matrices = runInNewContext(source + `\n[
   ["Ciência da Computação", csCourses, csOptatives, csHoursById, 2528, 115, 7824],
   ["Ciência de Dados", dataScienceCourses, dataScienceOptatives, dataScienceHoursById, 2464, 94, 6592],
   ["Ciências Biológicas (Bacharelado)", biologyBscCourses, biologyBscOptatives, biologyBscHoursById, 2464, 53, 3440],
+  ["Ciências Biológicas (Licenciatura)", biologyLicCourses, biologyLicOptatives, biologyLicHoursById, 3260, 38, 2288],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -296,4 +297,25 @@ test("Ciências Biológicas (Bacharelado): matriz 2026.2 e horas sem dupla conta
   assert.equal(elective.find((row) => row[2] === "CH0763")[3].join(","), "CH0009");
   assert.equal(hours["opt-CI1091"][2], 16);
   assert.ok(!elective.some((row) => /^(Micologia|Fundamentos de Química)$/.test(row[0])));
+});
+
+test("Ciências Biológicas (Licenciatura): extensão, dois grupos de AC e oito estágios docentes", () => {
+  const [, required, elective, hours] = matrices[15];
+  const rows = new Map(required.map((row) => [row[0], row]));
+  assert.equal(required.length, 51);
+  assert.equal(required.filter((row) => row[3] !== "continuous").reduce((sum, row) => sum + hours[row[0]][2], 0), 144);
+  assert.equal(rows.get("BIO0003")[5], 80);
+  assert.equal(rows.get("BIO0004")[5], 40);
+  assert.equal(rows.get("EXT0105")[5], 196);
+  for (let i = 0; i < 8; i++) {
+    const row = rows.get("CH00" + (28 + i));
+    assert.equal(row[3], i + 1);
+    assert.equal(row[5], i < 4 ? 32 : 68);
+  }
+  assert.equal(rows.get("CH0041")[5] + rows.get("CH0042")[5], 32);
+  assert.equal(required.reduce((sum, row) => sum + row[5], 0) + 128, 3388);
+  assert.equal(rows.get("CH0012")[6].join(","), "CH0001,CH0875");
+  assert.equal(elective.find((row) => row[2] === "CG0367")[3].join(","), "CH0003,CH0875,CH0006");
+  assert.equal(elective.find((row) => row[2] === "CG0393")[3].join(","), "opt-CG0367");
+  assert.equal(elective.find((row) => row[2] === "CH0027")[1], 48);
 });

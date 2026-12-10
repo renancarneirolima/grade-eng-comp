@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <linearGradient id="blur">
+      <stop offset=".26" stop-color="#000"/><stop offset=".62" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="fade"><path d="M0 0h1120v330H0z" fill="url(#blur)"/></mask>
+    <pattern id="board" width="19" height="19" patternUnits="userSpaceOnUse">
+      <path d="M0 0h19M0 0v19" stroke="#e2c88f" stroke-opacity=".14" fill="none"/>
+    </pattern>
+  </defs>
+  <g mask="url(#fade)">
+    <path fill="url(#board)" d="M547 39h516v243H547z"/>
+    <path d="M653 43h418v232H653z" stroke="#ad9660" stroke-opacity=".55" fill="none"/>
+    <g transform="translate(774 91) rotate(-9 136 92)">
+      <path d="M4 11C36 1 77 1 118 13v144C79 145 48 143 4 151zM118 13C161 1 197 2 236 11v140c-43-7-79-6-118 6z"
+        fill="#efd39b" fill-opacity=".15" stroke="#d7b87c" stroke-width="1.6"/>
+      <path d="M4 17H-4v146c43-10 83-8 121 7 41-14 82-17 127-7V17h-8M118 14v143" fill="none" stroke="#c5aa73" stroke-width="1.6"/>
+      <g fill="none" stroke="#e6cc95" stroke-opacity=".61">
+        <path d="M16 29h51m-51 8h33m-33 86h75m-75 8h33m-33 9h69m42-17h83m-83 9h60m-60 9h35"/>
+        <path d="M190 86h29m-15-1V65m14-3h-13m-7-5h15" />
+      </g>
+      <g fill="none" stroke="#f6dda4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M54 99q31-30 0-44Q21 67 54 99zm0-43v43m0-18 12-9m-12 4-10-8m10 25 9-7"/>
+        <path d="M164 54q18 14 14 27-5 18-22 27m8-54q-15 7-14 20 1 18 24 26m-19-40 13 2m-17 9 22 4m-20 10 21 1m-14 11 9-4"/>
+        <path d="M70 74l23-15m-23 24 24 12m82-12 23 12" stroke-opacity=".58"/>
+        <circle cx="97" cy="58" r="2"/><circle cx="98" cy="97" r="2"/><circle cx="202" cy="96" r="2"/>
+      </g>
+    </g>
+    <g stroke="#d8b775" fill="none" stroke-opacity=".56">
+      <path d="M710 211l38-21m2 3l-38 23-6 1z"/>
+      <path d="M1015 253l24-32 6 4-24 32-6 3zM1015 253l6 4"/>
+      <circle cx="1024" cy="75" r="13"/>
+      <path d="M1014 75h20m-10-10v20" stroke-opacity=".32"/>
+    </g>
+  </g>
+</svg>
