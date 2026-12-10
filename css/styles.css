@@ -1734,3 +1734,35 @@ body[data-course-theme="geografia-bacharelado"] {
       var(--banner-image) calc(100% + 47px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="geografia-licenciatura"] {
+  --ui-accent: #295b56;
+  --ui-title: #25443e;
+  --ui-muted-accent: #406c64;
+  --ui-soft: #e0efea;
+  --ui-hover: #f0f8f4;
+  --ui-border: #c9ded4;
+  --ui-outline: #6d998d;
+  --ui-glow: #dceee6;
+  --ui-shadow: #1a41382b;
+  --paper: #f5faf6;
+  --line: #dce8df;
+}
+[data-theme="geografia-licenciatura"] {
+  --course-accent: #f3e5bb;
+  --course-border: #8aaba0;
+  --banner-image: url("../assets/geografia-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(110deg, #172d2a, #244740 62%, #396556);
+}
+.planner-banner[data-theme="geografia-licenciatura"] .course-nav :is(a, button) {
+  background: #24473e; border-color: #80a899;
+}
+.planner-banner[data-theme="geografia-licenciatura"] .course-nav :is(a, button):hover { background: #306051; }
+.planner-banner[data-theme="geografia-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f3e5bb; }
+.planner-banner[data-theme="geografia-licenciatura"] .course-nav span { background: #f3e5bb; color: #22362c; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="geografia-licenciatura"] {
+    background: linear-gradient(90deg,#172d2af8 8%,#172d2aa0 57%,transparent 98%),
+      var(--banner-image) calc(100% + 47px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

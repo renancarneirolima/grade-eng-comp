@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -27,6 +27,7 @@ const matrices = runInNewContext(source + `\n[
   ["Física (Bacharelado)", physicsBscCourses, physicsBscOptatives, physicsBscHoursById, 2688, 26, 1600],
   ["Física (Licenciatura)", physicsLicCourses, physicsLicOptatives, physicsLicHoursById, 3118, 24, 1648],
   ["Geografia (Bacharelado)", geographyBscCourses, geographyBscOptatives, geographyBscHoursById, 2880, 50, 3408],
+  ["Geografia (Licenciatura)", geographyLicCourses, geographyLicOptatives, geographyLicHoursById, 3008, 47, 3168],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -397,4 +398,19 @@ test("Geografia (Bacharelado): matriz 2023.2, extensão e TCC anual", () => {
   assert.equal(rows.get("TC0703")[6].join(","),"CJ0060,CJ0065");
   assert.equal(optatives.find((c) => c[2]==="CJ0118")[3].join(","),"opt-CJ0117");
   assert.equal(required.reduce((sum,c)=>sum+c[5],0)+384,3264);
+});
+
+test("Geografia (Licenciatura): matriz 2024.1, extensão, estágios e TCC", () => {
+  const [, required, optatives, hours] = matrices[20];
+  const parts = (ids) => required.filter(([id]) => ids.includes(id)).reduce((n, c) => n + c[5], 0);
+  assert.equal(parts(["CJ0077","CJ0119","CJ0120","CJ0121"]), 400);
+  assert.equal(parts(["CJ0129","CJ0130"]), 96);
+  assert.equal(required.filter((c) => c[3] !== "continuous").reduce((n, [id]) => n + hours[id][2], 0), 96);
+  assert.deepEqual(Array.from(hours.CJ0113), [64, 0, 0, 0]);
+  assert.deepEqual(Array.from(hours["opt-CJ0155"]), [24, 40, 0, 0]);
+  assert.equal(hours.EXT0051[2], 224);
+  assert.equal(hours.GEOG0002[1], 96);
+  assert.equal(required.find((c) => c[0] === "CJ0133")[6].join(","), "CG0500,CJ0070");
+  assert.deepEqual(Array.from(optatives.find((c) => c[2] === "CJ0158")[3]), []);
+  assert.ok(optatives.some((c) => c[2] === "CJ0159"));
 });

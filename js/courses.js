@@ -433,6 +433,37 @@
       storagePrefix: "ufcPlanner:geografia-bacharelado:2023.2:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=747662090&lc=pt_BR",
     },
+    {
+      id: "geografia-licenciatura",
+      name: "Geografia (Licenciatura)",
+      location: "Fortaleza",
+      courses: geographyLicCourses,
+      optatives: geographyLicOptatives,
+      hoursById: geographyLicHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 192,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: Object.fromEntries([
+        ...Object.keys(geographyLicHoursById).map((id) => [id, "Prática"]),
+        ...["CJ0077","CJ0119","CJ0120","CJ0121"].map((id) => [id, "Estágio"]),
+        ["GEOG0002", "Atividades complementares"],
+      ]),
+      electiveNotices: {
+        "opt-CJ0132": "Consta no SIGAA, mas não no quadro de optativas do PPC. Confirme os requisitos antes da matrícula.",
+        "opt-CJ0158": "O PPC lista Geomorfologia e Climatologia para a versão anterior. Confirme os requisitos da disciplina atual antes da matrícula.",
+        "opt-CJ0159": "A versão da disciplina no SIGAA é mais recente que a listada no quadro do PPC. Confirme os requisitos antes da matrícula.",
+        "opt-CJ0161": "Consta no SIGAA, mas não no quadro de optativas do PPC. Confirme os requisitos antes da matrícula.",
+      },
+      guidance: {
+        EXT0051: ["Registre apenas ações de extensão validadas. As 96 h de extensão das disciplinas obrigatórias já entram na grade.", "https://geografia.ufc.br/wp-content/uploads/2024/07/extensao-licenciatura-e-bacharelado.pdf", "Regras da extensão"],
+        CJ0130: ["O TCC II desenvolve o projeto elaborado no TCC I e termina com defesa pública.", "https://geografia.ufc.br/wp-content/uploads/2024/02/ppc-geografia-licenciatura-2024.1.pdf#page=168", "Ementa do TCC II"],
+        CJ0077: ["A licenciatura tem quatro estágios supervisionados, do 5º ao 8º semestre, somando 400 h.", "https://geografia.ufc.br/wp-content/uploads/2024/02/ppc-geografia-licenciatura-2024.1.pdf#page=215", "Manual de estágio"],
+      },
+      storagePrefix: "ufcPlanner:geografia-licenciatura:2024.1:",
+      source: "https://geografia.ufc.br/wp-content/uploads/2024/02/ppc-geografia-licenciatura-2024.1.pdf#page=52",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
