@@ -540,6 +540,29 @@
       storagePrefix: "ufcPlanner:matematica-licenciatura:2024.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=757340040&lc=pt_BR",
     },
+    {
+      id: "quimica-bacharelado",
+      name: "Química (Bacharelado)",
+      location: "Fortaleza",
+      courses: chemistryBscCourses,
+      optatives: chemistryBscOptatives,
+      hoursById: chemistryBscHoursById,
+      totalMinimum: 3236,
+      electiveMinimum: 288,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { QUI0003: "Atividades complementares", CF0670: "Estágio" },
+      electiveNotices: {
+        "opt-CI0912": "Além de Físico-Química Teórica I, o PPC lista um pré-requisito de outra matriz. Confirme o equivalente aceito com a coordenação.",
+      },
+      guidance: {
+        EXT0133: ["Registre as horas de ações de extensão já validadas pela coordenação.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3047320&key=2ec82b791b16de6545fddb14c65aa429#page=48", "Distribuição de horas"],
+        CF0670: ["O estágio tem 160 h e inclui defesa pública da monografia feita com os resultados do estágio. Não é um TCC separado na grade.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3047320&key=2ec82b791b16de6545fddb14c65aa429#page=54", "Regras do estágio"],
+      },
+      storagePrefix: "ufcPlanner:quimica-bacharelado:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=756154741&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -560,7 +583,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física|Geografia|Matemática)( \(.*\))$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física|Geografia|Matemática|Química)( \(.*\))$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {

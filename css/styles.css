@@ -1862,3 +1862,35 @@ body[data-course-theme="matematica-licenciatura"] {
       var(--banner-image) calc(100% + 41px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="quimica-bacharelado"] {
+  --ui-accent: #4b527f;
+  --ui-title: #323b62;
+  --ui-muted-accent: #565e7c;
+  --ui-soft: #e9ecf8;
+  --ui-hover: #f7f7fd;
+  --ui-border: #d4d9ec;
+  --ui-outline: #828cb6;
+  --ui-glow: #e8edf8;
+  --ui-shadow: #2a385b28;
+  --paper: #f8f9fd;
+  --line: #e2e6f1;
+}
+[data-theme="quimica-bacharelado"] {
+  --course-accent: #f4d2a4;
+  --course-border: #9ba9cf;
+  --banner-image: url("../assets/quimica-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(107deg, #252b42, #394763 69%, #475876);
+}
+.planner-banner[data-theme="quimica-bacharelado"] .course-nav :is(a, button) {
+  background: #354363; border-color: #889bc1;
+}
+.planner-banner[data-theme="quimica-bacharelado"] .course-nav :is(a, button):hover { background: #4a5a7b; }
+.planner-banner[data-theme="quimica-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #f4d2a4; }
+.planner-banner[data-theme="quimica-bacharelado"] .course-nav span { background: #f4d2a4; color: #252e45; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="quimica-bacharelado"] {
+    background: linear-gradient(90deg,#252b42fa 10%,#252b4290 56%,transparent 98%),
+      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}
