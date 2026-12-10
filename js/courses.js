@@ -364,6 +364,26 @@
       storagePrefix: "ufcPlanner:estatistica:2023.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?lc=pt_BR&idCurriculo=739078700",
     },
+    {
+      id: "fisica-bacharelado",
+      name: "Física (Bacharelado)",
+      location: "Fortaleza",
+      courses: physicsBscCourses,
+      optatives: physicsBscOptatives,
+      hoursById: physicsBscHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 512,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { FISI0002: "Atividades complementares" },
+      guidance: {
+        CD0401: ["O PPC também aponta Física Moderna como pré-requisito. O SIGAA lista apenas Termodinâmica; confirme a divergência antes da matrícula.", "https://si3.ufc.br/sigaa/verProducao?key=3c9809618f831789ad810c93a1209e12&idProducao=3081794#page=15", "Quadro da matriz"],
+        CD0367: ["O manual prevê matrícula no último período do curso mediante formulário assinado pelo discente e pelo orientador.", "https://si3.ufc.br/sigaa/verProducao?key=3c9809618f831789ad810c93a1209e12&idProducao=3081794#page=86", "Manual de TCC"],
+      },
+      storagePrefix: "ufcPlanner:fisica-bacharelado:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=753871670&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -384,7 +404,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas)( \(.*\))$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física)( \(.*\))$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {

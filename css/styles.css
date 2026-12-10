@@ -1638,3 +1638,35 @@ body[data-course-theme="estatistica"] {
       var(--banner-image) calc(100% + 35px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="fisica-bacharelado"] {
+  --ui-accent: #3e4777;
+  --ui-title: #30395f;
+  --ui-muted-accent: #5c6381;
+  --ui-soft: #e7eaf6;
+  --ui-hover: #f6f7fc;
+  --ui-border: #d7dced;
+  --ui-outline: #8d98bb;
+  --ui-glow: #e7e9f6;
+  --ui-shadow: #39446725;
+  --paper: #f8f9fd;
+  --line: #dfe4f2;
+}
+[data-theme="fisica-bacharelado"] {
+  --course-accent: #ddcef9;
+  --course-border: #8c8aad;
+  --banner-image: url("../assets/fisica-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(110deg, #202337, #292f4c 60%, #3b3658);
+}
+.planner-banner[data-theme="fisica-bacharelado"] .course-nav :is(a, button) {
+  background: #303450; border-color: #8284a8;
+}
+.planner-banner[data-theme="fisica-bacharelado"] .course-nav :is(a, button):hover { background: #47496b; }
+.planner-banner[data-theme="fisica-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #ddcef9; }
+.planner-banner[data-theme="fisica-bacharelado"] .course-nav span { background: #ddcef9; color: #303450; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="fisica-bacharelado"] {
+    background: linear-gradient(90deg,#202337f6 8%,#20233795 57%,transparent 98%),
+      var(--banner-image) calc(100% + 28px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}

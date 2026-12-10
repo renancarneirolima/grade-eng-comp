@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <pattern id="ticks" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 2v-2h2" fill="none" stroke="#dad4f3" stroke-opacity=".35"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset=".37" stop-color="#000"/><stop offset=".65" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#dfdcff" stop-opacity=".13"/><stop offset=".85" stop-color="#7472ad" stop-opacity=".29"/>
+    </linearGradient>
+    <mask id="edges"><path d="M0 0h1120v330H0z" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#edges)">
+    <path d="M534 34h546v253H534z" fill="url(#ticks)"/>
+    <g transform="translate(667 57)" fill="none" stroke-linejoin="round">
+      <path d="M0 18h365v190H0zM23 153h338" stroke="#9895ba" stroke-opacity=".38"/>
+      <path d="M114 87c-21 3-38 11-53 25m54-25v-39m158 56c22 12 42 20 60 21m-60-21v-34" stroke="#c2b5df" stroke-opacity=".37" stroke-dasharray="4 4"/>
+      <path d="M90 168 167 32 245 168Z" fill="url(#glass)" stroke="#d5cbee" stroke-width="2.1"/>
+      <path d="M90 168 108 180h154L184 45l-17-13m78 136 17 12" stroke="#bbb1dd" stroke-opacity=".48"/>
+      <path d="M10 109h112l92 5" stroke="#faf3d8" stroke-width="1.8"/>
+      <path d="M213 114 356 130 356 190Z" fill="#d1a2dd" fill-opacity=".12"/>
+      <g stroke-width="1.35" stroke-linecap="round">
+        <path d="M213 114 356 130" stroke="#f3a9a9"/>
+        <path d="M213 114 356 143" stroke="#fac686"/>
+        <path d="M213 114 356 156" stroke="#eee19b"/>
+        <path d="M213 114 356 169" stroke="#b2d9bc"/>
+        <path d="M213 114 356 181" stroke="#aacdf7"/>
+        <path d="M213 114 356 193" stroke="#d5b3f6"/>
+      </g>
+      <circle cx="122" cy="109" r="4" stroke="#f6ead5" fill="#41435f"/>
+      <circle cx="213" cy="114" r="3.75" stroke="#f6ead5" fill="#41435f"/>
+      <path d="M24 190h35m-35 5h17m276-147h25m-12-12v25" stroke="#c1b3e2" stroke-opacity=".5"/>
+    </g>
+  </g>
+</svg>

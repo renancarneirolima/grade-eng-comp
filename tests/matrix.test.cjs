@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -24,6 +24,7 @@ const matrices = runInNewContext(source + `\n[
   ["Ciências Biológicas (Bacharelado)", biologyBscCourses, biologyBscOptatives, biologyBscHoursById, 2464, 53, 3440],
   ["Ciências Biológicas (Licenciatura)", biologyLicCourses, biologyLicOptatives, biologyLicHoursById, 3260, 38, 2288],
   ["Estatística", statsCourses, statsOptatives, statsHoursById, 2592, 40, 2880],
+  ["Física (Bacharelado)", physicsBscCourses, physicsBscOptatives, physicsBscHoursById, 2688, 26, 1600],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -339,4 +340,19 @@ test("Estatística: duas opções completas de conclusão e 304 h de extensão",
   assert.equal(2208+192+608,3008);
   assert.ok(!elective.some((row) => ids.has(row[2])));
   assert.equal(elective.find((row) => row[2] === "CK0019")[3].join(","), "opt-CK0109");
+});
+
+test("Física (Bacharelado): versão 2024.1, cinco laboratórios e monografia", () => {
+  const [, required, elective, hours] = matrices[17];
+  const rows = new Map(required.map((row) => [row[0], row]));
+  assert.equal(required.length, 32);
+  assert.equal(required.filter((row) => row[3] !== "continuous").reduce((sum, row) => sum + hours[row[0]][1], 0), 240);
+  assert.equal(rows.get("FISI0002")[5], 64);
+  assert.equal(rows.get("EXT0034")[5], 320);
+  assert.equal(rows.get("CD0367")[5], 64);
+  assert.equal(rows.get("CD0367")[6].join(","), "CD0399");
+  assert.equal(rows.get("CD0401")[6].join(","), "CD0389");
+  assert.equal(elective.find((x) => x[2] === "CD0416")[3].join(","), "CD0390");
+  assert.equal(elective.find((x) => x[2] === "CD0409")[3].join(","), "CD0386");
+  assert.equal(required.reduce((sum, row) => sum + row[5], 0) + 512, 3200);
 });
