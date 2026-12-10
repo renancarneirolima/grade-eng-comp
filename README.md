@@ -122,3 +122,7 @@ São 40 componentes obrigatórios e 50 optativas. Três optativas adicionais ao 
 ## Geografia (Licenciatura)
 
 Matriz 2024.1 de Fortaleza, conforme o [SIGAA](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=757682850&lc=pt_BR) e o [PPC do Departamento de Geografia, Quadros 6–15](https://geografia.ufc.br/wp-content/uploads/2024/02/ppc-geografia-licenciatura-2024.1.pdf#page=52). Das 3.200 h, são 2.192 h de disciplinas obrigatórias (96 h de extensão incluídas), 400 h de estágio, 96 h de TCC, 96 h de atividades complementares, 224 h de ações de extensão e 192 h de optativas (até 128 h livres). O TCC tem dois componentes, no 7º e 8º semestres. O catálogo segue o SIGAA, com aviso quando o PPC não confirma os requisitos da optativa atual.
+
+## Geologia
+
+Matriz 2024.1 de Fortaleza, conferida no [SIGAA](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=754023640&lc=pt_BR) e no [PPC do curso, tabelas 3, 6 e 7](https://geologia.ufc.br/wp-content/uploads/2024/09/02-ppc-geologia-2024-com-anexo-1.pdf). São 4.024 h: 3.328 h de disciplinas obrigatórias (256 h de extensão já inclusas), 112 h de estágio, 112 h de TCC, 64 h de atividades complementares, 152 h de ações de extensão e 256 h de optativas (até 192 h livres). Os correquisitos aparecem separados dos pré-requisitos. Quando o PPC diverge do SIGAA sobre um pré-requisito, a ficha indica a divergência.

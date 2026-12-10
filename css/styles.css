@@ -1766,3 +1766,35 @@ body[data-course-theme="geografia-licenciatura"] {
       var(--banner-image) calc(100% + 47px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="geologia"] {
+  --ui-accent: #874a35;
+  --ui-title: #533729;
+  --ui-muted-accent: #795645;
+  --ui-soft: #f4e7d9;
+  --ui-hover: #fff8ee;
+  --ui-border: #e5cdb8;
+  --ui-outline: #b38163;
+  --ui-glow: #f3e3cf;
+  --ui-shadow: #58372628;
+  --paper: #fbf7ee;
+  --line: #eadfd1;
+}
+[data-theme="geologia"] {
+  --course-accent: #f0dbb0;
+  --course-border: #b48868;
+  --banner-image: url("../assets/geologia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #322a25, #4b382e 66%, #674637);
+}
+.planner-banner[data-theme="geologia"] .course-nav :is(a, button) {
+  background: #48352b; border-color: #b88a69;
+}
+.planner-banner[data-theme="geologia"] .course-nav :is(a, button):hover { background: #644737; }
+.planner-banner[data-theme="geologia"] .course-nav :is(a, button):focus-visible { outline-color: #f0dbb0; }
+.planner-banner[data-theme="geologia"] .course-nav span { background: #f0dbb0; color: #402e25; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="geologia"] {
+    background: linear-gradient(90deg,#322a25f6 8%,#322a2585 52%,transparent 98%),
+      var(--banner-image) calc(100% + 38px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}

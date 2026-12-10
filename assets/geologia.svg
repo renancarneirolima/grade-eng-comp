@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <clipPath id="section"><path d="m662 130 61-20 50-2 49-44 50 16 41 29 78-5 64-25 35 4v184H662z"/></clipPath>
+    <pattern id="lamination" width="19" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><path d="M0 3h10m4 6h5" stroke="#eddab2" stroke-opacity=".29" stroke-width="1.1"/></pattern>
+    <linearGradient id="fade"><stop offset=".44" stop-color="#000"/><stop offset=".73" stop-color="#fff"/></linearGradient>
+    <mask id="edges"><path d="M0 0h1120v330H0z" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#edges)">
+    <g clip-path="url(#section)">
+      <path d="M658 59h441v219H658z" fill="#55412e"/>
+      <path d="M650 153c78 5 95-25 144-21s51 51 110 54l18-33c67 22 122 9 183-16v-77H650z" fill="#b06e50"/>
+      <path d="M649 173c47 5 82-15 114-18 55-5 69 51 129 52l12-21c-59-3-61-50-110-54s-67 26-144 21zm255 13 18-33c57 20 122 13 183-16v20c-63 24-145 47-201 29z" fill="#dcc08e"/>
+      <path d="M648 209c58 5 88-26 131-20 38 5 52 39 100 43l13-25c-60-1-74-57-129-52-32 3-66 23-114 18zm231 23 24-46c55 17 137-5 202-29v48c-87 7-125 42-226 27z" fill="#8f503d"/>
+      <path d="M648 220c56 4 94-25 131-20 36 6 54 41 96 42l4-10c-48-4-62-38-100-43-43-6-73 25-131 20zm227 22 4-10c101 15 139-20 226-27v10c-69 4-126 43-230 27z" fill="#c48b64"/>
+      <path d="M658 59h441v219H658z" fill="url(#lamination)"/>
+      <path d="m852 291 100-195" stroke="#392d24" stroke-width="5"/><path d="m852 291 100-195" stroke="#efdcb2" stroke-width="1.2" stroke-dasharray="5 5"/>
+    </g>
+    <path d="m662 130 61-20 50-2 49-44 50 16 41 29 78-5 64-25 35 4M662 267h428m-428-5v10m428-10v10" fill="none" stroke="#eddab2" stroke-opacity=".75" stroke-width="1.4"/>
+    <path d="m822 64 11-19h62m160 34 13-18h36m-108 225h86m-86-5v10m43-8v6m43-8v10" fill="none" stroke="#d6bc8b" stroke-opacity=".71"/>
+    <circle cx="822" cy="64" r="2.8" fill="#f2e2b9"/><circle cx="1055" cy="79" r="2.8" fill="#f2e2b9"/>
+  </g>
+</svg>

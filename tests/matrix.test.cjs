@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -28,6 +28,7 @@ const matrices = runInNewContext(source + `\n[
   ["Física (Licenciatura)", physicsLicCourses, physicsLicOptatives, physicsLicHoursById, 3118, 24, 1648],
   ["Geografia (Bacharelado)", geographyBscCourses, geographyBscOptatives, geographyBscHoursById, 2880, 50, 3408],
   ["Geografia (Licenciatura)", geographyLicCourses, geographyLicOptatives, geographyLicHoursById, 3008, 47, 3168],
+  ["Geologia", geologyCourses, geologyOptatives, geologyHoursById, 3768, 41, 2624],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -413,4 +414,17 @@ test("Geografia (Licenciatura): matriz 2024.1, extensão, estágios e TCC", () =
   assert.equal(required.find((c) => c[0] === "CJ0133")[6].join(","), "CG0500,CJ0070");
   assert.deepEqual(Array.from(optatives.find((c) => c[2] === "CJ0158")[3]), []);
   assert.ok(optatives.some((c) => c[2] === "CJ0159"));
+});
+
+test("Geologia: Carga de extensão, TCC, estágio e sequência de optativas", () => {
+  const [, required, optatives, hours] = matrices[21];
+  const byId = new Map(required.map((c) => [c[0], c]));
+  assert.equal(byId.size, 60);
+  assert.equal(hours.EXT0040[2], 152);
+  assert.equal(hours.GEOL0002[1], 64);
+  assert.equal(hours.CG0615[1], 112);
+  assert.equal(byId.get("CG0614")[5], 112);
+  assert.equal(required.filter((c) => c[3] !== "continuous").reduce((n, [id]) => n + hours[id][2], 0), 256);
+  assert.equal(optatives.find((c) => c[2] === "CG0499")[3].join(","), "opt-CG0590");
+  assert.deepEqual(Array.from(hours["opt-CG0777"]), [48, 16, 0, 0]);
 });

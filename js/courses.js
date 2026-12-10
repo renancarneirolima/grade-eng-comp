@@ -464,6 +464,35 @@
       storagePrefix: "ufcPlanner:geografia-licenciatura:2024.1:",
       source: "https://geografia.ufc.br/wp-content/uploads/2024/02/ppc-geografia-licenciatura-2024.1.pdf#page=52",
     },
+    {
+      id: "geologia",
+      name: "Geologia",
+      location: "Fortaleza",
+      courses: geologyCourses,
+      optatives: geologyOptatives,
+      hoursById: geologyHoursById,
+      corequisites: geologyCorequisites,
+      electiveNotices: geologyElectiveNotices,
+      totalMinimum: 4024,
+      electiveMinimum: 256,
+      freeHours: 192,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: {
+        GEOL0002: "Atividades complementares", CG0615: "Estágio", CG0614: "Prática",
+        CG0592: "Campo", CG0594: "Campo", CG0597: "Campo", CG0601: "Campo",
+        CG0599: "Campo", CG0543: "Campo", CG0537: "Campo", CG0603: "Campo",
+        CG0605: "Campo", CG0606: "Campo", CG0611: "Campo", CG0608: "Campo", CG0610: "Campo",
+      },
+      guidance: {
+        EXT0040: ["Registre apenas ações de extensão validadas. As 256 h de extensão incluídas nas disciplinas obrigatórias já entram na grade.", "https://geologia.ufc.br/wp-content/uploads/2024/09/02-ppc-geologia-2024-com-anexo-1.pdf#page=22", "Distribuição de horas"],
+        CG0595: ["O PPC indica Mineralogia Ótica como pré-requisito, mas o SIGAA não o lista. Confirme antes da matrícula.", "https://geologia.ufc.br/wp-content/uploads/2024/09/02-ppc-geologia-2024-com-anexo-1.pdf#page=33", "Quadro da matriz"],
+        CG0614: ["O PPC indica Geotectônica como pré-requisito, mas o SIGAA não a lista. A matrícula no TCC e em Extensão do TCC depende da aprovação do projeto pela coordenação.", "https://geologia.ufc.br/wp-content/uploads/2024/09/02-ppc-geologia-2024-com-anexo-1.pdf#page=43", "Regras do TCC"],
+        CG0615: ["O estágio está no 10º semestre da grade. O PPC permite realizá-lo antes, se a atividade for adequada à formação e o estágio for formalizado.", "https://geologia.ufc.br/wp-content/uploads/2024/09/02-ppc-geologia-2024-com-anexo-1.pdf#page=41", "Regras do estágio"],
+      },
+      storagePrefix: "ufcPlanner:geologia:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=754023640&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
