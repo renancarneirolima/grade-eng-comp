@@ -2054,3 +2054,35 @@ body[data-course-theme="zootecnia"] {
       var(--banner-image) calc(100% + 26px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="biblioteconomia"] {
+  --ui-accent: #655378;
+  --ui-title: #433751;
+  --ui-muted-accent: #685a76;
+  --ui-soft: #efe9f2;
+  --ui-hover: #faf7fa;
+  --ui-border: #dfd3e3;
+  --ui-outline: #a58aae;
+  --ui-glow: #f2eaf2;
+  --ui-shadow: #3a2b4625;
+  --paper: #faf8fb;
+  --line: #ede5ee;
+}
+[data-theme="biblioteconomia"] {
+  --course-accent: #f5d6a8;
+  --course-border: #ad95b5;
+  --banner-image: url("../assets/biblioteconomia.svg?v=1");
+  --banner-color: linear-gradient(106deg, #27263c, #3c3656 68%, #514667);
+}
+.planner-banner[data-theme="biblioteconomia"] .course-nav :is(a, button) {
+  background: #39334f; border-color: #ac95b3;
+}
+.planner-banner[data-theme="biblioteconomia"] .course-nav :is(a, button):hover { background: #55466e; }
+.planner-banner[data-theme="biblioteconomia"] .course-nav :is(a, button):focus-visible { outline-color: #f5d6a8; }
+.planner-banner[data-theme="biblioteconomia"] .course-nav span { background: #f5d6a8; color: #34293e; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="biblioteconomia"] {
+    background: linear-gradient(90deg, #27263cfa 10%, #27263cb0 58%, transparent 99%),
+      var(--banner-image) calc(100% + 36px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

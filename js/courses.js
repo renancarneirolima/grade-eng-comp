@@ -679,6 +679,32 @@
       storagePrefix: "ufcPlanner:zootecnia:2025.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=767414541&lc=pt_BR",
     },
+    {
+      id: "biblioteconomia",
+      name: "Biblioteconomia",
+      location: "Fortaleza",
+      courses: librarianshipCourses,
+      optatives: librarianshipOptatives,
+      hoursById: librarianshipHoursById,
+      corequisites: librarianshipCorequisites,
+      totalMinimum: 3200,
+      electiveMinimum: 312,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { BIBLI0002: "Atividades complementares", HJ0066: "Estágio (prática)" },
+      guidance: {
+        EXT0091: ["Registre aqui as 104 h de ações de extensão validadas. As disciplinas obrigatórias já incluem as outras 216 h; não as conte novamente.", "https://biblioteconomia.ufc.br/wp-content/uploads/2025/10/manual-de-extensao-curriculo-vigente-a-partir-de-2023.1-com-ajuste-para-trabalho-voluntario-1.pdf", "Manual de extensão"],
+        HJ0089: ["Para agendar a defesa, o manual também exige optativas, atividades complementares, extensão e todas as obrigatórias concluídas. Isso não impede a matrícula antes da defesa.", "https://biblioteconomia.ufc.br/wp-content/uploads/2023/11/manual-de-tcc-do-curso-de-biblioteconomia-vigente-a-partir-de-2023.1.pdf", "Manual de TCC"],
+      },
+      electiveNotices: {
+        "opt-HJ0093": "O SIGAA lista esta optativa, mas o PPC não informa seus pré-requisitos. Confirme antes da matrícula.",
+        "opt-HJ0094": "As 4 h de extensão fazem parte das 64 h desta disciplina. O manual não prevê abatê-las das 104 h de ações; confirme os critérios com a coordenação.",
+      },
+      storagePrefix: "ufcPlanner:biblioteconomia:2022.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=729129600&lc=pt_BR",
+      sourceNote: "Para ingressantes a partir de 2023.1. O SIGAA identifica essa estrutura como 2022.1.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
