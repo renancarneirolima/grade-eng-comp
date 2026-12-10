@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -34,6 +34,7 @@ const matrices = runInNewContext(source + `\n[
   ["Química (Bacharelado)", chemistryBscCourses, chemistryBscOptatives, chemistryBscHoursById, 2948, 34, 2304],
   ["Química (Licenciatura)", chemistryLicCourses, chemistryLicOptatives, chemistryLicHoursById, 3104, 31, 2208],
   ["Agronomia", agronomyCourses, agronomyOptatives, agronomyHoursById, 3824, 91, 5312],
+  ["Economia Ecológica", ecologicalEconomicsCourses, ecologicalEconomicsOptatives, ecologicalEconomicsHoursById, 2368, 10, 608],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -513,4 +514,23 @@ test("Agronomia: horas-aula, alternativas de pré-requisito e extensão sem dupl
   }
   assert.equal(rows.get("AGRN0007")[5] + rows.get("AGRN0008")[5], 64);
   assert.equal(req.reduce((n, row) => n + row[5], 656), 4480);
+});
+
+test("Economia Ecológica: sequência atual de campo, TCC e 320 h de extensão", () => {
+  const [, required, elective, hours] = matrices[27];
+  const rows = new Map(required.map(row => [row[0], row]));
+  const field = ["AK0046", "AK0047", "AK0048", "AK0049", "AK0050"];
+  field.forEach((k, i) => {
+    assert.equal(rows.get(k)[3], i + 2);
+    assert.deepEqual(Array.from(rows.get(k)[6]), [i ? field[i - 1] : "AI0271"]);
+    assert.deepEqual(Array.from(hours[k]), [16, 0, 32, 0]);
+  });
+  assert.equal(field.reduce((n, k) => n + hours[k][2], hours.EXT0102[2]), 320);
+  assert.deepEqual(Array.from(required.filter(row => row[3] === "continuous"), row => row[0]), ["CCA0011", "EXT0102"]);
+  assert.equal(rows.get("CCA0011")[5], 192);
+  assert.equal(rows.get("AK0039")[5], 128);
+  assert.equal(rows.get("CCA0228")[5], 80);
+  assert.deepEqual(Array.from(rows.get("CCA0228")[6]), ["AK0039"]);
+  assert.equal(elective.find(row => row[2] === "CH0889")[1], 32);
+  assert.equal(required.reduce((sum, row) => sum + row[5], 832), 3200);
 });

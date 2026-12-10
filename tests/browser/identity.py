@@ -38,9 +38,9 @@ with sync_playwright() as p:
         page.add_init_script("""localStorage.setItem("ufcPlanner:appearance", "hibrido");
             localStorage.setItem("ufcPlanner:preferredCourse", "producao");""")
         page.goto(BASE + "/?tema=hibrido")
-        expect(page.locator(".course-choice")).to_have_count(27)
+        expect(page.locator(".course-choice")).to_have_count(28)
         nearby_courses = page.locator("#explore-cards .course-choice")
-        expect(nearby_courses).to_have_count(26)
+        expect(nearby_courses).to_have_count(27)
         row_sizes = nearby_courses.evaluate_all("""cards => {
             const rows = new Map();
             for (const card of cards) {
@@ -49,7 +49,7 @@ with sync_playwright() as p:
             }
             return [...rows.values()];
         }""")
-        assert row_sizes == [min(columns, 26 - i) for i in range(0, 26, columns)], row_sizes
+        assert row_sizes == [min(columns, 27 - i) for i in range(0, 27, columns)], row_sizes
         expect(page.locator("[data-ui-theme], #theme-switch")).to_have_count(0)
         for course in courses:
             card = page.locator(f'.course-choice[data-theme="{course}"]')

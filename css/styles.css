@@ -1958,3 +1958,35 @@ body[data-course-theme="agronomia"] {
       var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="economia-ecologica"] {
+  --ui-accent: #416459;
+  --ui-title: #2b4b46;
+  --ui-muted-accent: #53655e;
+  --ui-soft: #e6efea;
+  --ui-hover: #f7faf8;
+  --ui-border: #d3e2d9;
+  --ui-outline: #739687;
+  --ui-glow: #e8f0eb;
+  --ui-shadow: #334d4528;
+  --paper: #f8faf8;
+  --line: #e3ede7;
+}
+[data-theme="economia-ecologica"] {
+  --course-accent: #efc694;
+  --course-border: #99b8a9;
+  --banner-image: url("../assets/economia-ecologica.svg?v=1");
+  --banner-color: linear-gradient(107deg, #283b38, #36534b 69%, #42655a);
+}
+.planner-banner[data-theme="economia-ecologica"] .course-nav :is(a, button) {
+  background: #38534a; border-color: #8ba99c;
+}
+.planner-banner[data-theme="economia-ecologica"] .course-nav :is(a, button):hover { background: #486c5d; }
+.planner-banner[data-theme="economia-ecologica"] .course-nav :is(a, button):focus-visible { outline-color: #efc694; }
+.planner-banner[data-theme="economia-ecologica"] .course-nav span { background: #efc694; color: #263f36; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="economia-ecologica"] {
+    background: linear-gradient(90deg,#283b38fa 10%,#283b3890 56%,transparent 98%),
+      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

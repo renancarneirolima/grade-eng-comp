@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c6e1da" opacity=".23"/></pattern>
+    <linearGradient id="fade"><stop offset=".43" stop-color="#000"/><stop offset=".67" stop-color="#fff"/></linearGradient>
+    <mask id="edge"><path fill="url(#fade)" d="M0 0h1120v330H0z"/></mask>
+  </defs>
+  <g mask="url(#edge)">
+    <path d="M704 28h393v272H704z" fill="url(#dots)"/>
+    <g fill="none" stroke="#8fa9a4" opacity=".53">
+      <circle cx="941" cy="165" r="120" stroke-dasharray="2 7"/>
+      <path d="M707 165h391M941 23v284M750 250h351" stroke-dasharray="3 6"/>
+    </g>
+    <path d="M1005 118a80 80 0 1 1-126-2" fill="none" stroke="#8fb8aa" stroke-width="2"/>
+    <path d="M875 146a68 68 0 0 1 115-28m-2-14 3 15-16-1M1006 184a68 68 0 0 1-111 31m2 15-3-16 16 2" fill="none" stroke="#efc694" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+    <path d="M907 191v-21h15v21zm26 0v-40h15v40zm26 0v-58h15v58z" fill="#afcfc2" fill-opacity=".14" stroke="#d0ded0" stroke-width="1.7"/>
+    <path d="M898 191h85" stroke="#e3d5b4" opacity=".8" stroke-width="1.8"/>
+    <path d="M881 104q-7-31 39-43-3 35-39 43m0 0 24-25" fill="#b1ca96" stroke="#d4dfa9" stroke-width="1.6"/>
+    <path d="M981 244q22-20 39-3-21 15-39 3m0 0 23-2" fill="#c98975" stroke="#f1b29c" stroke-width="1.4"/>
+    <g fill="#efc694"><circle cx="861" cy="165" r="4"/><circle cx="1021" cy="165" r="4"/><circle cx="941" cy="245" r="4"/></g>
+  </g>
+</svg>

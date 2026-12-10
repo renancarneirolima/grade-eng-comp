@@ -613,6 +613,27 @@
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=760226670&lc=pt_BR",
       sourceNote: "Cargas como no SIGAA: 4.480 horas-aula de 50 min (3.733 h 20 min em horas de 60 min).",
     },
+    {
+      id: "economia-ecologica",
+      name: "Economia Ecológica",
+      location: "Fortaleza",
+      courses: ecologicalEconomicsCourses,
+      optatives: ecologicalEconomicsOptatives,
+      hoursById: ecologicalEconomicsHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 832,
+      freeHours: 512,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { CCA0011: "Atividades complementares", AK0039: "Prática" },
+      guidance: {
+        EXT0102: ["Registre as 160 h de ações de extensão validadas. Os cinco Trabalhos de Campo Integrados têm outras 160 h de extensão, já incluídas nas disciplinas.", "https://economiaecologica.ufc.br/pt/disciplinas/", "Carga horária do curso"],
+        AK0047: ["O SIGAA ainda mostra o código antigo do Trabalho de Campo Integrado I como pré-requisito. A grade segue a sequência I a V do PPC para a estrutura atual.", "https://economiaecologica.ufc.br/pt/documentos-e-formularios/", "Projeto pedagógico"],
+        CCA0228: ["Projeto de Pesquisa vem antes do TCC. As 128 h do projeto e as 80 h do TCC são cargas distintas.", "https://economiaecologica.ufc.br/pt/documentos-e-formularios/", "Projeto pedagógico"],
+      },
+      storagePrefix: "ufcPlanner:economia-ecologica:2026.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=781854570&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
