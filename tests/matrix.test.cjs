@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -32,6 +32,7 @@ const matrices = runInNewContext(source + `\n[
   ["Matemática (Bacharelado)", mathBscCourses, mathBscOptatives, mathBscHoursById, 2422, 34, 2432],
   ["Matemática (Licenciatura)", mathLicCourses, mathLicOptatives, mathLicHoursById, 3040, 22, 1632],
   ["Química (Bacharelado)", chemistryBscCourses, chemistryBscOptatives, chemistryBscHoursById, 2948, 34, 2304],
+  ["Química (Licenciatura)", chemistryLicCourses, chemistryLicOptatives, chemistryLicHoursById, 3104, 31, 2208],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -474,4 +475,20 @@ test("Química (Bacharelado): estágio único, extensão manual e cargas do SIGA
   assert.ok(!required.some((c) => /TCC|Monografia/.test(c[2])));
   assert.equal(optatives.find((c) => c[2] === "CI0912")[3].join(","), "CF0700");
   assert.deepEqual(Array.from(hours["opt-AJ0043"]), [32, 32, 0, 0]);
+});
+
+test("Química (Licenciatura): dois estágios, TCC e 320 h de ações de extensão", () => {
+  const [, req, opts, hours] = matrices[25];
+  const rows = new Map(req.map(row => [row[0], row]));
+  const regular = req.filter(row => row[3] !== "continuous");
+  assert.equal(regular.length, 39);
+  assert.equal(regular.reduce((n, row) => n + row[5], 0), 2704);
+  assert.deepEqual(Array.from(req.filter(row => row[3] === "continuous"), row => row[0]), ["QUI0002", "EXT0032"]);
+  assert.deepEqual(Array.from(hours.EXT0032), [0, 0, 320, 0]);
+  assert.equal(rows.get("CE0910")[5] + rows.get("CE0911")[5], 400);
+  assert.deepEqual(Array.from(rows.get("CE0910")[6]), ["CE0904"]);
+  assert.deepEqual(Array.from(rows.get("CE0911")[6]), ["CE0908"]);
+  assert.deepEqual(Array.from(rows.get("CE0912")[6]), ["CE0910", "CE0908"]);
+  assert.deepEqual(Array.from(opts.find(row => row[2] === "CF0658")[3]), ["CF0702", "CF0710"]);
+  assert.ok(!opts.find(row => row[2] === "CF0704")[3].includes("opt-CF0704"));
 });

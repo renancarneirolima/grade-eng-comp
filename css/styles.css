@@ -1894,3 +1894,35 @@ body[data-course-theme="quimica-bacharelado"] {
       var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="quimica-licenciatura"] {
+  --ui-accent: #315d4c;
+  --ui-title: #244a3e;
+  --ui-muted-accent: #47645a;
+  --ui-soft: #e8f1e8;
+  --ui-hover: #f5faf5;
+  --ui-border: #cfdfd0;
+  --ui-outline: #6d9682;
+  --ui-glow: #e3efe5;
+  --ui-shadow: #264c3928;
+  --paper: #f7faf7;
+  --line: #e1ebe2;
+}
+[data-theme="quimica-licenciatura"] {
+  --course-accent: #f2dcab;
+  --course-border: #8fb69e;
+  --banner-image: url("../assets/quimica-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(107deg, #203c34, #305847 69%, #45705c);
+}
+.planner-banner[data-theme="quimica-licenciatura"] .course-nav :is(a, button) {
+  background: #345947; border-color: #83ab91;
+}
+.planner-banner[data-theme="quimica-licenciatura"] .course-nav :is(a, button):hover { background: #476d57; }
+.planner-banner[data-theme="quimica-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f2dcab; }
+.planner-banner[data-theme="quimica-licenciatura"] .course-nav span { background: #f2dcab; color: #253e34; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="quimica-licenciatura"] {
+    background: linear-gradient(90deg,#203c34fa 10%,#203c3490 56%,transparent 98%),
+      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

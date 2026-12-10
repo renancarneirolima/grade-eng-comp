@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <pattern id="chalk" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1" fill="#d8e7ce" opacity=".23"/></pattern>
+    <linearGradient id="fade"><stop offset=".46" stop-color="#000"/><stop offset=".69" stop-color="#fff"/></linearGradient>
+    <mask id="edge"><path fill="url(#fade)" d="M0 0h1120v330H0z"/></mask>
+  </defs>
+  <g mask="url(#edge)">
+    <path fill="url(#chalk)" d="M600 20h511v285H600z"/>
+    <rect x="745" y="44" width="334" height="212" rx="8" fill="#1e493f" stroke="#a9c6a3" stroke-width="2"/>
+    <path fill="none" stroke="#bdd3ae" opacity=".35" d="M758 62h308m-308 180h308"/>
+    <path d="m827 101 39 22v45l-39 23-39-23v-45z" fill="none" stroke="#f0e7c7" stroke-width="3"/>
+    <path d="m827 112 30 17m0 34-30 17m-30-17v-34M866 123l27-16m-66 84v24" fill="none" stroke="#d4e0bb" stroke-width="2.4"/>
+    <g fill="#f1e7c8"><circle cx="896" cy="105" r="4.4"/><circle cx="827" cy="217" r="4.4"/></g>
+    <path d="M902 157h36m-9-7 9 7-9 7" fill="none" stroke="#e9c482" stroke-width="2.8"/>
+    <path d="M968 104h41m-31 0v48l-24 51a9 9 0 0 0 8 13h52a9 9 0 0 0 8-13l-24-51v-48" fill="#346859" stroke="#f0e7c7" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M968 190q15-10 40 0l11 22h-62z" fill="#e5b775" opacity=".86"/>
+    <path d="M1000 171h8m-7 11h10" stroke="#f1e7c8" stroke-width="1.5"/>
+    <g fill="#f4d79a"><circle cx="986" cy="176" r="3"/><circle cx="991" cy="161" r="2"/></g>
+    <path d="M744 258h337v10H744z" fill="#83a790"/>
+    <path d="m947 258 38-7 2 5-38 7z" fill="#e7ddba"/>
+  </g>
+</svg>

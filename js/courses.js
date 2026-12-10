@@ -563,6 +563,28 @@
       storagePrefix: "ufcPlanner:quimica-bacharelado:2024.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=756154741&lc=pt_BR",
     },
+    {
+      id: "quimica-licenciatura",
+      name: "Química (Licenciatura)",
+      location: "Fortaleza",
+      courses: chemistryLicCourses,
+      optatives: chemistryLicOptatives,
+      hoursById: chemistryLicHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 96,
+      freeHours: 96,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { QUI0002: "Atividades complementares", CE0910: "Estágio", CE0911: "Estágio" },
+      electiveNotices: chemistryLicElectiveNotices,
+      guidance: {
+        EXT0032: ["Registre as 320 h de ações de extensão já validadas pela coordenação. A prática como componente curricular já faz parte das disciplinas.", "https://si3.ufc.br/sigaa/verProducao?idProducao=2972009&key=2c18fda697625273a38519e0f4ce2d2a#page=31", "Distribuição de horas"],
+        CE0910: ["Os dois estágios somam 400 h (192 h e 208 h). Confira a documentação e a orientação de estágio com a coordenação.", "https://si3.ufc.br/sigaa/verProducao?idProducao=2972009&key=2c18fda697625273a38519e0f4ce2d2a", "Projeto pedagógico"],
+      },
+      storagePrefix: "ufcPlanner:quimica-licenciatura:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=753275790&lc=pt_BR",
+      sourceNote: "Referência para ingressos de 2024.1 a 2026.2. O SIGAA já lista uma estrutura diferente para 2027.1.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
