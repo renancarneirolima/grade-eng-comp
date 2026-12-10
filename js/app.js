@@ -222,7 +222,10 @@ function electiveCredits(items, separateExtension = false) {
     }
   }
   const ordinaryMinimum = config.electiveMinimum - groups.reduce((sum, group) => sum + group.minimum, 0);
-  const ordinary = listed + Math.min(config.freeHours, free);
+  const surplus = config.electiveGroupOverflow
+    ? groups.reduce((sum, group) => sum + Math.max(0, group.completed - group.minimum), 0)
+    : 0;
+  const ordinary = listed + Math.min(config.freeHours, free) + surplus;
   return { groups, ordinaryMinimum, ordinary,
     counted: Math.min(ordinaryMinimum, ordinary)
       + groups.reduce((sum, group) => sum + Math.min(group.minimum, group.completed), 0) };

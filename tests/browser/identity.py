@@ -38,9 +38,9 @@ with sync_playwright() as p:
         page.add_init_script("""localStorage.setItem("ufcPlanner:appearance", "hibrido");
             localStorage.setItem("ufcPlanner:preferredCourse", "producao");""")
         page.goto(BASE + "/?tema=hibrido")
-        expect(page.locator(".course-choice")).to_have_count(31)
+        expect(page.locator(".course-choice")).to_have_count(32)
         nearby_courses = page.locator("#explore-cards .course-choice")
-        expect(nearby_courses).to_have_count(30)
+        expect(nearby_courses).to_have_count(31)
         row_sizes = nearby_courses.evaluate_all("""cards => {
             const rows = new Map();
             for (const card of cards) {

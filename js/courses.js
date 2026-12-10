@@ -705,6 +705,36 @@
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=729129600&lc=pt_BR",
       sourceNote: "Para ingressantes a partir de 2023.1. O SIGAA identifica essa estrutura como 2022.1.",
     },
+    {
+      id: "sociais-bacharelado",
+      name: "Ciências Sociais (Bacharelado)",
+      location: "Fortaleza",
+      courses: socialSciencesBscCourses,
+      optatives: socialSciencesBscOptatives,
+      hoursById: socialSciencesBscHoursById,
+      electiveGroups: socialSciencesBscElectiveGroups,
+      electiveGroupOverflow: true,
+      totalMinimum: 2640,
+      electiveMinimum: 576,
+      freeHours: 192,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: {
+        CSS0002: "Atividades complementares", HD1066: "Pesquisa (prática)", HD1067: "Pesquisa (prática)",
+        HD1020: "Prática", "opt-estagio-profissional-supervisionado": "Estágio (prática)",
+      },
+      guidance: {
+        EXT0038: ["Registre as 264 h de ações de extensão validadas pela UFC. Não registre as mesmas horas em Atividades Complementares.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3002234&key=dadd1ab5e6b212263f758a073a6d9070#page=200", "PPC da UFC"],
+        HD1020: ["Além da Atividade Orientada de Pesquisa II, a matrícula exige o formulário de orientação.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3002234&key=dadd1ab5e6b212263f758a073a6d9070#page=206", "Regulamento do TCC"],
+        "opt-estagio-profissional-supervisionado": ["Estágio optativo de 120 h. O regulamento permite matrícula após integralizar o 2º semestre ou cumprir 25% da carga do curso (660 h). Confirme a formalização com a coordenação.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3002234&key=dadd1ab5e6b212263f758a073a6d9070#page=186", "Regulamento do estágio"],
+      },
+      storagePrefix: "ufcPlanner:sociais-bacharelado:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=754114430&lc=pt_BR",
+      electiveNotices: {
+        "opt-estagio-profissional-supervisionado": "Estágio optativo de 120 h. A matrícula é permitida após integralizar o 2º semestre ou cumprir 25% da carga do curso (660 h).",
+      },
+      electiveNotice: "Catálogo do PPC. Confirme no SIGAA o nome, a oferta e os requisitos de matrícula das optativas.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -725,7 +755,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física|Geografia|Matemática|Química)( \(.*\))$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Ciências Sociais|Física|Geografia|Matemática|Química)( \(.*\))$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {
