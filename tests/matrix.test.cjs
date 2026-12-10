@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -20,6 +20,7 @@ const matrices = runInNewContext(source + `\n[
   ["Química", chemicalCourses, chemicalOptatives, chemicalHoursById, 3456, 35, 1856],
   ["Biotecnologia", biotechCourses, biotechOptatives, biotechHoursById, 3062, 46, 2816],
   ["Ciência da Computação", csCourses, csOptatives, csHoursById, 2528, 115, 7824],
+  ["Ciência de Dados", dataScienceCourses, dataScienceOptatives, dataScienceHoursById, 2464, 94, 6592],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -257,4 +258,24 @@ test("Ciência da Computação: extensão vale 64 h no grupo e 16 h nas optativa
   assert.equal(elective.find((c) => c[2] === "tcc")[1], 96);
   assert.equal(JSON.stringify(elective.find((c) => c[2] === "CK0410")[3]),
     JSON.stringify(["opt-CK0411", ["opt-CK0284", "opt-CK0266"]]));
+});
+
+test("Ciência de Dados: SIGAA 2024.1, ações e disciplinas de extensão separadas", () => {
+  const [, required, elective, hours] = matrices[13];
+  const choices = runInNewContext(source + "\ndataScienceExtensionIds");
+  const rows = new Map(required.map((c) => [c[0], c]));
+  assert.equal(required.length, 34);
+  assert.equal(required.filter((c) => c[3] !== "continuous").reduce((sum, c) => sum + c[5], 0), 2080);
+  assert.equal(rows.get("CC04781")[5], 64);
+  assert.equal(rows.get("EXT0086")[5], 64);
+  assert.equal(rows.get("gcee")[5], 256);
+  assert.equal(required.reduce((sum, c) => sum + c[5], 0) + 736, 3200);
+  assert.equal(rows.get("CB0442")[6].join(","), "CB0441");
+  assert.equal(rows.get("CK0449")[6].join(","), "CK0446");
+  assert.equal(choices.length, 8);
+  for (const id of [...choices, "opt-CK0286", "opt-CK0287"]) {
+    assert.equal(hours[id].join(","), "16,0,64,0");
+  }
+  assert.equal(elective.find((c) => c[2] === "CK0410")[3].join(","), "CK0441,opt-CK0411");
+  assert.ok(!elective.some((c) => c[2] === "tcc"));
 });

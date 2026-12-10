@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0">
+      <stop stop-color="#172b28" stop-opacity="0"/><stop offset=".48" stop-color="#1a3a34" stop-opacity="0"/><stop offset="1" stop-color="#2c5248" stop-opacity=".45"/>
+    </linearGradient>
+    <pattern id="graph" width="35" height="35" patternUnits="userSpaceOnUse">
+      <path d="M35 0H0v35" fill="none" stroke="#abc6b8" stroke-opacity=".18"/>
+    </pattern>
+    <linearGradient id="grid" x2="1" y2="0">
+      <stop offset=".39" stop-color="#000"/><stop offset=".61" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="fade"><rect width="1120" height="300" fill="url(#grid)"/></mask>
+    <circle id="dot" r="3"/>
+    <path id="marker" d="M-5 0H5M0-5V5"/>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1120v300H0z"/>
+  <g mask="url(#fade)">
+    <path fill="url(#graph)" d="M525 26h564v246H525z"/>
+    <g transform="translate(630 54)">
+      <path d="M0 171V0m0 171h395m-395-35h395m-395-35h395m-395-35h395m-395-35h395"
+        fill="none" stroke="#a6c2b3" stroke-opacity=".25"/>
+      <path d="M7 164C69 154 107 149 123 132S182 103 204 96 257 65 287 55 343 36 389 4"
+        fill="none" stroke="#f1c194" stroke-opacity=".22" stroke-width="25"/>
+      <path d="M7 164C69 154 107 149 123 132S182 103 204 96 257 65 287 55 343 36 389 4"
+        fill="none" stroke="#f1c194" stroke-width="2" stroke-dasharray="6 5"/>
+      <g fill="#96c7b6" opacity=".9">
+        <use href="#dot" x="18" y="150"/><use href="#dot" x="36" y="163"/><use href="#dot" x="52" y="130"/>
+        <use href="#dot" x="58" y="173"/><use href="#dot" x="76" y="145"/><use href="#dot" x="104" y="137"/>
+        <use href="#dot" x="114" y="156"/><use href="#dot" x="126" y="115"/><use href="#dot" x="139" y="128"/>
+        <use href="#dot" x="143" y="93"/><use href="#dot" x="164" y="119"/><use href="#dot" x="173" y="151"/>
+        <use href="#dot" x="178" y="88"/><use href="#dot" x="198" y="116"/><use href="#dot" x="211" y="81"/>
+        <use href="#dot" x="216" y="108"/><use href="#dot" x="233" y="70"/><use href="#dot" x="253" y="96"/>
+        <use href="#dot" x="261" y="61"/><use href="#dot" x="273" y="84"/><use href="#dot" x="283" y="45"/>
+        <use href="#dot" x="297" y="67"/><use href="#dot" x="312" y="40"/><use href="#dot" x="319" y="60"/>
+        <use href="#dot" x="330" y="49"/><use href="#dot" x="344" y="24"/><use href="#dot" x="355" y="8"/>
+        <use href="#dot" x="364" y="35"/><use href="#dot" x="379" y="22"/><use href="#dot" x="391" y="7"/>
+      </g>
+      <g stroke="#f1c194" fill="none">
+        <circle cx="143" cy="93" r="10"/><circle cx="253" cy="96" r="12"/><circle cx="355" cy="8" r="9"/>
+        <path opacity=".65" d="M253 108v25h50m52-134v-15h-43M143 83V53H96"/>
+        <use href="#marker" x="303" y="133"/><use href="#marker" x="96" y="53"/><use href="#marker" x="312" y="-16"/>
+      </g>
+      <path d="M14 180h20m15 0h6m14 0h32m166 0h20m15 0h63m13 0h12" fill="none" stroke="#a6c2b3" stroke-opacity=".5"/>
+    </g>
+  </g>
+</svg>

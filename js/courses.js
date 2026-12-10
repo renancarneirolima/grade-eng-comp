@@ -264,6 +264,32 @@
       storagePrefix: "ufcPlanner:ciencia-computacao:2024.1:",
       source: "https://cc.ufc.br/pt/sobre-o-curso/matriz-curricular/",
     },
+    {
+      id: "ciencia-dados",
+      name: "Ciência de Dados",
+      location: "Fortaleza",
+      courses: dataScienceCourses,
+      optatives: dataScienceOptatives,
+      hoursById: dataScienceHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 736,
+      freeHours: 256,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      electiveExtension: { continuousId: "gcee", maximum: 256, automatic: true, ids: dataScienceExtensionIds,
+        pendingIds: ["opt-CK0286", "opt-CK0287"],
+        description: "Conclua quatro optativas do grupo. Cada uma soma 64 h aqui e 16 h nas optativas gerais.",
+      },
+      practicalLabels: { CC04781: "Atividades complementares" },
+      guidance: {
+        EXT0086: ["Registre 64 h de ações de extensão validadas. As 256 h das disciplinas do grupo são somadas no cartão separado.", "https://dema.ufc.br/wp-content/uploads/2026/02/6-ppc-estrutura-curricular.pdf#page=2"],
+        CC04781: ["O estágio não é obrigatório. Se validado, pode ser aproveitado como Atividade Complementar.", "https://dema.ufc.br/wp-content/uploads/2026/02/6-ppc-estrutura-curricular.pdf#page=2"],
+      },
+      electiveNotices: dataScienceElectiveNotices,
+      electiveNotice: "O TCC (96 h) é opcional e não consta no catálogo da matriz no SIGAA. Consulte a coordenação se quiser cursá-lo.",
+      storagePrefix: "ufcPlanner:ciencia-dados:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=75287727",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

@@ -161,7 +161,9 @@ function electiveCredits(items, separateExtension = false) {
       free += item.hours;
       continue;
     }
-    const hours = item.hours - (separateExtension ? electiveExtensionHours(item) : 0);
+    const hasUnclassifiedExtension = config.electiveExtension?.pendingIds?.includes(item.id);
+    const extension = hasUnclassifiedExtension ? config.hoursById[item.id]?.[2] ?? 0 : electiveExtensionHours(item);
+    const hours = item.hours - (separateExtension ? extension : 0);
     const group = groups.find((entry) => entry.ids.includes(item.id));
     if (group) group.completed += hours;
     else listed += hours;
@@ -704,10 +706,14 @@ function open(c) {
   previewDependents(c[0]);
   previewPendingPrereqs(c);
   if (c[3] === "continuous") {
+    const guidance = config.guidance?.[c[0]];
+    const guidanceSection = guidance
+      ? `<p>${escapeHTML(guidance[0])} <a href="${escapeHTML(guidance[1])}" target="_blank" rel="noopener">${escapeHTML(guidance[2] ?? "Fonte da UFC")}</a>.</p>`
+      : "";
     if (automaticExtension(c[0])) {
       document.querySelector("#detail").innerHTML = `<h3>${displayCourseName(c[2])}</h3>
         <p><strong>${continuousProgress(c[0])} / ${c[5]} h</strong> concluídas</p>
-        <p>Conclua cinco optativas do grupo de extensão. Cada uma soma 64 h aqui e 16 h nas optativas gerais.</p>
+        <p>${escapeHTML(config.electiveExtension.description ?? "Conclua cinco optativas do grupo de extensão. Cada uma soma 64 h aqui e 16 h nas optativas gerais.")}</p>
         <button id="extension-optatives">Ver optativas de extensão</button>`;
       focusPanelHeading();
       document.querySelector("#extension-optatives").onclick = () => openOptatives("Extensão", panelReturnTarget);
@@ -718,7 +724,7 @@ function open(c) {
       ? `<p>Registre só as ações de extensão. Até ${config.electiveExtension.maximum} h de extensão em optativas contam à parte.</p>`
       : "";
     document.querySelector("#detail").innerHTML =
-      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${extensionNote}<div class="hour-entry"><label for="hours-input">Horas concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
+      `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${extensionNote}${guidanceSection}<div class="hour-entry"><label for="hours-input">Horas concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
     focusPanelHeading();
     document.querySelector("#save-hours").onclick = () => {
       const value = Math.max(

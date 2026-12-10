@@ -1510,3 +1510,35 @@ body[data-course-theme="ciencia-computacao"] {
       var(--banner-image) calc(100% + 71px) center / auto 100% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="ciencia-dados"] {
+  --ui-accent: #235951;
+  --ui-title: #193934;
+  --ui-muted-accent: #4e6b64;
+  --ui-soft: #e4f1eb;
+  --ui-hover: #f1f8f5;
+  --ui-border: #cfe2d8;
+  --ui-outline: #77a198;
+  --ui-glow: #e1f1e9;
+  --ui-shadow: #254f4326;
+  --paper: #f6fbf8;
+  --line: #dcebe4;
+}
+[data-theme="ciencia-dados"] {
+  --course-accent: #eec295;
+  --course-border: #7aa89b;
+  --banner-image: url("../assets/ciencia-dados.svg?v=1");
+  --banner-color: linear-gradient(110deg, #172b28, #1e4840 65%, #284b44);
+}
+.planner-banner[data-theme="ciencia-dados"] .course-nav :is(a, button) {
+  background: #23443c; border-color: #76a196;
+}
+.planner-banner[data-theme="ciencia-dados"] .course-nav :is(a, button):hover { background: #315c50; }
+.planner-banner[data-theme="ciencia-dados"] .course-nav :is(a, button):focus-visible { outline-color: #eec295; }
+.planner-banner[data-theme="ciencia-dados"] .course-nav span { background: #eec295; color: #233d36; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencia-dados"] {
+    background: linear-gradient(90deg,#172b28f6 8%,#172b28b0 53%,transparent 98%),
+      var(--banner-image) calc(100% + 56px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}
