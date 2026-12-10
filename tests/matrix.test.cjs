@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -29,6 +29,7 @@ const matrices = runInNewContext(source + `\n[
   ["Geografia (Bacharelado)", geographyBscCourses, geographyBscOptatives, geographyBscHoursById, 2880, 50, 3408],
   ["Geografia (Licenciatura)", geographyLicCourses, geographyLicOptatives, geographyLicHoursById, 3008, 47, 3168],
   ["Geologia", geologyCourses, geologyOptatives, geologyHoursById, 3768, 41, 2624],
+  ["Matemática (Bacharelado)", mathBscCourses, mathBscOptatives, mathBscHoursById, 2422, 34, 2432],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -427,4 +428,17 @@ test("Geologia: Carga de extensão, TCC, estágio e sequência de optativas", ()
   assert.equal(required.filter((c) => c[3] !== "continuous").reduce((n, [id]) => n + hours[id][2], 0), 256);
   assert.equal(optatives.find((c) => c[2] === "CG0499")[3].join(","), "opt-CG0590");
   assert.deepEqual(Array.from(hours["opt-CG0777"]), [48, 16, 0, 0]);
+});
+
+test("Matemática (Bacharelado): seis semestres de obrigatórias e extensão apenas por ações", () => {
+  const [, required, optatives, hours] = matrices[22];
+  const regular = required.filter((c) => c[3] !== "continuous");
+  assert.equal(regular.length, 24);
+  assert.equal(Math.max(...regular.map((c) => c[3])), 6);
+  assert.equal(regular.reduce((sum, c) => sum + c[5], 0), 2016);
+  assert.equal(regular.reduce((sum, [id]) => sum + hours[id][2], 0), 0);
+  assert.equal(hours.EXT0041[2], 278);
+  assert.equal(hours.MAT0002[1], 128);
+  assert.equal(required.find((c) => c[0] === "CB0614")[6].join(","), "CB0613,CB0710");
+  assert.equal(optatives.find((c) => c[2] === "CB0804")[3].join(","), "CB0613,CB0682");
 });

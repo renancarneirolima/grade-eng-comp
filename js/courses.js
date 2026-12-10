@@ -493,6 +493,27 @@
       storagePrefix: "ufcPlanner:geologia:2024.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=754023640&lc=pt_BR",
     },
+    {
+      id: "matematica-bacharelado",
+      name: "Matemática (Bacharelado)",
+      location: "Fortaleza",
+      courses: mathBscCourses,
+      optatives: mathBscOptatives,
+      hoursById: mathBscHoursById,
+      totalMinimum: 2774,
+      electiveMinimum: 352,
+      freeHours: 96,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { MAT0002: "Atividades complementares", CK0211: "Prática", "opt-CC0263": "Prática" },
+      electiveNotice: "O fluxo sugerido pela UFC concentra as optativas no 7º e no 8º semestres.",
+      guidance: {
+        MAT0002: ["O TCC não é obrigatório. Se você fizer a monografia e ela for validada, poderá contar 96 h como atividades complementares.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3546076&key=7ad22b07fa4bc2d54e76fbca70b4f06a#page=43", "Regras do TCC"],
+        EXT0041: ["As 278 h de extensão são cumpridas por ações validadas na Unidade Curricular Especial de Extensão.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3546076&key=7ad22b07fa4bc2d54e76fbca70b4f06a#page=42", "Regras da extensão"],
+      },
+      storagePrefix: "ufcPlanner:matematica-bacharelado:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=755227910&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -513,7 +534,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física|Geografia)( \(.*\))$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física|Geografia|Matemática)( \(.*\))$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {

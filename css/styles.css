@@ -1798,3 +1798,35 @@ body[data-course-theme="geologia"] {
       var(--banner-image) calc(100% + 38px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="matematica-bacharelado"] {
+  --ui-accent: #604781;
+  --ui-title: #432d61;
+  --ui-muted-accent: #6d577f;
+  --ui-soft: #efe8f5;
+  --ui-hover: #faf7fd;
+  --ui-border: #ddcee8;
+  --ui-outline: #a78db9;
+  --ui-glow: #f0e7f7;
+  --ui-shadow: #43295129;
+  --paper: #f9f6fc;
+  --line: #e9e1f1;
+}
+[data-theme="matematica-bacharelado"] {
+  --course-accent: #f5dda7;
+  --course-border: #ad92c1;
+  --banner-image: url("../assets/matematica-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(106deg, #2b203d, #3e2d53 64%, #513c66);
+}
+.planner-banner[data-theme="matematica-bacharelado"] .course-nav :is(a, button) {
+  background: #3d2e52; border-color: #a589bb;
+}
+.planner-banner[data-theme="matematica-bacharelado"] .course-nav :is(a, button):hover { background: #514166; }
+.planner-banner[data-theme="matematica-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #f5dda7; }
+.planner-banner[data-theme="matematica-bacharelado"] .course-nav span { background: #f5dda7; color: #3a2a4b; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="matematica-bacharelado"] {
+    background: linear-gradient(90deg,#2b203df8 8%,#2b203d99 54%,transparent 98%),
+      var(--banner-image) calc(100% + 38px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

@@ -126,3 +126,7 @@ Matriz 2024.1 de Fortaleza, conforme o [SIGAA](https://si3.ufc.br/sigaa/public/c
 ## Geologia
 
 Matriz 2024.1 de Fortaleza, conferida no [SIGAA](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=754023640&lc=pt_BR) e no [PPC do curso, tabelas 3, 6 e 7](https://geologia.ufc.br/wp-content/uploads/2024/09/02-ppc-geologia-2024-com-anexo-1.pdf). São 4.024 h: 3.328 h de disciplinas obrigatórias (256 h de extensão já inclusas), 112 h de estágio, 112 h de TCC, 64 h de atividades complementares, 152 h de ações de extensão e 256 h de optativas (até 192 h livres). Os correquisitos aparecem separados dos pré-requisitos. Quando o PPC diverge do SIGAA sobre um pré-requisito, a ficha indica a divergência.
+
+## Matemática (Bacharelado)
+
+Matriz 2024.1 de Fortaleza, conferida no [SIGAA](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=755227910&lc=pt_BR) e no [PPC, seção 3.4](https://si3.ufc.br/sigaa/verProducao?idProducao=3546076&key=7ad22b07fa4bc2d54e76fbca70b4f06a#page=29). São 2.774 h: 2.016 h nas disciplinas obrigatórias, 128 h de atividades complementares, 278 h de ações de extensão e 352 h de optativas (até 96 h livres). Não há estágio nem TCC obrigatórios; a monografia opcional validada pode contar 96 h nas atividades complementares.
