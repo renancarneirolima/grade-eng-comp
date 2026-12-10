@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -23,6 +23,7 @@ const matrices = runInNewContext(source + `\n[
   ["Ciência de Dados", dataScienceCourses, dataScienceOptatives, dataScienceHoursById, 2464, 94, 6592],
   ["Ciências Biológicas (Bacharelado)", biologyBscCourses, biologyBscOptatives, biologyBscHoursById, 2464, 53, 3440],
   ["Ciências Biológicas (Licenciatura)", biologyLicCourses, biologyLicOptatives, biologyLicHoursById, 3260, 38, 2288],
+  ["Estatística", statsCourses, statsOptatives, statsHoursById, 2592, 40, 2880],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -318,4 +319,24 @@ test("Ciências Biológicas (Licenciatura): extensão, dois grupos de AC e oito 
   assert.equal(elective.find((row) => row[2] === "CG0367")[3].join(","), "CH0003,CH0875,CH0006");
   assert.equal(elective.find((row) => row[2] === "CG0393")[3].join(","), "opt-CG0367");
   assert.equal(elective.find((row) => row[2] === "CH0027")[1], 48);
+});
+
+test("Estatística: duas opções completas de conclusão e 304 h de extensão", () => {
+  const [, required, elective, hours] = matrices[16];
+  const paths = runInNewContext(source + "\nstatsCompletionPaths");
+  const ids = new Set(paths.flatMap((path) => path.ids));
+  const rows = new Map(required.map((c) => [c[0], c]));
+  const base = required.filter((c) => !ids.has(c[0]));
+  assert.equal(base.length, 26);
+  assert.equal(base.reduce((sum, row) => sum + row[5], 0), 2208);
+  assert.equal(hours.CC0353[2]+hours.CC0356[2]+hours.EXT0013[2], 304);
+  assert.equal(rows.get("EST0002")[5], 128);
+  for (const { ids } of paths) {
+    assert.equal(ids.reduce((sum, id) => sum + rows.get(id)[5], 0), 192);
+    assert.equal(rows.get(ids[0])[6].join(","), "CC0293,CC0294");
+    assert.equal(rows.get(ids[1])[6].join(","), ids[0]);
+  }
+  assert.equal(2208+192+608,3008);
+  assert.ok(!elective.some((row) => ids.has(row[2])));
+  assert.equal(elective.find((row) => row[2] === "CK0019")[3].join(","), "opt-CK0109");
 });

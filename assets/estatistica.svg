@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" fill="none" stroke="#f4d4dc" stroke-opacity=".13"/>
+    </pattern>
+    <linearGradient id="fade"><stop offset=".35" stop-color="#000"/><stop offset=".63" stop-color="#fff"/></linearGradient>
+    <mask id="edge"><path d="M0 0h1120v330H0z" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#edge)">
+    <path fill="url(#grid)" d="M537 38h541v248H537z"/>
+    <g transform="translate(671 64)">
+      <path d="M0 175V3m0 172h375m-375 7v-7m44 7v-7m44 7v-7m44 7v-7m44 7v-7m44 7v-7m44 7v-7m44 7v-7m44 7v-7"
+        fill="none" stroke="#d4b4cb" stroke-opacity=".53"/>
+      <path d="M18 174v-12h25v12m4 0v-32h25v32m4 0v-54h25v54m4 0V90h25v84m4 0V60h25v114m4 0V45h25v129m4 0V50h25v124m4 0V73h25v101m4 0v-78h25v78m4 0v-50h25v50m4 0v-32h25v32m4 0v-13h25v13"
+        fill="#c797b5" fill-opacity=".28" stroke="#dbb0ca" stroke-width="1.1" stroke-opacity=".62"/>
+      <path d="M9 168C82 164 96 100 137 59S207 29 231 57 275 146 360 169"
+        fill="none" stroke="#f2c497" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M187 41v134m-82-82v82m159-82v82" fill="none" stroke="#f2c497" stroke-opacity=".64" stroke-dasharray="4 5"/>
+      <g fill="#f2c497">
+        <circle cx="167" cy="42" r="3.5"/><circle cx="105" cy="102" r="3"/><circle cx="264" cy="105" r="3"/>
+      </g>
+      <path d="M167 38V19h70M58 203h244m-244-4v8m244-8v8" fill="none" stroke="#f2c497" stroke-opacity=".52"/>
+    </g>
+  </g>
+</svg>

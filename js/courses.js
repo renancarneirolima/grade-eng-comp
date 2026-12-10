@@ -342,6 +342,28 @@
       storagePrefix: "ufcPlanner:ciencias-biologicas-licenciatura:2026.2:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=788691810&lc=pt_BR",
     },
+    {
+      id: "estatistica",
+      name: "Estatística",
+      location: "Fortaleza",
+      courses: statsCourses,
+      optatives: statsOptatives,
+      hoursById: statsHoursById,
+      totalMinimum: 3008,
+      electiveMinimum: 608,
+      freeHours: 224,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      completionPaths: statsCompletionPaths,
+      practicalLabels: { EST0002: "Atividades complementares", CC0354: "Estágio", CC0357: "Estágio", CC0355: "Prática", CC0358: "Prática" },
+      guidance: {
+        CC0354: ["Estágio I e II formam uma opção de conclusão. Se for fazer também Monografia, confirme com a coordenação.", "https://dema.ufc.br/pt/estrutura-curricular-da-estatistica-2023-1/", "Estrutura do curso"],
+        CC0355: ["Monografia I e II formam uma opção de conclusão. Consulte a coordenação se precisar cursá-las em um só semestre.", "https://dema.ufc.br/pt/estrutura-curricular-da-estatistica-2023-1/", "Estrutura do curso"],
+        EXT0013: ["Lance apenas as ações de extensão validadas. As 192 h dos dois laboratórios já estão nas disciplinas.", "https://si3.ufc.br/sigaa/verProducao?key=c5d8c5c6e33766e7205a82a233cc9a06&idProducao=2597538#page=45", "Quadro de horas"],
+      },
+      storagePrefix: "ufcPlanner:estatistica:2023.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?lc=pt_BR&idCurriculo=739078700",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

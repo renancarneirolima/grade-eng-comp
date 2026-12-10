@@ -1606,3 +1606,35 @@ body[data-course-theme="ciencias-biologicas-licenciatura"] {
       var(--banner-image) calc(100% + 75px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="estatistica"] {
+  --ui-accent: #5c405f;
+  --ui-title: #4a2e4d;
+  --ui-muted-accent: #705b70;
+  --ui-soft: #eee6ef;
+  --ui-hover: #faf6fb;
+  --ui-border: #e1d4e4;
+  --ui-outline: #a28aa5;
+  --ui-glow: #efe4ef;
+  --ui-shadow: #533b5426;
+  --paper: #fbf7fb;
+  --line: #e8deea;
+}
+[data-theme="estatistica"] {
+  --course-accent: #f2c497;
+  --course-border: #ad8cad;
+  --banner-image: url("../assets/estatistica.svg?v=1");
+  --banner-color: linear-gradient(110deg, #241f2b, #3e2c41 60%, #5a405b);
+}
+.planner-banner[data-theme="estatistica"] .course-nav :is(a, button) {
+  background: #3d2d42; border-color: #967d99;
+}
+.planner-banner[data-theme="estatistica"] .course-nav :is(a, button):hover { background: #553d5a; }
+.planner-banner[data-theme="estatistica"] .course-nav :is(a, button):focus-visible { outline-color: #f2c497; }
+.planner-banner[data-theme="estatistica"] .course-nav span { background: #f2c497; color: #3c293e; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="estatistica"] {
+    background: linear-gradient(90deg,#241f2bf6 8%,#241f2b9e 55%,transparent 98%),
+      var(--banner-image) calc(100% + 35px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}

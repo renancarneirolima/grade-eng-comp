@@ -53,6 +53,16 @@ function optativeCourse(item) {
 const initialSemesters = config.initialSemesters ?? 10;
 const officialMaximumSemesters = config.officialMaximumSemesters ?? 15;
 const baseCourseIds = new Set(courses.map((c) => c[0]));
+const completionPaths = config.completionPaths ?? [];
+const completionPathIds = new Set(completionPaths.flatMap((path) => path.ids));
+const notAlternative = (c) => !completionPathIds.has(c[0]);
+function bestCompletionPath(rows, value) {
+  if (!completionPaths.length) return 0;
+  const byPathId = new Map(rows.filter((c) => completionPathIds.has(c[0])).map((c) => [c[0], value(c)]));
+  return Math.max(...completionPaths.map(({ ids }) =>
+    ids.reduce((sum, id) => sum + (byPathId.get(id) ?? 0), 0),
+  ));
+}
 const defaultSemesters = Object.fromEntries(courses.map((c) => [c[0], c[3]]));
 const defaultSemesterOrder = courses
   .filter((c) => c[3] !== "continuous")
@@ -543,11 +553,15 @@ function render() {
             semesterOrder[String(t)].indexOf(a[0]) -
             semesterOrder[String(t)].indexOf(b[0]),
         ),
-      hours = list.reduce((n, c) => n + (isHistorical(c[0]) ? 0 : c[5]), 0);
+      hours = list.filter(notAlternative).reduce((n, c) => n + (isHistorical(c[0]) ? 0 : c[5]), 0)
+        + bestCompletionPath(list, (c) => c[5]);
     const col = document.createElement("section");
     col.className = "term";
     col.dataset.semester = t;
     col.innerHTML = `<div class="term-title"><h2>${termName(t)}</h2><span>${hours} h</span></div>`;
+    if (list.some((c) => completionPathIds.has(c[0]))) {
+      col.querySelector(".term-title span").title = "Carga prevista com apenas uma opção de conclusão.";
+    }
     col.ondragover = (e) => {
       if (!draggedCourseId) return;
       e.preventDefault();
@@ -587,8 +601,8 @@ function render() {
     regular = courses.filter((c) => c[3] !== "continuous" && !isHistorical(c[0])),
     continuous = courses.filter((c) => c[3] === "continuous"),
     validRegular = regular.filter((c) => validCompletion(c[0])),
-    n = validRegular.length,
-    total = regular.length,
+    n = validRegular.filter(notAlternative).length + bestCompletionPath(validRegular, () => 1),
+    total = regular.filter(notAlternative).length + bestCompletionPath(regular, () => 1),
     recordedContinuous = continuous.reduce((sum, c) => sum + (continuousHours[c[0]] || 0), 0),
     validRegularIds = new Set(validRegular.map((c) => c[0])),
     validElectives = selectedOptatives.filter((item) => validRegularIds.has(item.id)),
@@ -608,7 +622,8 @@ function render() {
       ? Math.min(electiveExtension, config.electiveExtension.maximum,
           Math.max(0, byId[extensionTarget][5] - (continuousHours[extensionTarget] || 0)))
       : 0,
-    countedHours = eligibleRequired + recordedContinuous + extensionContribution
+    countedHours = eligibleRequired - validRegular.filter((c) => !notAlternative(c)).reduce((sum, c) => sum + c[5], 0)
+      + bestCompletionPath(validRegular, (c) => c[5]) + recordedContinuous + extensionContribution
       + electiveCredits(validElectives, !!config.electiveExtension).counted,
     available = regular.filter((c) => state(c) === "available" && !electiveRequirementsUnknown(c[0])).length,
     pct = Math.min(100, Math.floor(countedHours * 10000 / config.totalMinimum) / 100);
@@ -621,8 +636,16 @@ function render() {
   document.querySelector("#percent").title = `${countedHours} de ${config.totalMinimum} h curriculares`;
   const trackStatus = document.querySelector("#track-status");
   const tracks = electiveTrackProgress();
-  trackStatus.hidden = !tracks.length;
-  if (tracks.length) {
+  trackStatus.hidden = !tracks.length && !completionPaths.length;
+  if (completionPaths.length) {
+    const workload = new Map(courses.map((c) => [c[0], c[5]]));
+    const progress = completionPaths.map(({ name, ids }) => {
+      const goal = ids.reduce((sum, id) => sum + (workload.get(id) ?? 0), 0);
+      const completed = ids.reduce((sum, id) => sum + (validRegularIds.has(id) ? workload.get(id) : 0), 0);
+      return `${name}: ${completed}/${goal} h`;
+    });
+    trackStatus.textContent = `Conclusão do curso: ${progress.join(" ou ")}.`;
+  } else if (tracks.length) {
     const completed = tracks.filter((track) => track.completed >= track.minimum);
     trackStatus.textContent = completed.length
       ? `Ênfase concluída: ${completed.map((track) => track.name).join(", ")}.`
