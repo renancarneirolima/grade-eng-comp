@@ -411,6 +411,28 @@
       storagePrefix: "ufcPlanner:fisica-licenciatura:2026.1:",
       source: "https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=786210340&lc=pt_BR",
     },
+    {
+      id: "geografia-bacharelado",
+      name: "Geografia (Bacharelado)",
+      location: "Fortaleza",
+      courses: geographyBscCourses,
+      optatives: geographyBscOptatives,
+      hoursById: geographyBscHoursById,
+      totalMinimum: 3264,
+      electiveMinimum: 384,
+      freeHours: 192,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: { GEOG0002: "Atividades complementares", CJ0126: "Estágio", CJ0122: "Prática" },
+      electiveNotices: geographyBscNotices,
+      guidance: {
+        EXT0027: ["Registre somente ações de extensão validadas. As 120 h de extensão nas disciplinas obrigatórias já são contabilizadas.", "https://geografia.ufc.br/wp-content/uploads/2024/07/ppc-geografia-bacharelado-2023.pdf#page=34", "Regras da extensão"],
+        CJ0122: ["O TCC tem regime anual, com início previsto no 7º semestre. Registre a conclusão só ao fim da atividade.", "https://geografia.ufc.br/wp-content/uploads/2024/07/ppc-geografia-bacharelado-2023.pdf#page=46", "Quadro da matriz"],
+        CJ0126: ["O estágio obrigatório exige termo de compromisso homologado pela Agência de Estágios.", "https://geografia.ufc.br/wp-content/uploads/2024/07/ppc-geografia-bacharelado-2023.pdf#page=184", "Manual de estágio"],
+      },
+      storagePrefix: "ufcPlanner:geografia-bacharelado:2023.2:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=747662090&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
@@ -431,7 +453,7 @@
   const planner = document.querySelector("#planner");
 
   function setBannerTitle(element, name) {
-    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física)( \(.*\))$/);
+    const parts = name.match(/^(Engenharia(?: de)?|Ciência da)( .+)$/) ?? name.match(/^(Ciências Biológicas|Física|Geografia)( \(.*\))$/);
     if (parts) {
       element.replaceChildren(parts[1], document.createElement("br"), parts[2]);
     } else {

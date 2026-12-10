@@ -1702,3 +1702,35 @@ body[data-course-theme="fisica-licenciatura"] {
       var(--banner-image) calc(100% + 51px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="geografia-bacharelado"] {
+  --ui-accent: #625736;
+  --ui-title: #494229;
+  --ui-muted-accent: #6d654c;
+  --ui-soft: #efeddf;
+  --ui-hover: #f8f8ef;
+  --ui-border: #e1dbc4;
+  --ui-outline: #a49a72;
+  --ui-glow: #f0ecd9;
+  --ui-shadow: #49442c26;
+  --paper: #faf9f0;
+  --line: #e9e4d4;
+}
+[data-theme="geografia-bacharelado"] {
+  --course-accent: #efe0af;
+  --course-border: #a49973;
+  --banner-image: url("../assets/geografia-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(110deg, #2c3026, #434939 62%, #5f5d40);
+}
+.planner-banner[data-theme="geografia-bacharelado"] .course-nav :is(a, button) {
+  background: #414736; border-color: #929375;
+}
+.planner-banner[data-theme="geografia-bacharelado"] .course-nav :is(a, button):hover { background: #555c46; }
+.planner-banner[data-theme="geografia-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #efe0af; }
+.planner-banner[data-theme="geografia-bacharelado"] .course-nav span { background: #efe0af; color: #383b2d; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="geografia-bacharelado"] {
+    background: linear-gradient(90deg,#2c3026f8 8%,#2c3026a0 57%,transparent 98%),
+      var(--banner-image) calc(100% + 47px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}
