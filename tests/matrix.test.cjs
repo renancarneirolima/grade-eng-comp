@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -25,6 +25,7 @@ const matrices = runInNewContext(source + `\n[
   ["Ciências Biológicas (Licenciatura)", biologyLicCourses, biologyLicOptatives, biologyLicHoursById, 3260, 38, 2288],
   ["Estatística", statsCourses, statsOptatives, statsHoursById, 2592, 40, 2880],
   ["Física (Bacharelado)", physicsBscCourses, physicsBscOptatives, physicsBscHoursById, 2688, 26, 1600],
+  ["Física (Licenciatura)", physicsLicCourses, physicsLicOptatives, physicsLicHoursById, 3118, 24, 1648],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -355,4 +356,28 @@ test("Física (Bacharelado): versão 2024.1, cinco laboratórios e monografia", 
   assert.equal(elective.find((x) => x[2] === "CD0416")[3].join(","), "CD0390");
   assert.equal(elective.find((x) => x[2] === "CD0409")[3].join(","), "CD0386");
   assert.equal(required.reduce((sum, row) => sum + row[5], 0) + 512, 3200);
+});
+
+test("Física (Licenciatura): 331 h de extensão, 400 h de estágio e cinco correquisitos", () => {
+  const [, required, elective, hours] = matrices[18];
+  const rows = new Map(required.map((row) => [row[0], row]));
+  const [coreq, ext] = runInNewContext(source + "\n[physicsLicCorequisites, physicsLicExtensionIds]");
+  assert.equal(required.length, 41);
+  assert.equal(rows.get("FISICA0002")[5], 195);
+  assert.equal(rows.get("EXT0103")[5], 331);
+  assert.equal(rows.get("CD0536")[5], 64);
+  let sum = 0;
+  for (let i = 0; i < 8; i++) {
+    const row = rows.get("CD0" + (528+i));
+    assert.equal(row[3], i+1);
+    sum += row[5];
+  }
+  assert.equal(sum,400);
+  assert.equal(Object.keys(coreq).length,5);
+  assert.equal(coreq.CD0506[0],"CD0505");
+  assert.equal(JSON.stringify(rows.get("CD0391")[6]), JSON.stringify([["CD0507","CB0535"]]));
+  assert.equal(ext.length,4);
+  for (const id of ext) assert.equal(hours[id].join(","),"4,0,60,0");
+  assert.equal(elective.find((row) => row[2] === "CD0224")[3].join(","),"CD0526,CD0512");
+  assert.equal(required.reduce((sum,row)=>sum+row[5],0)+192,3310);
 });

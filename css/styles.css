@@ -1670,3 +1670,35 @@ body[data-course-theme="fisica-bacharelado"] {
       var(--banner-image) calc(100% + 28px) center / auto 104% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="fisica-licenciatura"] {
+  --ui-accent: #315a58;
+  --ui-title: #254440;
+  --ui-muted-accent: #546e68;
+  --ui-soft: #e7f0eb;
+  --ui-hover: #f5faf7;
+  --ui-border: #d9e9df;
+  --ui-outline: #86a298;
+  --ui-glow: #e7f1e7;
+  --ui-shadow: #23413c25;
+  --paper: #f7fbf8;
+  --line: #dcebe2;
+}
+[data-theme="fisica-licenciatura"] {
+  --course-accent: #ead3a3;
+  --course-border: #8da699;
+  --banner-image: url("../assets/fisica-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(110deg, #25332e, #314841 62%, #455e50);
+}
+.planner-banner[data-theme="fisica-licenciatura"] .course-nav :is(a, button) {
+  background: #344e44; border-color: #849b8d;
+}
+.planner-banner[data-theme="fisica-licenciatura"] .course-nav :is(a, button):hover { background: #466459; }
+.planner-banner[data-theme="fisica-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #ead3a3; }
+.planner-banner[data-theme="fisica-licenciatura"] .course-nav span { background: #ead3a3; color: #283f35; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="fisica-licenciatura"] {
+    background: linear-gradient(90deg,#25332ef6 8%,#25332e92 53%,transparent 98%),
+      var(--banner-image) calc(100% + 51px) center / auto 104% no-repeat, var(--banner-color);
+  }
+}

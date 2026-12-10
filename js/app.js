@@ -148,13 +148,22 @@ function electiveExtensionHours(item) {
   if (config.electiveExtension.ids && !config.electiveExtension.ids.includes(item.id)) return 0;
   return config.hoursById[item.id]?.[2] ?? 0;
 }
+function combinedExtension(id) {
+  return !!config.electiveExtension?.combined && config.electiveExtension.continuousId === id;
+}
+function extensionCatalogId(id) {
+  const extension = config.electiveExtension;
+  return (extension?.automatic || extension?.combined) && extension.ids?.includes(id);
+}
 function continuousProgress(id, path = new Set(), qualifiedThresholds) {
-  if (!automaticExtension(id)) return continuousHours[id] || 0;
+  const manual = continuousHours[id] || 0;
+  if (!automaticExtension(id) && !combinedExtension(id)) return manual;
   const nextPath = new Set([...path, id]);
-  return Math.min(byId[id][5], selectedOptatives.reduce((total, item) => {
+  const fromOptatives = selectedOptatives.reduce((total, item) => {
     const hours = electiveExtensionHours(item);
     return total + (hours && validCompletion(item.id, nextPath, qualifiedThresholds) ? hours : 0);
-  }, 0));
+  }, 0);
+  return Math.min(byId[id][5], manual + Math.min(config.electiveExtension.maximum, fromOptatives));
 }
 function validCompletion(id, path = new Set(), qualifiedThresholds) {
   if (!byId[id] || path.has(id)) return false;
@@ -747,12 +756,17 @@ function open(c) {
       return;
     }
     const current = continuousHours[c[0]] || 0;
-    const extensionNote = config.electiveExtension?.continuousId === c[0]
-      ? `<p>Registre só as ações de extensão. Até ${config.electiveExtension.maximum} h de extensão em optativas contam à parte.</p>`
-      : "";
+    const combined = combinedExtension(c[0]);
+    const extensionNote = combined
+      ? `<p><strong>${continuousProgress(c[0])} / ${c[5]} h</strong> concluídas, incluindo optativas de extensão.</p><p>Registre abaixo só as ações validadas. As horas das optativas concluídas são somadas automaticamente.</p><button id="extension-optatives">Ver optativas de extensão</button>`
+      : config.electiveExtension?.continuousId === c[0]
+        ? `<p>Registre só as ações de extensão. Até ${config.electiveExtension.maximum} h de extensão em optativas contam à parte.</p>`
+        : "";
     document.querySelector("#detail").innerHTML =
       `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${extensionNote}${guidanceSection}<div class="hour-entry"><label for="hours-input">Horas concluídas</label><input id="hours-input" type="number" inputmode="numeric" min="0" max="${c[5]}" step="1" value="${current}"></div><button id="save-hours">Salvar horas</button>`;
     focusPanelHeading();
+    document.querySelector("#extension-optatives")?.addEventListener("click",
+      () => openOptatives("Extensão", panelReturnTarget));
     document.querySelector("#save-hours").onclick = () => {
       const value = Math.max(
         0,
@@ -928,7 +942,7 @@ function electiveTrackLabel(id) {
   const track = config.electiveTracks?.find((t) => t.ids.includes(id));
   const group = config.electiveGroups?.find((entry) => entry.ids.includes(id));
   if (group) return `<p><strong>Grupo:</strong> ${escapeHTML(group.name)}</p>`;
-  if (config.electiveExtension?.automatic && config.electiveExtension.ids?.includes(id))
+  if (extensionCatalogId(id))
     return '<p><strong>Grupo:</strong> Extensão</p>';
   return track ? `<p><strong>Ênfase:</strong> ${escapeHTML(track.name)}</p>` : "";
 }
@@ -941,15 +955,17 @@ function openOptatives(query = "", returnTarget = "#optatives") {
     ? `<button class="free-optative" id="free-optative">Optativa Livre <span>${freeHours} / ${config.freeHours} h</span></button>${freeHoursWarning(freeHours)}`
     : "";
   const progress = electiveCredits(selectedOptatives.filter((item) => validCompletion(item.id)), !!config.electiveExtension);
-  const groups = progress.groups.length || config.electiveExtension?.automatic
-    ? `<dl class="elective-groups"><div><dt>Optativas Gerais</dt><dd>${Math.min(progress.ordinary, progress.ordinaryMinimum)} / ${progress.ordinaryMinimum} h</dd></div>${config.electiveExtension?.automatic ? `<div><dt>Extensão</dt><dd>${continuousProgress(config.electiveExtension.continuousId)} / ${config.electiveExtension.maximum} h</dd></div>` : ""}${progress.groups.map((g) => `<div><dt>${escapeHTML(g.name)}</dt><dd>${Math.min(g.completed, g.minimum)} / ${g.minimum} h</dd></div>`).join("")}</dl>`
+  const extension = config.electiveExtension;
+  const extensionGroup = extension?.automatic || extension?.combined;
+  const groups = progress.groups.length || extensionGroup
+    ? `<dl class="elective-groups"><div><dt>Optativas Gerais</dt><dd>${Math.min(progress.ordinary, progress.ordinaryMinimum)} / ${progress.ordinaryMinimum} h</dd></div>${extensionGroup ? `<div><dt>Extensão</dt><dd>${continuousProgress(extension.continuousId)} / ${byId[extension.continuousId][5]} h</dd></div>` : ""}${progress.groups.map((g) => `<div><dt>${escapeHTML(g.name)}</dt><dd>${Math.min(g.completed, g.minimum)} / ${g.minimum} h</dd></div>`).join("")}</dl>`
     : "";
   document.querySelector("#detail").innerHTML =
     `<h3>Optativas</h3>${electiveTrackDetails()}${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}${groups}${freeButton}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(({ id, name, hours }, index) => {
         const selected = selectedOptatives.some((item) => item.id === id);
         const group = config.electiveGroups?.find((entry) => entry.ids.includes(id));
-        const extension = config.electiveExtension?.automatic && config.electiveExtension.ids?.includes(id);
+        const extension = extensionCatalogId(id);
         return `<button class="optative-choice" data-index="${index}" ${selected ? "disabled" : ""}><span>${displayCourseName(name)}</span><small>${selected ? "adicionada" : group ? `${escapeHTML(group.name)} · ${hours} h` : extension ? `Extensão · ${hours} h` : `${hours} h`}</small></button>`;
       })
       .join("")}</div>`;
@@ -961,7 +977,7 @@ function openOptatives(query = "", returnTarget = "#optatives") {
     const text = normalizeSearch(search.value.trim());
     document.querySelectorAll(".optative-choice").forEach((button) => {
       const { name, id } = optatives[Number(button.dataset.index)];
-      const extension = config.electiveExtension?.automatic && config.electiveExtension.ids?.includes(id);
+      const extension = extensionCatalogId(id);
       const trackName = [...(config.electiveTracks ?? []), ...(config.electiveGroups ?? [])].find((t) => t.ids.includes(id))?.name ?? "";
       button.hidden = !!text && !(extension && text === "extensao")
         && !normalizeSearch(name).includes(text) && !normalizeSearch(trackName).includes(text);

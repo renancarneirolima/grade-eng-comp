@@ -384,6 +384,33 @@
       storagePrefix: "ufcPlanner:fisica-bacharelado:2024.1:",
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=753871670&lc=pt_BR",
     },
+    {
+      id: "fisica-licenciatura",
+      name: "Física (Licenciatura)",
+      location: "Fortaleza",
+      courses: physicsLicCourses,
+      optatives: physicsLicOptatives,
+      hoursById: physicsLicHoursById,
+      corequisites: physicsLicCorequisites,
+      totalMinimum: 3310,
+      electiveMinimum: 192,
+      freeHours: 64,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      electiveExtension: { continuousId: "EXT0103", maximum: 240, combined: true, ids: physicsLicExtensionIds },
+      practicalLabels: {
+        FISICA0002: "Atividades complementares", CD0536: "Prática",
+        CD0528: "Estágio", CD0529: "Estágio", CD0530: "Estágio", CD0531: "Estágio",
+        CD0532: "Estágio", CD0533: "Estágio", CD0534: "Estágio", CD0535: "Estágio",
+      },
+      guidance: {
+        EXT0103: ["Ações validadas são a via principal. Se chegar ao último semestre com menos de 200 h, confirme com a coordenação quais optativas de extensão deve cursar.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3795963&key=85da05a35bc7585418f1f0bffad16d31#page=153", "Regulamento de extensão"],
+        CD0536: ["O TCC obrigatório tem 64 h e é defendido em apresentação pública.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3795963&key=85da05a35bc7585418f1f0bffad16d31#page=99", "Manual de TCC"],
+        "opt-CD0386": ["O quadro lista Física I e Cálculo Diferencial e Integral I na coluna de equivalências e deixa em branco a de pré-requisitos. Confirme antes da matrícula.", "https://si3.ufc.br/sigaa/verProducao?idProducao=3795963&key=85da05a35bc7585418f1f0bffad16d31#page=50", "Quadro de optativas"],
+      },
+      storagePrefix: "ufcPlanner:fisica-licenciatura:2026.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=786210340&lc=pt_BR",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
