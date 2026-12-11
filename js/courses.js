@@ -968,6 +968,33 @@
       source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-frances.pdf",
       sourceNote: "Licenciatura diurna. A grade não exige TCC.",
     },
+    {
+      id: "letras-portugues-ingles",
+      name: "Letras – Português e Inglês",
+      location: "Fortaleza",
+      courses: englishPortugueseCourses,
+      optatives: englishPortugueseOptatives,
+      hoursById: englishPortugueseHoursById,
+      totalMinimum: 3934,
+      electiveMinimum: 448,
+      freeHours: 128,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: Object.fromEntries([
+        ...englishPortugueseRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...englishPortugueseElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...englishPortugueseStages.map(id => [id, "Estágio (prática)"]),
+        ["LIN0002", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0092: ["Registre 186 h de ações de extensão validadas. As 208 h já integradas às disciplinas obrigatórias não entram neste contador.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/1-ppc-letras-portugues-e-ingles.pdf#page=213", "Manual de extensão"],
+      },
+      electiveNotices: englishPortugueseNotices,
+      storagePrefix: "ufcPlanner:letras-portugues-ingles:2024.2:",
+      source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-ingles.pdf",
+      sourceNote: "Licenciatura diurna. A grade não exige TCC.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
