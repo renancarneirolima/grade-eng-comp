@@ -1090,6 +1090,29 @@
       sourceNote: "O estágio é optativo. São 192 h de extensão em ações e 96 h em dois laboratórios da grade.",
       sourceNoteLink: ["Projeto pedagógico", "https://si3.ufc.br/sigaa/verProducao?idProducao=3168916&key=89ccf60d4d114bd773f5cf2bef995466"],
     },
+    {
+      id: "design-moda",
+      name: "Design de Moda",
+      location: "Fortaleza",
+      courses: fashionCourses,
+      optatives: fashionOptatives,
+      hoursById: fashionHoursById,
+      totalMinimum: 2912,
+      electiveMinimum: 496,
+      freeHours: 320,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["DSN0001", "EXT0022"],
+      practicalLabels: { DSN0001: "Atividades complementares", ICA0143: "Prática de TCC", "opt-ICA0030": "Estágio" },
+      electiveNotice: "Os pré-requisitos detalhados no projeto pedagógico aparecem nas fichas. Consulte a oferta no SIGAA.",
+      electiveNotices: {
+        "opt-ICA0030": "Estágio optativo de 160 h, previsto a partir do 2º semestre e sujeito à formalização da UFC.",
+      },
+      storagePrefix: "ufcPlanner:design-moda:2023.2:",
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657525&lc=pt_BR",
+      sourceNote: "Bacharelado presencial. O estágio supervisionado é optativo.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3169548&key=4ae024bd7b0b28999a7ef4409cdba2de"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

@@ -2534,3 +2534,35 @@ body[data-course-theme="danca-bacharelado"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="design-moda"] {
+  --ui-accent: #446762;
+  --ui-title: #294541;
+  --ui-muted-accent: #4d6661;
+  --ui-soft: #e6efea;
+  --ui-hover: #f2f8f4;
+  --ui-border: #d5e5db;
+  --ui-outline: #7fa49a;
+  --ui-glow: #e1eee7;
+  --ui-shadow: #29454126;
+  --paper: #f5faf6;
+  --line: #e2ede5;
+}
+[data-theme="design-moda"] {
+  --course-accent: #f0caaa;
+  --course-border: #bfa589;
+  --banner-image: url("../assets/design-moda.svg?v=1");
+  --banner-color: linear-gradient(108deg, #283637, #344e50 66%, #436062);
+}
+.planner-banner[data-theme="design-moda"] .course-nav :is(a, button) {
+  background: #304a4a; border-color: #a6bbae;
+}
+.planner-banner[data-theme="design-moda"] .course-nav :is(a, button):hover { background: #42605d; }
+.planner-banner[data-theme="design-moda"] .course-nav :is(a, button):focus-visible { outline-color: #f0caaa; }
+.planner-banner[data-theme="design-moda"] .course-nav span { background: #f0caaa; color: #294541; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="design-moda"] {
+    background: linear-gradient(90deg, #283637fb 12%, #283637b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}
