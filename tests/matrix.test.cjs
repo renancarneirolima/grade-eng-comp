@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -40,6 +40,7 @@ const matrices = runInNewContext(source + `\n[
   ["Biblioteconomia", librarianshipCourses, librarianshipOptatives, librarianshipHoursById, 2888, 28, 1792],
   ["Ciências Sociais (Bacharelado)", socialSciencesBscCourses, socialSciencesBscOptatives, socialSciencesBscHoursById, 2064, 82, 5304],
   ["Ciências Sociais (Licenciatura)", socialSciencesLicCourses, socialSciencesLicOptatives, socialSciencesLicHoursById, 2752, 77, 4928],
+  ["História", historyCourses, historyOptatives, historyHoursById, 2880, 24, 1504],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -51,6 +52,11 @@ for (const [name, required, elective, breakdown, requiredHours, electiveCount, e
       ...required.map((row) => [row[0], row[5]]),
       ...elective.map((row) => [`opt-${row[2]}`, row[1]]),
     ]) {
+      if (name === "História" && ["opt-HI0139","opt-HI0144"].includes(id)) {
+        assert.equal(total, 64, id);
+        assert.equal(breakdown[id], undefined, id);
+        continue;
+      }
       assert.equal(breakdown[id]?.length, 4, id);
       assert.equal(breakdown[id].reduce((sum, h) => sum + h, 0), total, id);
     }
@@ -610,4 +616,19 @@ test("Ciências Sociais licenciatura: 400 h de estágio, 400 h de PCC sem duplic
   assert.deepEqual(Array.from(opts.find(row => row[0] === "HD1051")[3]), [56,8,0,0]);
   assert.deepEqual(Array.from(opts.find(row => row[0] === "HD0256")[3]), [64,0,0,0]);
   assert.equal(rows.reduce((n,row) => n + row[3].reduce((a,b) => a+b, 0), 448), 3200);
+});
+
+test("História: 2026.1 tem cinco estágios, dois TCCs e extensão sem contagem dupla", () => {
+  const [rows, opts] = runInNewContext(source + "\n[historyRequired, historyElectives]");
+  const byId = Object.fromEntries(rows.map(row => [row[0], row]));
+  const stages = ["HI0169","HI0170","HI0171","HI0172","HI0173"].map(id => byId[id]);
+  assert.deepEqual(Array.from(stages, row => [row[2], row[3][1], ...row[4]]), [[1,50],[2,50],[4,100],[6,100],[8,100]]);
+  assert.deepEqual(Array.from(["HI0174","HI0175"], id => [byId[id][2], byId[id][3][1], ...byId[id][4]]), [[7,48],[8,48]]);
+  assert.deepEqual(Array.from(byId.HI0104[4]), ["HI0056"]);
+  assert.deepEqual(Array.from(byId.HI0124[4]), ["HI0122"]);
+  assert.equal(byId.HI0176[3][1], 144);
+  assert.equal(byId.EXT0028[3][2], 64);
+  assert.equal(rows.filter(row => row[2] !== "continuous").reduce((n,row) => n+row[3][2], 0), 256);
+  assert.deepEqual(Array.from(opts.find(row => row[0] === "HI0143")[3]), [8,24,0,0]);
+  assert.equal(rows.reduce((n,row) => n + row[3].reduce((a,b) => a+b, 0), 320), 3200);
 });

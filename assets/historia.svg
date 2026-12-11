@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" fill="none">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="25" x2="1550" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#302423"/><stop offset=".62" stop-color="#4c392f"/><stop offset="1" stop-color="#755537"/>
+    </linearGradient>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 16 16 0" stroke="#d1a67c" opacity=".19"/>
+    </pattern>
+    <pattern id="ruling" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 23.5h24" stroke="#865c40" opacity=".51"/>
+    </pattern>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h1600v420H0z"/>
+  <path fill="url(#hatch)" d="M836 0h764v420H836z"/>
+  <path d="M832 358h768m-658-18h561M874 52h726" stroke="#d1a67c" opacity=".28"/>
+  <g transform="translate(1018 40)">
+    <path d="m25 54 321-35 39 261-321 38z" fill="#4a3027" stroke="#b28660" stroke-width="2"/>
+    <path d="m48 247 58-124 216-97 137 44 5 215-191 90z" fill="#694735" stroke="#cb9e6f" stroke-width="3" opacity=".84"/>
+    <g transform="rotate(-9 248 170)">
+      <path d="M105 42h292v259H105z" fill="#d9b98c"/>
+      <path d="M125 60h249v219H125z" fill="url(#ruling)" stroke="#8c6345"/>
+      <path d="M142 103c35-18 58-16 86-2s48 16 114-1m-198 33c33-12 62-12 93-2s59 8 106-3m-199 36c47-17 91-9 128-5m-127 33c24-8 57-8 76-2" stroke="#774c39" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+      <path d="M293 208c27-24 52-2 32 13-19 15-48 22-42 6 5-17 32-25 48-6m-59 18 69-7" stroke="#9b583b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <circle cx="369" cy="228" r="70" fill="#634935" fill-opacity=".3" stroke="#ead4a2" stroke-width="8"/>
+    <circle cx="369" cy="228" r="58" stroke="#9b754e" stroke-width="2"/>
+    <path d="m418 283 82 69" stroke="#ead4a2" stroke-width="17" stroke-linecap="round"/>
+    <path d="m428 290 64 56" stroke="#805834" stroke-width="7" stroke-linecap="round"/>
+    <path d="M324 221c6-24 22-39 47-41" stroke="#f4e3bf" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  </g>
+</svg>

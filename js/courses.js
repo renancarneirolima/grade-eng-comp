@@ -772,6 +772,36 @@
       sourceNote: "Licenciatura vespertino/noturno.",
       electiveNotice: "São 128 h em Componentes Específicos. O PPC recomenda 192 h nas áreas do curso. Até 128 h podem ser de optativas livres.",
     },
+    {
+      id: "historia",
+      name: "História",
+      location: "Fortaleza",
+      courses: historyCourses,
+      optatives: historyOptatives,
+      hoursById: historyHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 320,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: Object.fromEntries([
+        ...historyRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...["HI0169","HI0170","HI0171","HI0172","HI0173"].map(id => [id, "Estágio (prática)"]),
+        ["HI0176", "Atividades complementares"], ["opt-HI0143", "Prática de campo"],
+      ]),
+      guidance: {
+        EXT0028: ["Registre 64 h de ações de extensão validadas. As outras 256 h já estão nas disciplinas obrigatórias e não devem ser registradas aqui.",
+          "https://historia.ufc.br/wp-content/uploads/2025/05/ppc-dh-ufc.pdf#page=30", "PPC da UFC"],
+      },
+      electiveNotices: {
+        "opt-HI0143": "O PPC cita a disciplina anterior equivalente a História do Brasil Colônia como pré-requisito. Confira a regra vigente no SIGAA antes de se matricular.",
+      },
+      electiveNotice: "Para oferta e pré-requisitos de matrícula das optativas, consulte o SIGAA.",
+      storagePrefix: "ufcPlanner:historia:2026.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=784887490&lc=pt_BR",
+      sourceNote: "Licenciatura. Para a grade anterior, consulte",
+      sourceNoteLink: ["a estrutura 2024.1 no SIGAA.", "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=750966700&lc=pt_BR"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

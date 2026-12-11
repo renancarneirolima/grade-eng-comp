@@ -2150,3 +2150,35 @@ body[data-course-theme="sociais-licenciatura"] {
       var(--banner-image) calc(100% + 35px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="historia"] {
+  --ui-accent: #795338;
+  --ui-title: #49352a;
+  --ui-muted-accent: #6f5845;
+  --ui-soft: #f2e6d4;
+  --ui-hover: #fcf7ed;
+  --ui-border: #e7d6bd;
+  --ui-outline: #b6926e;
+  --ui-glow: #f5e9d7;
+  --ui-shadow: #492f2326;
+  --paper: #fbf6ed;
+  --line: #efe6d8;
+}
+[data-theme="historia"] {
+  --course-accent: #f5d8a0;
+  --course-border: #b68f66;
+  --banner-image: url("../assets/historia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #302423, #4c392f 68%, #755537);
+}
+.planner-banner[data-theme="historia"] .course-nav :is(a, button) {
+  background: #49352d; border-color: #b1916d;
+}
+.planner-banner[data-theme="historia"] .course-nav :is(a, button):hover { background: #664b38; }
+.planner-banner[data-theme="historia"] .course-nav :is(a, button):focus-visible { outline-color: #f5d8a0; }
+.planner-banner[data-theme="historia"] .course-nav span { background: #f5d8a0; color: #49352a; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="historia"] {
+    background: linear-gradient(90deg, #302423fb 12%, #3024239c 60%, transparent 100%),
+      var(--banner-image) calc(100% + 24px) center / auto 107% no-repeat, var(--banner-color);
+  }
+}
