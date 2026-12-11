@@ -1354,6 +1354,33 @@
       sourceNote: "São quatro estágios e quatro práticas de ensino, além do Projeto de TCC no 8º semestre e do TCC no 9º.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=35"],
     },
+    {
+      id: "administracao-diurno",
+      name: "Administração (Diurno)",
+      location: "Fortaleza",
+      courses: businessDayCourses,
+      optatives: businessDayOptatives,
+      hoursById: businessDayHoursById,
+      totalMinimum: 3004,
+      electiveMinimum: 960,
+      freeHours: 448,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["ADM0001", "EXT0097"],
+      practicalLabels: {
+        ...Object.fromEntries(Object.entries(businessDayHoursById).filter(([, hours]) => hours[1] > 0)
+          .map(([id]) => [id, { ADM0001: "Atividades complementares", ED0396: "Prática de Estágio", ED0211: "Prática de TCC" }[id] || "Prática"])),
+      },
+      guidance: {
+        EXT0097: ["Registre 300 h como participante ativo em ações de extensão reconhecidas. Participação somente como público não conta."],
+        ED0211: ["Elaboração de Projeto de Trabalho Acadêmico é optativa, não pré-requisito do TCC. Confira a pré-inscrição para monografia e relato técnico com a coordenação."],
+      },
+      electiveNotice: "Das 960 h de optativas, pelo menos 512 h devem vir da lista do curso. Até 448 h podem ser livres.",
+      storagePrefix: "ufcPlanner:administracao-diurno:2023.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657446&lc=pt_BR",
+      sourceNote: "Matriz do turno diurno.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3516700&key=72e844b77559bbbb51ec0805c2bd6587"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

@@ -2790,3 +2790,35 @@ body[data-course-theme="filosofia-licenciatura"] {
       var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="administracao-diurno"] {
+  --ui-accent: #626742;
+  --ui-title: #494c31;
+  --ui-muted-accent: #5f6550;
+  --ui-soft: #eeeee2;
+  --ui-hover: #f7f6ed;
+  --ui-border: #e1dece;
+  --ui-outline: #a1a382;
+  --ui-glow: #f0efe4;
+  --ui-shadow: #494c3126;
+  --paper: #faf8f1;
+  --line: #eeeadf;
+}
+[data-theme="administracao-diurno"] {
+  --course-accent: #e6c487;
+  --course-border: #a29c7e;
+  --banner-image: url("../assets/administracao-diurno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #292b24, #414234 64%, #62604a);
+}
+.planner-banner[data-theme="administracao-diurno"] .course-nav :is(a, button) {
+  background: #494c38; border-color: #b0a17b;
+}
+.planner-banner[data-theme="administracao-diurno"] .course-nav :is(a, button):hover { background: #5f6247; }
+.planner-banner[data-theme="administracao-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #e6c487; }
+.planner-banner[data-theme="administracao-diurno"] .course-nav span { background: #e6c487; color: #494c38; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="administracao-diurno"] {
+    background: linear-gradient(90deg, #292b24fb 12%, #292b24ca 60%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
