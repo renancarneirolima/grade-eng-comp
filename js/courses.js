@@ -1045,6 +1045,26 @@
       sourceNote: "Licenciatura presencial. Esta estrutura não exige TCC nem tem uma unidade de extensão separada.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=497717&key=cf0671f834a8a9085e1406a4b1a76362#page=64"],
     },
+    {
+      id: "cinema-audiovisual",
+      name: "Cinema e Audiovisual",
+      location: "Fortaleza",
+      courses: cinemaCourses,
+      optatives: cinemaOptatives,
+      hoursById: cinemaHoursById,
+      totalMinimum: 2880,
+      electiveMinimum: 992,
+      freeHours: 320,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["CINE0002", "EXT0033"],
+      practicalLabels: { ICA0520: "Estágio", ICA0153: "Orientação de TCC", CINE0002: "Atividades complementares" },
+      electiveNotice: "Os pré-requisitos identificados no projeto pedagógico aparecem aqui. Confira a ficha da optativa no SIGAA antes da matrícula.",
+      storagePrefix: "ufcPlanner:cinema-audiovisual:2024.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657504&lc=pt_BR",
+      sourceNote: "Bacharelado presencial. As 64 h de TCC I já estão nas disciplinas obrigatórias; TCC II soma outras 192 h.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3325529&key=bd3e61b4959d51389e1033840de46bcb#page=55"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

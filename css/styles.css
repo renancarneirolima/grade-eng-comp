@@ -2470,3 +2470,35 @@ body[data-course-theme="letras-libras-licenciatura"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="cinema-audiovisual"] {
+  --ui-accent: #865137;
+  --ui-title: #512e2d;
+  --ui-muted-accent: #754d3d;
+  --ui-soft: #f3e6dc;
+  --ui-hover: #fcf6f0;
+  --ui-border: #e9d6c7;
+  --ui-outline: #b0755e;
+  --ui-glow: #f3e3d9;
+  --ui-shadow: #58353026;
+  --paper: #fcf7f2;
+  --line: #efe3db;
+}
+[data-theme="cinema-audiovisual"] {
+  --course-accent: #f4c595;
+  --course-border: #ce9273;
+  --banner-image: url("../assets/cinema-audiovisual.svg?v=1");
+  --banner-color: linear-gradient(108deg, #222025, #37292a 66%, #573532);
+}
+.planner-banner[data-theme="cinema-audiovisual"] .course-nav :is(a, button) {
+  background: #4e3537; border-color: #cb967b;
+}
+.planner-banner[data-theme="cinema-audiovisual"] .course-nav :is(a, button):hover { background: #633f3c; }
+.planner-banner[data-theme="cinema-audiovisual"] .course-nav :is(a, button):focus-visible { outline-color: #f4c595; }
+.planner-banner[data-theme="cinema-audiovisual"] .course-nav span { background: #f4c595; color: #512e2d; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="cinema-audiovisual"] {
+    background: linear-gradient(90deg, #222025fb 12%, #222025b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}
