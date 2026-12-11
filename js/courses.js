@@ -1355,8 +1355,12 @@
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=35"],
     },
     {
+      // Preserve the original preference and progress keys; both official turns have the same curriculum.
       id: "administracao-diurno",
-      name: "Administração (Diurno)",
+      route: "administracao",
+      alternateRoutes: ["administracao-noturno"],
+      name: "Administração",
+      searchAliases: ["diurno", "noturno"],
       location: "Fortaleza",
       courses: businessDayCourses,
       optatives: businessDayOptatives,
@@ -1378,7 +1382,8 @@
       electiveNotice: "Das 960 h de optativas, pelo menos 512 h devem vir da lista do curso. Até 448 h podem ser livres.",
       storagePrefix: "ufcPlanner:administracao-diurno:2023.1:",
       source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657446&lc=pt_BR",
-      sourceNote: "Matriz do turno diurno.",
+      sourceNote: "A mesma grade vale para os turnos diurno e noturno.",
+      sourceAltLink: ["Matriz do Noturno", "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657452&lc=pt_BR"],
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3516700&key=72e844b77559bbbb51ec0805c2bd6587"],
     },
   ];
@@ -1396,7 +1401,9 @@
     preferred = course;
     set(preferenceKey, course.id);
   }
-  const selected = catalog.find((c) => c.id === new URLSearchParams(location.search).get("curso"));
+  const requestedCourse = new URLSearchParams(location.search).get("curso");
+  const selected = catalog.find((c) => c.id === requestedCourse || c.route === requestedCourse ||
+    c.alternateRoutes?.includes(requestedCourse));
   const home = document.querySelector("#course-home");
   const planner = document.querySelector("#planner");
 
@@ -1413,7 +1420,7 @@
     const link = document.createElement("a");
     link.className = "course-choice";
     link.dataset.theme = course.id;
-    link.href = `?curso=${encodeURIComponent(course.id)}`;
+    link.href = `?curso=${encodeURIComponent(course.route ?? course.id)}`;
     if (showCourseLocation && course.location) {
       const meta = document.createElement("small");
       meta.textContent = course.location;
@@ -1441,7 +1448,7 @@
     const clear = document.querySelector("#course-search-clear");
     const status = document.querySelector("#course-search-status");
     const normalize = (value) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-    const searchText = (course) => normalize(course.name);
+    const searchText = (course) => normalize([course.name, ...(course.searchAliases ?? [])].join(" "));
     const entries = catalog.filter((course) => course !== preferred).map((course) => ({
       link: card(course),
       text: searchText(course),
@@ -1509,10 +1516,12 @@
       if (selected.sourceNote) {
         const note = document.createElement("span");
         note.textContent = selected.sourceNote;
-        if (selected.sourceNoteLink) {
+        const links = [selected.sourceAltLink, selected.sourceNoteLink].filter(Boolean);
+        for (const [index, [label, href]] of links.entries()) {
           const relatedSource = document.createElement("a");
-          [relatedSource.textContent, relatedSource.href] = selected.sourceNoteLink;
-          note.append(" ", relatedSource);
+          relatedSource.textContent = label;
+          relatedSource.href = href;
+          note.append(index ? " · " : " ", relatedSource);
         }
         footer.append(document.createElement("br"), note);
       }
