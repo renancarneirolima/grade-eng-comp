@@ -885,6 +885,33 @@
       sourceNoteLink: ["Para ingressantes até 2023.2, veja o plano de transição.",
         "https://letrasinglesnoturno.ufc.br/pt/plano-de-descontinuacao-gradativa-do-curriculo-antigo-2010-1a/"],
     },
+    {
+      id: "letras-portugues-alemao",
+      name: "Letras – Português e Alemão",
+      location: "Fortaleza",
+      courses: germanPortugueseCourses,
+      optatives: germanPortugueseOptatives,
+      hoursById: germanPortugueseHoursById,
+      totalMinimum: 3842,
+      electiveMinimum: 448,
+      freeHours: 128,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: Object.fromEntries([
+        ...germanPortugueseRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...germanPortugueseElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...germanPortugueseStages.map(id => [id, "Estágio (prática)"]),
+        ["LAL0002", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0030: ["Registre 190 h de ações de extensão validadas. As 196 h já integradas às disciplinas obrigatórias não entram neste contador.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/ppc-letras-portuguA%C2%8As-alemA%C2%83o-2024.pdf#page=236", "Manual de extensão"],
+      },
+      electiveNotices: germanPortugueseNotices,
+      storagePrefix: "ufcPlanner:letras-portugues-alemao:2024.1:",
+      source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-alemao.pdf",
+      sourceNote: "Licenciatura diurna. A grade não exige TCC.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
