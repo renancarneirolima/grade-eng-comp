@@ -802,6 +802,32 @@
       sourceNote: "Licenciatura. Para a grade anterior, consulte",
       sourceNoteLink: ["a estrutura 2024.1 no SIGAA.", "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=750966700&lc=pt_BR"],
     },
+    {
+      id: "letras-portugues",
+      name: "Letras – Português",
+      location: "Fortaleza",
+      courses: portugueseLettersCourses,
+      optatives: portugueseLettersOptatives,
+      hoursById: portugueseLettersHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 480,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: Object.fromEntries([
+        ...portugueseLettersRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...portugueseLettersElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...portugueseLettersStageIds.map(id => [id, "Estágio (prática)"]),
+        ["LPO0001", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0031: ["Registre 188 h de ações de extensão validadas. As 136 h já presentes nas disciplinas obrigatórias não entram neste contador.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/ppc-lingua-portuguesa.pdf#page=171", "Manual de extensão"],
+      },
+      storagePrefix: "ufcPlanner:letras-portugues:2024.1:",
+      source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-lingua-portuguesa.pdf",
+      sourceNote: "Licenciatura. A grade não exige TCC.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
