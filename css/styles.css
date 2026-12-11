@@ -2694,3 +2694,35 @@ body[data-course-theme="publicidade-propaganda"] {
       var(--banner-image) calc(100% + 28px) center / auto 98% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="teatro"] {
+  --ui-accent: #8a4038;
+  --ui-title: #65332c;
+  --ui-muted-accent: #79584c;
+  --ui-soft: #f4e9e0;
+  --ui-hover: #fcf5ed;
+  --ui-border: #e8d9cd;
+  --ui-outline: #b79482;
+  --ui-glow: #f5eae2;
+  --ui-shadow: #65332c26;
+  --paper: #fbf8f2;
+  --line: #efe5dc;
+}
+[data-theme="teatro"] {
+  --course-accent: #f1cf96;
+  --course-border: #b28b71;
+  --banner-image: url("../assets/teatro.svg?v=1");
+  --banner-color: linear-gradient(108deg, #2e2420, #443127 66%, #59412b);
+}
+.planner-banner[data-theme="teatro"] .course-nav :is(a, button) {
+  background: #513a30; border-color: #ba9a80;
+}
+.planner-banner[data-theme="teatro"] .course-nav :is(a, button):hover { background: #674537; }
+.planner-banner[data-theme="teatro"] .course-nav :is(a, button):focus-visible { outline-color: #f1cf96; }
+.planner-banner[data-theme="teatro"] .course-nav span { background: #f1cf96; color: #513a30; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="teatro"] {
+    background: linear-gradient(90deg, #2e2420fb 12%, #2e2420b0 62%, transparent 100%),
+      var(--banner-image) calc(100% + 16px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

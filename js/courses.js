@@ -1254,6 +1254,46 @@
       sourceNote: "O SIGAA soma 766 h como optativas, incluindo o projeto (64 h) e o TCC (160 h) de uma das duas modalidades. Restam 542 h de optativas, até 320 h livres.",
       sourceNoteLink: ["Projeto pedagógico", "https://publicidade.ufc.br/wp-content/uploads/2024/07/ppc-07.24-1.pdf#page=33"],
     },
+    {
+      id: "teatro",
+      name: "Teatro (Licenciatura)",
+      location: "Fortaleza",
+      courses: theatreCourses,
+      optatives: theatreOptatives,
+      hoursById: theatreHoursById,
+      totalMinimum: 3363,
+      electiveMinimum: 256,
+      freeHours: 128,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["TEA0001", "EXT0008"],
+      completionPaths: theatreCompletionPaths,
+      practicalLabels: Object.fromEntries([
+        ...theatreRequired.filter(([, , , , hours]) => hours?.[1] > 0).map(([id]) => [id, "Prática"]),
+        ...["ICA3301", "ICA3303", "ICA3305", "ICA3307"].map(id => [id, "Prática de Estágio"]),
+        ["TEA0001", "Atividades complementares"],
+      ]),
+      guidance: Object.fromEntries([
+        ["EXT0008", ["Registre 219 h de ações validadas. A grade já tem 112 h de extensão em obrigatórias e 32 h em uma linha de ênfase.",
+          "https://teatrolicenciatura.ufc.br/wp-content/uploads/2023/08/ppc-curso-teatro-licenciatura-2019.pdf#page=41", "Regras de extensão"]],
+        ...Object.entries({
+          ICA3291: "O PPC também pede Estudos de Dramaturgia e Análise de Texto; o SIGAA só lista Introdução à Atuação.",
+          ICA3296: "O PPC também pede Estudos de Dramaturgia e Análise de Texto; o SIGAA só lista Introdução à Direção Teatral.",
+          ICA3297: "O PPC pede Pesquisa em Artes Cênicas; o SIGAA não lista esse requisito.",
+          ICA0530: "O PPC pede Introdução à Atuação; o SIGAA não lista esse requisito.",
+          ICA3307: "O PPC pede os Estágios I, II e III; o SIGAA lista só o I.",
+        }).map(([id, note]) => [id, [note + " Confirme antes da matrícula.",
+          "https://teatrolicenciatura.ufc.br/wp-content/uploads/2023/08/ppc-curso-teatro-licenciatura-2019.pdf#page=52", "Tabela do PPC"]]),
+        ...theatreCompletionPaths.map(({ ids }) => [ids[0], [
+          "Planeje as duas etapas da mesma linha no mesmo ciclo. Se mudar de linha ou refizer a preparação, confirme na coordenação o aproveitamento como optativa comum.",
+          "https://teatrolicenciatura.ufc.br/wp-content/uploads/2023/08/ppc-curso-teatro-licenciatura-2019.pdf#page=34", "Regras das ênfases"]]),
+      ]),
+      electiveNotice: "São 256 h de optativas além das 240 h de uma linha de ênfase. Até 128 h livres. Consulte oferta e requisitos de optativas no SIGAA.",
+      storagePrefix: "ufcPlanner:teatro:2020.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657501&lc=pt_BR",
+      sourceNote: "Escolha uma linha de ênfase: Atuação em Montagem, Direção ou Autorias Coletivas da Cena. São duas etapas da mesma linha.",
+      sourceNoteLink: ["Projeto pedagógico", "https://teatrolicenciatura.ufc.br/wp-content/uploads/2023/08/ppc-curso-teatro-licenciatura-2019.pdf#page=51"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
