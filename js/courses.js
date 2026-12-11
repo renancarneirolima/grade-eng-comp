@@ -828,6 +828,32 @@
       source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-lingua-portuguesa.pdf",
       sourceNote: "Licenciatura. A grade não exige TCC.",
     },
+    {
+      id: "letras-espanhol",
+      name: "Letras – Espanhol",
+      location: "Fortaleza",
+      courses: spanishLettersCourses,
+      optatives: spanishLettersOptatives,
+      hoursById: spanishLettersHoursById,
+      totalMinimum: 3228,
+      electiveMinimum: 320,
+      freeHours: 320,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: Object.fromEntries([
+        ...spanishLettersRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...spanishLettersElectives.filter(([, , , hours]) => hours?.[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...spanishLettersStages.map(id => [id, "Estágio (prática)"]),
+        ["LESP0001", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0006: ["Registre aqui 324 h de ações de extensão validadas pela UFC. Não conte as mesmas horas em Atividades Complementares.",
+          "https://letrasespanholnoturno.ufc.br/wp-content/uploads/2025/06/ppc-atualizado-2022.pdf#page=341", "Regulamento de extensão"],
+      },
+      storagePrefix: "ufcPlanner:letras-espanhol:2020.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=706582730&lc=pt_BR",
+      sourceNote: "Licenciatura noturna. Para a carga de optativas, vale o relatório atual do SIGAA (320 h).",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

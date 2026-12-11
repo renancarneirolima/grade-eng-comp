@@ -2214,3 +2214,35 @@ body[data-course-theme="letras-portugues"] {
       var(--banner-image) calc(100% + 30px) center / auto 107% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="letras-espanhol"] {
+  --ui-accent: #884735;
+  --ui-title: #542e29;
+  --ui-muted-accent: #745544;
+  --ui-soft: #f5e6da;
+  --ui-hover: #fcf5ed;
+  --ui-border: #e8d2c4;
+  --ui-outline: #b77c61;
+  --ui-glow: #f3e6db;
+  --ui-shadow: #4d302426;
+  --paper: #fbf6ef;
+  --line: #f0e5db;
+}
+[data-theme="letras-espanhol"] {
+  --course-accent: #f4d193;
+  --course-border: #c89472;
+  --banner-image: url("../assets/letras-espanhol.svg?v=1");
+  --banner-color: linear-gradient(108deg, #362526, #70372f 66%, #9b573c);
+}
+.planner-banner[data-theme="letras-espanhol"] .course-nav :is(a, button) {
+  background: #562e2b; border-color: #ba886f;
+}
+.planner-banner[data-theme="letras-espanhol"] .course-nav :is(a, button):hover { background: #763f33; }
+.planner-banner[data-theme="letras-espanhol"] .course-nav :is(a, button):focus-visible { outline-color: #f4d193; }
+.planner-banner[data-theme="letras-espanhol"] .course-nav span { background: #f4d193; color: #542e29; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="letras-espanhol"] {
+    background: linear-gradient(90deg, #362526fb 12%, #362526b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 24px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}
