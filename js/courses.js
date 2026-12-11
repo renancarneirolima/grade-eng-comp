@@ -1219,6 +1219,41 @@
       sourceNote: "São seis estágios e três etapas de TCC. Quando o PPC e o SIGAA divergem, a ficha da disciplina explica.",
       sourceNoteLink: ["Projeto pedagógico", "https://si3.ufc.br/sigaa/verProducao?idProducao=3794841&key=0523909c362c311db71678e238941630"],
     },
+    {
+      id: "publicidade-propaganda",
+      name: "Publicidade e Propaganda",
+      location: "Fortaleza",
+      courses: advertisingCourses,
+      optatives: advertisingOptatives,
+      hoursById: advertisingHoursById,
+      totalMinimum: 2700,
+      electiveMinimum: 542,
+      freeHours: 320,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["PUBL0002", "EXT0071"],
+      completionPaths: advertisingCompletionPaths,
+      practicalLabels: Object.fromEntries([
+        ...advertisingRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...advertisingElectives.filter(([, , , hours]) => hours?.[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ["ICA0198", "Prática de TCC"],
+        ["PUBL0002", "Atividades complementares"],
+        ["opt-ICA2114", "Estágio"],
+      ]),
+      guidance: {
+        EXT0071: ["Registre 270 h de ações validadas, incluídas as ACCS. As horas das optativas não substituem as ações da UCEE.",
+          "https://publicidade.ufc.br/wp-content/uploads/2024/07/ppc-07.24-1.pdf#page=258", "Manual de Extensão"],
+      },
+      electiveNotice: "Até 320 h podem ser livres. Consulte a oferta e as equivalências no SIGAA.",
+      electiveNotices: {
+        "opt-ICA2114": "O estágio é optativo (96 h). As mesmas horas não podem contar como optativa e como atividade complementar.",
+        "opt-ICA1309": "O PPC de Publicidade lista 64 h teóricas; confira a divisão da turma junto ao curso de Cinema e Audiovisual.",
+      },
+      storagePrefix: "ufcPlanner:publicidade-propaganda:2024.2:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657527&lc=pt_BR",
+      sourceNote: "O SIGAA soma 766 h como optativas, incluindo o projeto (64 h) e o TCC (160 h) de uma das duas modalidades. Restam 542 h de optativas, até 320 h livres.",
+      sourceNoteLink: ["Projeto pedagógico", "https://publicidade.ufc.br/wp-content/uploads/2024/07/ppc-07.24-1.pdf#page=33"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

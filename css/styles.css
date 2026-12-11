@@ -2662,3 +2662,35 @@ body[data-course-theme="musica"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="publicidade-propaganda"] {
+  --ui-accent: #2b6b5c;
+  --ui-title: #1c453b;
+  --ui-muted-accent: #52695b;
+  --ui-soft: #e6efe8;
+  --ui-hover: #f3f7f0;
+  --ui-border: #d6e3d8;
+  --ui-outline: #7da599;
+  --ui-glow: #eaf1e9;
+  --ui-shadow: #1c453b26;
+  --paper: #f7faf4;
+  --line: #e6eee3;
+}
+[data-theme="publicidade-propaganda"] {
+  --course-accent: #f2dfa1;
+  --course-border: #9aad91;
+  --banner-image: url("../assets/publicidade-propaganda.svg?v=1");
+  --banner-color: linear-gradient(108deg, #182e2c, #23453c 66%, #2c5448);
+}
+.planner-banner[data-theme="publicidade-propaganda"] .course-nav :is(a, button) {
+  background: #233e35; border-color: #a7b79a;
+}
+.planner-banner[data-theme="publicidade-propaganda"] .course-nav :is(a, button):hover { background: #375748; }
+.planner-banner[data-theme="publicidade-propaganda"] .course-nav :is(a, button):focus-visible { outline-color: #f2dfa1; }
+.planner-banner[data-theme="publicidade-propaganda"] .course-nav span { background: #f2dfa1; color: #233e35; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="publicidade-propaganda"] {
+    background: linear-gradient(90deg, #182e2cfb 12%, #182e2cba 62%, transparent 100%),
+      var(--banner-image) calc(100% + 28px) center / auto 98% no-repeat, var(--banner-color);
+  }
+}
