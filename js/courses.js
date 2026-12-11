@@ -854,6 +854,37 @@
       source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=706582730&lc=pt_BR",
       sourceNote: "Licenciatura noturna. Para a carga de optativas, vale o relatório atual do SIGAA (320 h).",
     },
+    {
+      id: "letras-ingles",
+      name: "Letras – Inglês",
+      location: "Fortaleza",
+      courses: englishLettersCourses,
+      optatives: englishLettersOptatives,
+      hoursById: englishLettersHoursById,
+      totalMinimum: 3208,
+      electiveMinimum: 576,
+      freeHours: 576,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      practicalLabels: Object.fromEntries([
+        ...englishLettersRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...englishLettersElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...englishLettersStages.map(id => [id, "Estágio (prática)"]),
+        ["LING0001", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0046: ["Registre aqui 112 h de ações de extensão validadas. As outras 208 h já integram disciplinas obrigatórias e não entram neste contador.",
+          "https://letrasinglesnoturno.ufc.br/wp-content/uploads/2024/09/manual-da-extensao-ppc-77-v.-19.09.2024.pdf#page=5", "Manual de extensão"],
+      },
+      electiveNotices: {
+        "opt-HL0090": "As 48 h de extensão fazem parte da carga desta optativa. Não são abatidas automaticamente das 112 h de ações.",
+      },
+      storagePrefix: "ufcPlanner:letras-ingles:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=756931030&lc=pt_BR",
+      sourceNote: "Licenciatura noturna. A grade não exige TCC.",
+      sourceNoteLink: ["Para ingressantes até 2023.2, veja o plano de transição.",
+        "https://letrasinglesnoturno.ufc.br/pt/plano-de-descontinuacao-gradativa-do-curriculo-antigo-2010-1a/"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

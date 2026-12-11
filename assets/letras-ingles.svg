@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" fill="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="42" x2="1600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#203041"/><stop offset=".66" stop-color="#2e5163"/><stop offset="1" stop-color="#447c87"/>
+    </linearGradient>
+    <pattern id="ruling" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 31.5h32M31.5 0v32" stroke="#a7d2da" opacity=".14"/>
+    </pattern>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1600v420H0z"/>
+  <path fill="url(#ruling)" d="M820 0h780v420H820z"/>
+  <path d="M832 351h768M889 76h711" stroke="#a7d2da" opacity=".29"/>
+  <g transform="translate(1011 38)">
+    <path d="M58 54h408l35 34v186H267l-53 43v-43H58z" fill="#244759" stroke="#a4c6d0" stroke-width="2" opacity=".82"/>
+    <path d="M42 37h408l35 34v186H251l-53 43v-43H42z" stroke="#bad8df" stroke-width="2" opacity=".59"/>
+    <path d="M159 106c-33 11-56 33-56 66 0 20 12 34 30 34 16 0 29-12 29-27 0-17-15-29-32-24 4-16 17-29 36-35zm80 0c-33 11-56 33-56 66 0 20 12 34 30 34 16 0 29-12 29-27 0-17-15-29-32-24 4-16 17-29 36-35z" fill="#c0dce3"/>
+    <path d="M274 165h14l10-16 12 30 13-45 12 56 13-48 12 32 8-9h54" stroke="#dfbc82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M272 200h113m-113 17h76M278 112h92" stroke="#a3c7d1" stroke-width="2" opacity=".72" stroke-linecap="round"/>
+    <path d="M103 226h140" stroke="#d9bb8c" stroke-width="2" opacity=".49"/>
+  </g>
+</svg>

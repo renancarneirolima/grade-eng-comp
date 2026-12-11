@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -43,6 +43,7 @@ const matrices = runInNewContext(source + `\n[
   ["História", historyCourses, historyOptatives, historyHoursById, 2880, 24, 1504],
   ["Letras – Português", portugueseLettersCourses, portugueseLettersOptatives, portugueseLettersHoursById, 2720, 68, 3616],
   ["Letras – Espanhol", spanishLettersCourses, spanishLettersOptatives, spanishLettersHoursById, 2908, 36, 1792],
+  ["Letras – Inglês", englishLettersCourses, englishLettersOptatives, englishLettersHoursById, 2632, 27, 1600],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -669,4 +670,20 @@ test("Letras Espanhol: seis estágios, extensão e TCC da licenciatura noturna",
   assert.equal(byId.EXT0006[3][2], 324);
   assert.equal(rows.filter(row => row[2] !== "continuous").reduce((n,row) => n+row[3][2],0), 0);
   assert.equal(rows.reduce((n,row) => n+row[3].reduce((a,b) => a+b,0),320), 3228);
+});
+
+test("Letras Inglês: 400 h de estágio, 208 de extensão interna e grade sem TCC", () => {
+  const [rows, opts, stages] = runInNewContext(source + "\n[englishLettersRequired, englishLettersElectives, englishLettersStages]");
+  const byId = Object.fromEntries(rows.map(row => [row[0], row]));
+  assert.deepEqual(Array.from(stages,id=>[byId[id][2],byId[id][3][1]]), [[5,100],[6,100],[7,100],[8,100]]);
+  assert.deepEqual(Array.from(byId.HL0074[4]), ["HL0070"]);
+  assert.deepEqual(Array.from(byId.HL0078[4]), ["HL0075"]);
+  assert.deepEqual(Array.from(byId.HL0004[4]), ["HL0817"]);
+  assert.equal(byId.EXT0046[3][2], 112);
+  assert.equal(byId.LING0001[3][1], 200);
+  assert.equal(rows.filter(row=>row[2]!=="continuous").reduce((n,row)=>n+row[3][2],0), 208);
+  assert.equal(opts.find(row=>row[0]==="HL0081")[2], 32);
+  assert.equal(opts.find(row=>row[0]==="HL0090")[3][2], 48);
+  assert.equal(rows.filter(row=>/Conclusão de Curso/i.test(row[1])).length,0);
+  assert.equal(rows.reduce((n,row)=>n+row[3].reduce((a,b)=>a+b,0),576),3208);
 });
