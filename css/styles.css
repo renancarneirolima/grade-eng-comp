@@ -2726,3 +2726,35 @@ body[data-course-theme="teatro"] {
       var(--banner-image) calc(100% + 16px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="filosofia-bacharelado"] {
+  --ui-accent: #465769;
+  --ui-title: #334253;
+  --ui-muted-accent: #53616d;
+  --ui-soft: #e9edf0;
+  --ui-hover: #f6f6f4;
+  --ui-border: #d9dfe2;
+  --ui-outline: #859bad;
+  --ui-glow: #eff1f3;
+  --ui-shadow: #33425326;
+  --paper: #faf9f5;
+  --line: #ecebe6;
+}
+[data-theme="filosofia-bacharelado"] {
+  --course-accent: #e8d6a4;
+  --course-border: #a7a48e;
+  --banner-image: url("../assets/filosofia-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(108deg, #202a32, #2c3843 66%, #394653);
+}
+.planner-banner[data-theme="filosofia-bacharelado"] .course-nav :is(a, button) {
+  background: #303e49; border-color: #9f9d8a;
+}
+.planner-banner[data-theme="filosofia-bacharelado"] .course-nav :is(a, button):hover { background: #425560; }
+.planner-banner[data-theme="filosofia-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #e8d6a4; }
+.planner-banner[data-theme="filosofia-bacharelado"] .course-nav span { background: #e8d6a4; color: #303e49; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="filosofia-bacharelado"] {
+    background: linear-gradient(90deg, #202a32fb 12%, #202a32ba 62%, transparent 100%),
+      var(--banner-image) calc(100% + 21px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

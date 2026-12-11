@@ -1294,6 +1294,34 @@
       sourceNote: "Escolha uma linha de ênfase: Atuação em Montagem, Direção ou Autorias Coletivas da Cena. São duas etapas da mesma linha.",
       sourceNoteLink: ["Projeto pedagógico", "https://teatrolicenciatura.ufc.br/wp-content/uploads/2023/08/ppc-curso-teatro-licenciatura-2019.pdf#page=51"],
     },
+    {
+      id: "filosofia-bacharelado",
+      name: "Filosofia (Bacharelado)",
+      location: "Fortaleza",
+      courses: philosophyBscCourses,
+      optatives: philosophyBscOptatives,
+      hoursById: philosophyBscHoursById,
+      totalMinimum: 2800,
+      electiveMinimum: 1088,
+      freeHours: 320,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["FILS0002", "EXT0035"],
+      practicalLabels: {
+        FILS0002: "Atividades complementares",
+        FC0872: "Prática de TCC",
+        FC0874: "Prática de TCC",
+      },
+      guidance: {
+        EXT0035: ["Registre 64 h em projetos de extensão validados. As quatro práticas obrigatórias já incluem 256 h de extensão.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=215", "Regras de extensão"],
+      },
+      electiveNotice: "Até 320 h podem ser livres. Confira a oferta e os requisitos de matrícula no SIGAA.",
+      storagePrefix: "ufcPlanner:filosofia-bacharelado:2024.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657463&lc=pt_BR",
+      sourceNote: "Não há estágio obrigatório. O Projeto Monográfico fica no 7º semestre e a Monografia no 8º, conforme a matriz do SIGAA.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=206"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

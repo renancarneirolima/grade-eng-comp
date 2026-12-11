@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 430" fill="none">
+  <defs>
+    <linearGradient id="desk"><stop stop-color="#202a32"/><stop offset="1" stop-color="#394653"/></linearGradient>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#abac97" stroke-opacity=".25"/></pattern>
+  </defs>
+  <path fill="url(#desk)" d="M0 0h1260v430H0z"/>
+  <path fill="url(#hatch)" d="M696 62h516v320H696z"/>
+  <g transform="translate(935 229) rotate(-9)">
+    <path d="M-211-99q91-25 191 23 113-49 209-16v199q-89-24-212 28-96-43-189-27z" fill="#18202a" opacity=".8" transform="translate(9 11)"/>
+    <path d="M-211-99q91-25 191 23 113-49 209-16v199q-89-24-212 28-96-43-189-27z" fill="#926944" stroke="#1b2731" stroke-width="3"/>
+    <path d="M-203-109q78-23 183 23 113-48 199-23v200q-93-19-200 30-103-43-182-21z" fill="#d8bb87" stroke="#554534" stroke-width="2"/>
+    <path d="M-203-109q92-18 183 23v194q-108-42-183-20z" fill="#ede0af"/>
+    <path d="M-20-86q103-47 199-23V80q-94-20-199 28z" fill="#f5e7be"/>
+    <path d="M-20-86v194m-171-168q66-14 150 21m-150 7q69-13 150 19m-150 7q70-10 150 20m-150 7q66-10 150 21m-150 5q67-10 150 22" stroke="#887451" stroke-opacity=".6" stroke-width="1.7"/>
+    <path d="M25-66q52-21 127-17M25-40q55-21 127-17M25-14q55-21 127-17M25 12q54-21 127-17M25 38q53-21 127-17" stroke="#887451" stroke-opacity=".52" stroke-width="1.7"/>
+    <path d="M79-22c-22 25-51 38-75 42 0-26 22-76 79-100 22-9 50-10 63-5-8 18-34 40-67 63z" fill="#3e545e" stroke="#263542" stroke-width="2"/>
+    <path d="M-4 31Q29-15 117-72M22 0l-3-20m24 2-1-24m24 6 20 6" stroke="#eddeb1" stroke-opacity=".78" stroke-width="2" stroke-linecap="round"/>
+    <path d="M26 66q49-39 93-20-23 22-62 13" stroke="#985d44" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
