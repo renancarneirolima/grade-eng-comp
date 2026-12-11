@@ -2598,3 +2598,35 @@ body[data-course-theme="gastronomia"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="jornalismo"] {
+  --ui-accent: #774960;
+  --ui-title: #523247;
+  --ui-muted-accent: #745365;
+  --ui-soft: #f3e7eb;
+  --ui-hover: #faf4f6;
+  --ui-border: #e9d9e1;
+  --ui-outline: #b98da5;
+  --ui-glow: #f5e7ef;
+  --ui-shadow: #52324726;
+  --paper: #fbF6f8;
+  --line: #f0e5e9;
+}
+[data-theme="jornalismo"] {
+  --course-accent: #f3cab8;
+  --course-border: #c398a2;
+  --banner-image: url("../assets/jornalismo.svg?v=1");
+  --banner-color: linear-gradient(108deg, #33293a, #52384e 66%, #735067);
+}
+.planner-banner[data-theme="jornalismo"] .course-nav :is(a, button) {
+  background: #4a3348; border-color: #c7a6b8;
+}
+.planner-banner[data-theme="jornalismo"] .course-nav :is(a, button):hover { background: #624459; }
+.planner-banner[data-theme="jornalismo"] .course-nav :is(a, button):focus-visible { outline-color: #f3cab8; }
+.planner-banner[data-theme="jornalismo"] .course-nav span { background: #f3cab8; color: #523247; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="jornalismo"] {
+    background: linear-gradient(90deg, #33293afb 12%, #33293ab8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}

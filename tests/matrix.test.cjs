@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -52,6 +52,7 @@ const matrices = runInNewContext(source + `\n[
   ["Dança (Bacharelado)", danceBscCourses, danceBscOptatives, danceBscHoursById, 2112, 104, 6048],
   ["Design de Moda", fashionCourses, fashionOptatives, fashionHoursById, 2416, 65, 3952],
   ["Gastronomia", gastronomyCourses, gastronomyOptatives, gastronomyHoursById, 2640, 66, 3936],
+  ["Jornalismo", journalismCourses, journalismOptatives, journalismHoursById, 3008, 74, 4672],
   ["Cinema e Audiovisual", cinemaCourses, cinemaOptatives, cinemaHoursById, 1888, 103, 6112],
   ["Letras – Libras (Licenciatura)", librasCourses, librasOptatives, librasHoursById, 2600, 27, 1184],
 ]`);
@@ -882,4 +883,21 @@ test("Gastronomia: extensão separada, estágio obrigatório e sequência de coz
   assert.deepEqual(Array.from(elective.find(row => row[2] === "ICA3375")[3]), ["ICA3359"]);
   assert.equal(hours["opt-AJ0039"], undefined);
   assert.equal(required.reduce((sum, row) => sum + row[5], 448), 3088);
+});
+
+test("Jornalismo: duas trilhas de TCC, dois estágios e extensão separada", () => {
+  const [courses, electives, hours, paths] = runInNewContext(source + "\n[journalismCourses, journalismOptatives, journalismHoursById, journalismCompletionPaths]");
+  const rows = new Map(courses.map(row => [row[0], row]));
+  const ids = new Set(paths.flatMap(path => path.ids));
+  assert.equal(ids.size, 6);
+  assert.equal(courses.filter(row => !ids.has(row[0])).reduce((sum, row) => sum + row[5], 0), 2264);
+  for (const { ids } of paths) {
+    assert.deepEqual(Array.from(ids, id => rows.get(id)[5]), [64, 128, 180]);
+    assert.deepEqual(Array.from(ids, id => rows.get(id)[6][0]), ["HDJ2111", ids[0], ids[1]]);
+  }
+  assert.deepEqual(Array.from(rows.get("HDJ1432")[6]), ["HDJ1424"]);
+  assert.deepEqual(Array.from(hours.HDJ1424), [0, 100, 0, 0]);
+  assert.deepEqual(Array.from(hours.EXT0078), [0, 0, 320, 0]);
+  assert.equal(electives.some(row => row[2] === "ICA1413"), false);
+  assert.deepEqual(Array.from(electives.find(row => row[2] === "ICA1470")[3]), ["HDJ1426"]);
 });

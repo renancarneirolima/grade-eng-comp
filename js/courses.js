@@ -1149,6 +1149,37 @@
       sourceNote: "As 656 h que o SIGAA lista como optativas incluem 208 h de ações de extensão. Restam 448 h de optativas (até 128 h livres).",
       sourceNoteLink: ["Projeto pedagógico", "https://si3.ufc.br/sigaa/verProducao?idProducao=2316872&key=5e50b4f08854176d81aab0ea1a1719d5#page=41"],
     },
+    {
+      id: "jornalismo",
+      name: "Jornalismo",
+      location: "Fortaleza",
+      courses: journalismCourses,
+      optatives: journalismOptatives,
+      hoursById: journalismHoursById,
+      totalMinimum: 3148,
+      electiveMinimum: 512,
+      freeHours: 256,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["JOR0002", "EXT0078"],
+      completionPaths: journalismCompletionPaths,
+      practicalLabels: Object.fromEntries([
+        ...journalismRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...journalismElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ["JOR0002", "Atividades complementares"],
+        ["HDJ1424", "Estágio"], ["HDJ1432", "Estágio"],
+        ...["ICA3453", "ICA3454", "ICA3456", "ICA3457"].map(id => [id, "Prática de TCC"]),
+      ]),
+      guidance: {
+        EXT0078: ["Registre as ações validadas. Em regra, pelo menos 110 das 320 h devem ser de ações coordenadas por docentes de Jornalismo.",
+          "https://jornalismo.ufc.br/_files/ugd/820f15_8069d6eb5e0545a6be5c8e2e4497866b.pdf#page=84", "Regras de extensão"],
+      },
+      electiveNotice: "Até 256 h podem ser de outros cursos. Consulte no SIGAA quais optativas têm turma.",
+      storagePrefix: "ufcPlanner:jornalismo:2026.1:",
+      source: "https://jornalismo.ufc.br/matriz-2026",
+      sourceNote: "O TCC tem duas trilhas. Conta apenas uma delas: Projeto (64 h), TCC I (128 h) e TCC II (180 h).",
+      sourceNoteLink: ["Projeto pedagógico", "https://jornalismo.ufc.br/_files/ugd/820f15_8069d6eb5e0545a6be5c8e2e4497866b.pdf#page=60"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
