@@ -2342,3 +2342,35 @@ body[data-course-theme="letras-portugues-espanhol"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="letras-portugues-frances"] {
+  --ui-accent: #416761;
+  --ui-title: #234645;
+  --ui-muted-accent: #456461;
+  --ui-soft: #e4eee7;
+  --ui-hover: #f2f8f3;
+  --ui-border: #cedfd6;
+  --ui-outline: #799a8e;
+  --ui-glow: #e1eee9;
+  --ui-shadow: #244d4926;
+  --paper: #f3f8f4;
+  --line: #e2ede6;
+}
+[data-theme="letras-portugues-frances"] {
+  --course-accent: #f0d1a1;
+  --course-border: #a3bdab;
+  --banner-image: url("../assets/letras-portugues-frances.svg?v=1");
+  --banner-color: linear-gradient(108deg, #192e30, #315654 66%, #4f7164);
+}
+.planner-banner[data-theme="letras-portugues-frances"] .course-nav :is(a, button) {
+  background: #294846; border-color: #8ba999;
+}
+.planner-banner[data-theme="letras-portugues-frances"] .course-nav :is(a, button):hover { background: #3b625a; }
+.planner-banner[data-theme="letras-portugues-frances"] .course-nav :is(a, button):focus-visible { outline-color: #f0d1a1; }
+.planner-banner[data-theme="letras-portugues-frances"] .course-nav span { background: #f0d1a1; color: #234645; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="letras-portugues-frances"] {
+    background: linear-gradient(90deg, #192e30fb 12%, #192e30b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}

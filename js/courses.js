@@ -941,6 +941,33 @@
       source: "https://letrasespanholnoturno.ufc.br/wp-content/uploads/2026/09/matriz-curricular-2024.2-clpe.pdf",
       sourceNote: "Licenciatura diurna. A grade não exige TCC.",
     },
+    {
+      id: "letras-portugues-frances",
+      name: "Letras – Português e Francês",
+      location: "Fortaleza",
+      courses: frenchPortugueseCourses,
+      optatives: frenchPortugueseOptatives,
+      hoursById: frenchPortugueseHoursById,
+      totalMinimum: 3847,
+      electiveMinimum: 448,
+      freeHours: 128,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: Object.fromEntries([
+        ...frenchPortugueseRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...frenchPortugueseElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...frenchPortugueseStages.map(id => [id, "Estágio (prática)"]),
+        ["LFR0002", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0039: ["Registre 195 h de ações de extensão validadas. As 190 h já integradas às disciplinas obrigatórias não entram neste contador.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/ppc-letras-portuguEs-francEs-2022.pdf#page=214", "Manual de extensão"],
+      },
+      electiveNotices: frenchPortugueseNotices,
+      storagePrefix: "ufcPlanner:letras-portugues-frances:2024.1:",
+      source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-frances.pdf",
+      sourceNote: "Licenciatura diurna. A grade não exige TCC.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
