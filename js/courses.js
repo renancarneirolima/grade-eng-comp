@@ -912,6 +912,35 @@
       source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-alemao.pdf",
       sourceNote: "Licenciatura diurna. A grade não exige TCC.",
     },
+    {
+      id: "letras-portugues-espanhol",
+      name: "Letras – Português e Espanhol",
+      location: "Fortaleza",
+      courses: spanishPortugueseCourses,
+      optatives: spanishPortugueseOptatives,
+      hoursById: spanishPortugueseHoursById,
+      totalMinimum: 3969,
+      electiveMinimum: 448,
+      freeHours: 128,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: Object.fromEntries([
+        ...spanishPortugueseRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...spanishPortugueseElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...spanishPortugueseStages.map(id => [id, "Estágio (prática)"]),
+        ["LES0002", "Atividades complementares"],
+      ]),
+      guidance: {
+        HB0009: ["O PPC exige Língua Portuguesa: Frase. O relatório do SIGAA traz um código diferente no requisito; a grade usa a disciplina Frase do 3º semestre. Confirme a equivalência no SIGAA antes da matrícula.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/1-ppc-letras-portugues-e-espanhol.pdf#page=53", "Quadro de pré-requisitos"],
+        EXT0073: ["Registre 285 h de ações de extensão validadas. As 112 h já integradas às disciplinas obrigatórias não entram neste contador.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/1-ppc-letras-portugues-e-espanhol.pdf#page=219", "Manual de extensão"],
+      },
+      electiveNotices: spanishPortugueseNotices,
+      storagePrefix: "ufcPlanner:letras-portugues-espanhol:2024.2:",
+      source: "https://letrasespanholnoturno.ufc.br/wp-content/uploads/2026/09/matriz-curricular-2024.2-clpe.pdf",
+      sourceNote: "Licenciatura diurna. A grade não exige TCC.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

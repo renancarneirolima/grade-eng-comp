@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 288">
+  <defs>
+    <linearGradient id="dark"><stop stop-color="#262136"/><stop offset=".56" stop-color="#443451"/><stop offset="1" stop-color="#74516c"/></linearGradient>
+    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#e4b5a3" opacity=".24"/></pattern>
+  </defs>
+  <path fill="url(#dark)" d="M0 0h1200v288H0z"/>
+  <path fill="url(#paper)" d="M570 0h630v288H570z"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M749 183c112 0 95-119 218-119 61 0 80 55 134 55 45 0 75-35 109-35" stroke="#eac7ac" stroke-width="20"/>
+    <path d="M754 126c93 0 107 111 203 111 76 0 87-63 147-63 55 0 70 35 103 35" stroke="#ce8d8a" stroke-width="20"/>
+    <path d="M803 96c57-17 63-65 122-65m87 228c62-14 60-52 108-52" stroke="#ebc5ae" opacity=".34" stroke-width="2"/>
+    <path d="M739 211h66M1125 54h41" stroke="#f0ceb4" opacity=".52" stroke-width="2"/>
+  </g>
+  <path fill="#f3d6bd" d="m963 43 13 21-13 21-13-21zm-5 173 13 21-13 21-13-21z"/>
+  <path fill="#edb2a4" d="m1147 131 5 8-5 8-5-8zm-294 70 5 8-5 8-5-8z"/>
+</svg>
