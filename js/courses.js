@@ -1065,6 +1065,31 @@
       sourceNote: "Bacharelado presencial. As 64 h de TCC I já estão nas disciplinas obrigatórias; TCC II soma outras 192 h.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3325529&key=bd3e61b4959d51389e1033840de46bcb#page=55"],
     },
+    {
+      id: "danca-bacharelado",
+      name: "Dança (Bacharelado)",
+      location: "Fortaleza",
+      courses: danceBscCourses,
+      optatives: danceBscOptatives,
+      hoursById: danceBscHoursById,
+      totalMinimum: 2880,
+      electiveMinimum: 768,
+      freeHours: 224,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["DAN0002", "EXT0068"],
+      practicalLabels: { DAN0002: "Atividades complementares", "opt-ICA3425": "Estágio", "opt-ICA3426": "Estágio" },
+      electiveNotice: "Consulte a oferta e os pré-requisitos das optativas no SIGAA antes da matrícula.",
+      electiveNotices: {
+        "opt-ICA3232": "O SIGAA registra 32 h nesta matriz; o projeto pedagógico lista 64 h. Confira a oferta antes da matrícula.",
+        "opt-ICA3425": "Estágio não obrigatório, com orientação e formalização conforme o manual do curso.",
+        "opt-ICA3426": "Estágio não obrigatório, com orientação e formalização conforme o manual do curso.",
+      },
+      storagePrefix: "ufcPlanner:danca-bacharelado:2024.2:",
+      source: "https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657520&lc=pt_BR",
+      sourceNote: "O estágio é optativo. São 192 h de extensão em ações e 96 h em dois laboratórios da grade.",
+      sourceNoteLink: ["Projeto pedagógico", "https://si3.ufc.br/sigaa/verProducao?idProducao=3168916&key=89ccf60d4d114bd773f5cf2bef995466"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

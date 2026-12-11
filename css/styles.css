@@ -2502,3 +2502,35 @@ body[data-course-theme="cinema-audiovisual"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="danca-bacharelado"] {
+  --ui-accent: #864a73;
+  --ui-title: #51304c;
+  --ui-muted-accent: #74536e;
+  --ui-soft: #f2e5ee;
+  --ui-hover: #fbf5f9;
+  --ui-border: #e9d5e3;
+  --ui-outline: #b0799e;
+  --ui-glow: #f0e2eb;
+  --ui-shadow: #51304c26;
+  --paper: #fcf7fa;
+  --line: #ede0e9;
+}
+[data-theme="danca-bacharelado"] {
+  --course-accent: #ffc5ae;
+  --course-border: #d89fba;
+  --banner-image: url("../assets/danca-bacharelado.svg?v=1");
+  --banner-color: linear-gradient(108deg, #29243a, #41334d 66%, #553c59);
+}
+.planner-banner[data-theme="danca-bacharelado"] .course-nav :is(a, button) {
+  background: #513752; border-color: #c28aa9;
+}
+.planner-banner[data-theme="danca-bacharelado"] .course-nav :is(a, button):hover { background: #674460; }
+.planner-banner[data-theme="danca-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #ffc5ae; }
+.planner-banner[data-theme="danca-bacharelado"] .course-nav span { background: #ffc5ae; color: #51304c; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="danca-bacharelado"] {
+    background: linear-gradient(90deg, #29243afb 12%, #29243ab8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}
