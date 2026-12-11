@@ -2630,3 +2630,35 @@ body[data-course-theme="jornalismo"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="musica"] {
+  --ui-accent: #554b83;
+  --ui-title: #39335e;
+  --ui-muted-accent: #625981;
+  --ui-soft: #ede9f5;
+  --ui-hover: #f6f4fb;
+  --ui-border: #e1dbee;
+  --ui-outline: #a299c4;
+  --ui-glow: #efebf7;
+  --ui-shadow: #39335e26;
+  --paper: #f9f7fc;
+  --line: #ece7f4;
+}
+[data-theme="musica"] {
+  --course-accent: #f2d99e;
+  --course-border: #b4a28d;
+  --banner-image: url("../assets/musica.svg?v=1");
+  --banner-color: linear-gradient(108deg, #242449, #383660 66%, #504d7a);
+}
+.planner-banner[data-theme="musica"] .course-nav :is(a, button) {
+  background: #39355d; border-color: #beb1c3;
+}
+.planner-banner[data-theme="musica"] .course-nav :is(a, button):hover { background: #504874; }
+.planner-banner[data-theme="musica"] .course-nav :is(a, button):focus-visible { outline-color: #f2d99e; }
+.planner-banner[data-theme="musica"] .course-nav span { background: #f2d99e; color: #39335e; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="musica"] {
+    background: linear-gradient(90deg, #242449fb 12%, #242449b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}
