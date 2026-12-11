@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -49,6 +49,7 @@ const matrices = runInNewContext(source + `\n[
   ["Letras – Português e Francês", frenchPortugueseCourses, frenchPortugueseOptatives, frenchPortugueseHoursById, 3399, 101, 5280],
   ["Letras – Português e Inglês", englishPortugueseCourses, englishPortugueseOptatives, englishPortugueseHoursById, 3486, 98, 5408],
   ["Letras – Português e Italiano", italianPortugueseCourses, italianPortugueseOptatives, italianPortugueseHoursById, 3412, 84, 4512],
+  ["Letras – Libras (Licenciatura)", librasCourses, librasOptatives, librasHoursById, 2600, 27, 1184],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -62,6 +63,10 @@ for (const [name, required, elective, breakdown, requiredHours, electiveCount, e
     ]) {
       if (name === "História" && ["opt-HI0139","opt-HI0144"].includes(id)) {
         assert.equal(total, 64, id);
+        assert.equal(breakdown[id], undefined, id);
+        continue;
+      }
+      if (name === "Letras – Libras (Licenciatura)" && id.startsWith("opt-") && !["opt-HLL0045", "opt-PRG0005"].includes(id)) {
         assert.equal(breakdown[id], undefined, id);
         continue;
       }
@@ -788,4 +793,18 @@ test("Letras Português e Italiano: seis estágios, extensão sem duplicar e nen
   assert.equal(rows.filter(row=>row[2]!=="continuous").reduce((n,row)=>n+row[3][2],0),210);
   assert.equal(rows.reduce((n,row)=>n+row[3].reduce((a,b)=>a+b,0),448),3860);
   assert.equal(rows.filter(row=>/Conclusão de Curso/i.test(row[1])).length,0);
+});
+
+test("Letras Libras: práticas curriculares, seis estágios e 200 h complementares", () => {
+  const [rows, opts, stages] = runInNewContext(source + "\n[librasRequired, librasElectives, librasStages]");
+  const byId = Object.fromEntries(rows.map(row => [row[0], row]));
+  assert.deepEqual(Array.from(stages, id => [byId[id][2], byId[id][3][1]]), [[6,64],[7,64],[8,64],[8,64],[9,96],[9,96]]);
+  assert.deepEqual(Array.from(byId.HLL0042[4]), ["HLL0040"]);
+  assert.deepEqual(Array.from(byId.HLL0043[4]), ["HLL0041"]);
+  assert.deepEqual(Array.from(byId.HLL0035[4]), ["HLL0027","HLL0021"]);
+  assert.equal(rows.filter(r=>r[2]!=="continuous" && !stages.includes(r[0])).reduce((n,r)=>n+r[3][1],0),400);
+  assert.deepEqual(Array.from(rows.filter(r=>r[2]==="continuous"),r=>r[0]),["LLB0001"]);
+  assert.equal(rows.reduce((n,r)=>n+r[3].reduce((x,y)=>x+y,0),288),2888);
+  assert.equal(rows.filter(r=>/Conclusão de Curso/i.test(r[1])||r[3][2]>0).length,0);
+  assert.equal(opts.filter(r=>!r[3]).length,25);
 });

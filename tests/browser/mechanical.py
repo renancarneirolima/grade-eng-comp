@@ -9,7 +9,7 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE + "/")
-        expect(page.locator("#explore-cards .course-choice")).to_have_count(42)
+        expect(page.locator("#explore-cards .course-choice")).to_have_count(43)
         page.locator('#explore-cards [data-theme=mecanica]').click()
         expect(page.locator("#course-prompt")).to_be_visible()
         expect(page.locator("#course-prompt-title")).to_have_text("Seu curso é Engenharia Mecânica?")
@@ -71,7 +71,7 @@ with sync_playwright() as p:
         expect(page.locator('[data-course-id=opt-monitoracao] .tag')).to_have_text("requisitos a conferir")
         page.get_by_role("link", name="Todos os cursos").click()
         expect(page.locator("#current-card .course-choice")).to_have_attribute("data-theme", "mecanica")
-        expect(page.locator("#explore-cards .course-choice")).to_have_count(41)
+        expect(page.locator("#explore-cards .course-choice")).to_have_count(42)
         page.goto(BASE + "/?curso=computacao")
         expect(page.locator("#hours")).to_have_text("0 h")
         page.goto(BASE + "/?curso=mecanica")

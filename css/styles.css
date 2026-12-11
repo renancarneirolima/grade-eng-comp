@@ -2438,3 +2438,35 @@ body[data-course-theme="letras-portugues-italiano"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="letras-libras-licenciatura"] {
+  --ui-accent: #3c6870;
+  --ui-title: #193d48;
+  --ui-muted-accent: #48676a;
+  --ui-soft: #e2eeea;
+  --ui-hover: #f2f8f5;
+  --ui-border: #d1e5de;
+  --ui-outline: #779f99;
+  --ui-glow: #e0eeea;
+  --ui-shadow: #1d414326;
+  --paper: #f2f8f4;
+  --line: #e1ede6;
+}
+[data-theme="letras-libras-licenciatura"] {
+  --course-accent: #f3d9a9;
+  --course-border: #90b9b1;
+  --banner-image: url("../assets/letras-libras-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(108deg, #142b39, #1b3e4d 66%, #285668);
+}
+.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav :is(a, button) {
+  background: #244a54; border-color: #85afa8;
+}
+.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav :is(a, button):hover { background: #2f5e65; }
+.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f3d9a9; }
+.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav span { background: #f3d9a9; color: #193d48; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="letras-libras-licenciatura"] {
+    background: linear-gradient(90deg, #142b39fb 12%, #142b39b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}

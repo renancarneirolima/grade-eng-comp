@@ -1022,6 +1022,29 @@
       source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-italiano.pdf",
       sourceNote: "Licenciatura diurna. A grade não exige TCC.",
     },
+    {
+      id: "letras-libras-licenciatura",
+      name: "Letras – Libras (Licenciatura)",
+      location: "Fortaleza",
+      courses: librasCourses,
+      optatives: librasOptatives,
+      hoursById: librasHoursById,
+      totalMinimum: 2888,
+      electiveMinimum: 288,
+      freeHours: 128,
+      initialSemesters: 9,
+      officialMaximumSemesters: 14,
+      practicalLabels: Object.fromEntries([
+        ...librasRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática Curricular"]),
+        ...librasStages.map(id => [id, "Estágio"]),
+        ["LLB0001", "Atividades complementares"],
+      ]),
+      electiveNotice: "O relatório público não detalha os pré-requisitos das optativas. Confira no SIGAA antes da matrícula.",
+      storagePrefix: "ufcPlanner:letras-libras-licenciatura:2013.2:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=1371493&lc=pt_BR",
+      sourceNote: "Licenciatura presencial. Esta estrutura não exige TCC nem tem uma unidade de extensão separada.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=497717&key=cf0671f834a8a9085e1406a4b1a76362#page=64"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
