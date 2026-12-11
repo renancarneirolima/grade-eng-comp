@@ -995,6 +995,33 @@
       source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-ingles.pdf",
       sourceNote: "Licenciatura diurna. A grade não exige TCC.",
     },
+    {
+      id: "letras-portugues-italiano",
+      name: "Letras – Português e Italiano",
+      location: "Fortaleza",
+      courses: italianPortugueseCourses,
+      optatives: italianPortugueseOptatives,
+      hoursById: italianPortugueseHoursById,
+      totalMinimum: 3860,
+      electiveMinimum: 448,
+      freeHours: 128,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      practicalLabels: Object.fromEntries([
+        ...italianPortugueseRequired.filter(([, , , hours]) => hours[1] > 0).map(([id]) => [id, "Prática"]),
+        ...italianPortugueseElectives.filter(([, , , hours]) => hours[1] > 0).map(([id]) => ["opt-" + id, "Prática"]),
+        ...italianPortugueseStages.map(id => [id, "Estágio (prática)"]),
+        ["LIT0002", "Atividades complementares"],
+      ]),
+      guidance: {
+        EXT0075: ["Registre 176 h de ações de extensão validadas. As 210 h já integradas às disciplinas obrigatórias não entram neste contador.",
+          "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/ppc-letras-portugues-e-italiano.pdf#page=192", "Manual de extensão"],
+      },
+      electiveNotices: italianPortugueseNotices,
+      storagePrefix: "ufcPlanner:letras-portugues-italiano:2024.2:",
+      source: "https://letrasdiurno.ufc.br/wp-content/uploads/2024/10/estrutura-curricular-portugues-e-italiano.pdf",
+      sourceNote: "Licenciatura diurna. A grade não exige TCC.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
