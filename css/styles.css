@@ -2118,3 +2118,35 @@ body[data-course-theme="sociais-bacharelado"] {
       var(--banner-image) calc(100% + 31px) center / auto 105% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="sociais-licenciatura"] {
+  --ui-accent: #356052;
+  --ui-title: #24433b;
+  --ui-muted-accent: #4b665b;
+  --ui-soft: #deeee3;
+  --ui-hover: #f4faf5;
+  --ui-border: #cadfd2;
+  --ui-outline: #739b86;
+  --ui-glow: #e3f1e7;
+  --ui-shadow: #1b3d3226;
+  --paper: #f4f8f4;
+  --line: #e1ebe5;
+}
+[data-theme="sociais-licenciatura"] {
+  --course-accent: #efe2b4;
+  --course-border: #8aab98;
+  --banner-image: url("../assets/sociais-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(108deg, #1a2f2e, #28473c 68%, #467361);
+}
+.planner-banner[data-theme="sociais-licenciatura"] .course-nav :is(a, button) {
+  background: #27463d; border-color: #83a793;
+}
+.planner-banner[data-theme="sociais-licenciatura"] .course-nav :is(a, button):hover { background: #3c6254; }
+.planner-banner[data-theme="sociais-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #efe2b4; }
+.planner-banner[data-theme="sociais-licenciatura"] .course-nav span { background: #efe2b4; color: #24433b; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="sociais-licenciatura"] {
+    background: linear-gradient(90deg, #1a2f2efc 12%, #1a2f2ebc 62%, transparent 98%),
+      var(--banner-image) calc(100% + 35px) center / auto 105% no-repeat, var(--banner-color);
+  }
+}

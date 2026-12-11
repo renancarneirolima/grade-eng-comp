@@ -735,6 +735,43 @@
       },
       electiveNotice: "Catálogo do PPC. Confirme no SIGAA o nome, a oferta e os requisitos de matrícula das optativas.",
     },
+    {
+      id: "sociais-licenciatura",
+      name: "Ciências Sociais (Licenciatura)",
+      location: "Fortaleza",
+      courses: socialSciencesLicCourses,
+      optatives: socialSciencesLicOptatives,
+      hoursById: socialSciencesLicHoursById,
+      electiveGroups: socialSciencesLicElectiveGroups,
+      electiveGroupOverflow: true,
+      totalMinimum: 3200,
+      electiveMinimum: 448,
+      freeHours: 128,
+      initialSemesters: 9,
+      officialMaximumSemesters: 14,
+      practicalLabels: {
+        CSS0001: "Atividades complementares",
+        HD1017: "Estágio (prática)", HD1018: "Estágio (prática)", HD1019: "Estágio (prática)",
+        HD1020: "Prática", "opt-HD1051": "Prática",
+      },
+      guidance: {
+        ...Object.fromEntries(Object.entries(socialSciencesLicPcc).map(([id, hours]) => [
+          id, [`${hours} h de Prática como Componente Curricular (PCC) já incluídas na carga total.`,
+            "https://si3.ufc.br/sigaa/verProducao?idProducao=2971977&key=92dcd5edebb236c1c7ad4a897cf93a17#page=53", "PPC da UFC"],
+        ])),
+        EXT0015: ["Registre as 320 h de ações de extensão validadas. Não registre as mesmas horas em Atividades Complementares.",
+          "https://si3.ufc.br/sigaa/verProducao?idProducao=2971977&key=92dcd5edebb236c1c7ad4a897cf93a17#page=219", "Regulamento de extensão"],
+        HD1020: ["A matrícula também exige o formulário de orientação.",
+          "https://si3.ufc.br/sigaa/verProducao?idProducao=2971977&key=92dcd5edebb236c1c7ad4a897cf93a17#page=224",
+          "Regulamento do TCC"],
+        "opt-HD1065": ["O PPC cita a mesma disciplina antiga como equivalente a esta optativa e a Antropologia IV. Se usar equivalência, confirme o aproveitamento e não duplique as horas.",
+          "https://si3.ufc.br/sigaa/verProducao?idProducao=2971977&key=92dcd5edebb236c1c7ad4a897cf93a17#page=43", "PPC da UFC"],
+      },
+      storagePrefix: "ufcPlanner:sociais-licenciatura:2024.1:",
+      source: "https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=753434240&lc=pt_BR",
+      sourceNote: "Licenciatura vespertino/noturno.",
+      electiveNotice: "São 128 h em Componentes Específicos. O PPC recomenda 192 h nas áreas do curso. Até 128 h podem ser de optativas livres.",
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
