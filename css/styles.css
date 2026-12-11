@@ -2758,3 +2758,35 @@ body[data-course-theme="filosofia-bacharelado"] {
       var(--banner-image) calc(100% + 21px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="filosofia-licenciatura"] {
+  --ui-accent: #42674e;
+  --ui-title: #2a4c38;
+  --ui-muted-accent: #536858;
+  --ui-soft: #e7efe5;
+  --ui-hover: #f3f7ef;
+  --ui-border: #d8e2d6;
+  --ui-outline: #8ca895;
+  --ui-glow: #ebf1e8;
+  --ui-shadow: #2a4c3826;
+  --paper: #f8faf3;
+  --line: #e9eee4;
+}
+[data-theme="filosofia-licenciatura"] {
+  --course-accent: #eadbad;
+  --course-border: #a1a68b;
+  --banner-image: url("../assets/filosofia-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(108deg, #202c28, #2d4034 66%, #3d5343);
+}
+.planner-banner[data-theme="filosofia-licenciatura"] .course-nav :is(a, button) {
+  background: #304638; border-color: #a2ac91;
+}
+.planner-banner[data-theme="filosofia-licenciatura"] .course-nav :is(a, button):hover { background: #496551; }
+.planner-banner[data-theme="filosofia-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #eadbad; }
+.planner-banner[data-theme="filosofia-licenciatura"] .course-nav span { background: #eadbad; color: #304638; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="filosofia-licenciatura"] {
+    background: linear-gradient(90deg, #202c28fb 12%, #202c28b5 62%, transparent 100%),
+      var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

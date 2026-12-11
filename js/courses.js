@@ -1322,6 +1322,38 @@
       sourceNote: "Não há estágio obrigatório. O Projeto Monográfico fica no 7º semestre e a Monografia no 8º, conforme a matriz do SIGAA.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=206"],
     },
+    {
+      id: "filosofia-licenciatura",
+      name: "Filosofia (Licenciatura)",
+      location: "Fortaleza",
+      courses: philosophyLicCourses,
+      optatives: philosophyLicOptatives,
+      hoursById: philosophyLicHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 400,
+      freeHours: 320,
+      initialSemesters: 9,
+      officialMaximumSemesters: 14,
+      continuousOrder: ["FILS0003", "EXT0035"],
+      practicalLabels: {
+        FILS0003: "Atividades complementares",
+        FC0918: "Prática de TCC", FC0921: "Prática de TCC",
+        PB0092: "Prática",
+        ...Object.fromEntries(["FC0912", "FC0915", "FC0917", "FC0920"].map(id => [id, "Prática de Estágio"])),
+        ...Object.fromEntries(["FC0979", "FC0980", "FC0981", "FC0982"].map(id => [id, "Prática de Ensino"])),
+      },
+      guidance: {
+        EXT0035: ["Registre 64 h em projetos de extensão validados. As quatro práticas extensionistas já incluem 256 h de extensão.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=44", "Regras de extensão"],
+        FC0912: ["A sequência de estágios é imersão na escola, planejamento e regência. As práticas de ensino são componentes separados, com outras 400 h.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=53", "Projeto pedagógico"],
+      },
+      electiveNotice: "Até 320 h podem ser livres. Confira a oferta e os requisitos de matrícula no SIGAA.",
+      storagePrefix: "ufcPlanner:filosofia-licenciatura:2024.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657463&lc=pt_BR",
+      sourceNote: "São quatro estágios e quatro práticas de ensino, além do Projeto de TCC no 8º semestre e do TCC no 9º.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2993417&key=9dc006324e60eae781b2f2d6edc8986b#page=35"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

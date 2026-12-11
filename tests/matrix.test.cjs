@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -57,6 +57,7 @@ const matrices = runInNewContext(source + `\n[
   ["Publicidade e Propaganda", advertisingCourses, advertisingOptatives, advertisingHoursById, 2382, 143, 9088],
   ["Teatro (Licenciatura)", theatreCourses, theatreOptatives, theatreHoursById, 3587, 94, 5440],
   ["Filosofia (Bacharelado)", philosophyBscCourses, philosophyBscOptatives, philosophyBscHoursById, 1712, 94, 5632],
+  ["Filosofia (Licenciatura)", philosophyLicCourses, philosophyLicOptatives, philosophyLicHoursById, 2800, 93, 5568],
   ["Cinema e Audiovisual", cinemaCourses, cinemaOptatives, cinemaHoursById, 1888, 103, 6112],
   ["Letras – Libras (Licenciatura)", librasCourses, librasOptatives, librasHoursById, 2600, 27, 1184],
 ]`);
@@ -103,7 +104,7 @@ for (const [name, required, elective, breakdown, requiredHours, electiveCount, e
         assert.equal(breakdown[id], undefined, id);
         continue;
       }
-      if (name === "Filosofia (Bacharelado)" && /^opt-(ICA0201|ICA2573|ICA2574)$/.test(id)) {
+      if (name.startsWith("Filosofia (") && /^opt-(ICA0201|ICA2573|ICA2574)$/.test(id)) {
         assert.equal(breakdown[id], undefined, id);
         continue;
       }
@@ -986,4 +987,22 @@ test("Filosofia bacharelado: cadeia histórica, duas etapas de TCC e 320 h de ex
   assert.equal(courses.some(row => /estágio/i.test(row[2])), false);
   assert.equal(opt.filter(row => row[3].includes("FC0923")).length, 7);
   assert.equal(courses.reduce((sum, row) => sum + row[5], 1088), 2800);
+});
+
+test("Filosofia licenciatura: estágio e prática de ensino separados, TCC e extensão", () => {
+  const [courses, opt, hours] = runInNewContext(source + "\n[philosophyLicCourses, philosophyLicOptatives, philosophyLicHoursById]");
+  const rows = new Map(courses.map(row => [row[0], row]));
+  for (const seq of [["FC0912","FC0915","FC0917","FC0920"],["FC0979","FC0980","FC0981","FC0982"]]) {
+    assert.deepEqual(Array.from(seq, id => rows.get(id)[3]), [5,6,7,8]);
+    assert.deepEqual(Array.from(seq, id => rows.get(id)[5]), [80,80,120,120]);
+    assert.equal(seq.reduce((sum, id) => sum + hours[id][1], 0), 320);
+  }
+  assert.deepEqual(Array.from(rows.get("FC0918")[6]), ["FC0869"]);
+  assert.deepEqual(Array.from(rows.get("FC0921")[6]), ["FC0918"]);
+  assert.equal(rows.get("FC0921")[3], 9);
+  assert.deepEqual(Array.from(hours.FILS0003), [0,80,0,0]);
+  assert.deepEqual(Array.from(hours.EXT0035), [0,0,64,0]);
+  assert.equal(courses.reduce((sum, row) => sum + hours[row[0]][2], 0), 320);
+  assert.equal(opt.some(row => row[2] === "HLL0077"), false);
+  assert.equal(courses.reduce((sum, row) => sum + row[5], 400), 3200);
 });
