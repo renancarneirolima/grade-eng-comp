@@ -2566,3 +2566,35 @@ body[data-course-theme="design-moda"] {
       var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="gastronomia"] {
+  --ui-accent: #56633d;
+  --ui-title: #343f27;
+  --ui-muted-accent: #5a623f;
+  --ui-soft: #ecefdd;
+  --ui-hover: #f6f7ef;
+  --ui-border: #e1e6cf;
+  --ui-outline: #9fae7e;
+  --ui-glow: #eaeddc;
+  --ui-shadow: #343f2726;
+  --paper: #faf9f1;
+  --line: #ebead9;
+}
+[data-theme="gastronomia"] {
+  --course-accent: #edcb8d;
+  --course-border: #b9a474;
+  --banner-image: url("../assets/gastronomia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #252e23, #3a4833 66%, #516145);
+}
+.planner-banner[data-theme="gastronomia"] .course-nav :is(a, button) {
+  background: #343f2d; border-color: #c0b384;
+}
+.planner-banner[data-theme="gastronomia"] .course-nav :is(a, button):hover { background: #46513a; }
+.planner-banner[data-theme="gastronomia"] .course-nav :is(a, button):focus-visible { outline-color: #edcb8d; }
+.planner-banner[data-theme="gastronomia"] .course-nav span { background: #edcb8d; color: #343f27; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="gastronomia"] {
+    background: linear-gradient(90deg, #252e23fb 12%, #252e23b8 62%, transparent 100%),
+      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
+  }
+}
