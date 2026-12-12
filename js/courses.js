@@ -1482,6 +1482,33 @@
       sourceAltLink: ["Matriz do Noturno", "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657449&lc=pt_BR"],
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3099862&key=d47f6e925381b9140f66e1f94355444b#page=32"],
     },
+    {
+      id: "financas",
+      name: "Finanças",
+      location: "Fortaleza",
+      courses: financeCourses,
+      optatives: financeOptatives,
+      hoursById: financeHoursById,
+      totalMinimum: 3000,
+      electiveMinimum: 448,
+      freeHours: 192,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["FNA0016", "EXT0089"],
+      practicalLabels: { FNA0016: "Atividades complementares", FNA0004: "Prática" },
+      guidance: {
+        FNA0036: ["O PPC orienta cursar Monografia I antes de Monografia II. O SIGAA não registra esse vínculo como pré-requisito.",
+          "https://feaac.ufc.br/wp-content/uploads/2026/06/ppc-financas.pdf#page=94", "Orientação do PPC"],
+        EXT0089: ["Registre 320 h de participação ativa em ações de extensão. Participar só como público não conta.",
+          "https://feaac.ufc.br/wp-content/uploads/2026/06/ppc-financas.pdf#page=137", "Manual de extensão"],
+      },
+      electiveNotice: "Das 448 h optativas, até 192 h podem ser livres. A lista segue as optativas cadastradas no SIGAA.",
+      electiveNotices: Object.fromEntries(financeOptatives.map(([, , id]) => ["opt-" + id, ""])),
+      storagePrefix: "ufcPlanner:financas:2026.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=1064892&lc=pt_BR",
+      sourceNote: "Estágio não obrigatório. O projeto pedagógico vigente está na FEAAC.",
+      sourceNoteLink: ["Projeto pedagógico", "https://feaac.ufc.br/wp-content/uploads/2026/06/ppc-financas.pdf#page=35"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

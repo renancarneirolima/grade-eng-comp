@@ -2918,3 +2918,35 @@ body[data-course-theme="ciencias-economicas"] {
       var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="financas"] {
+  --ui-accent: #4b626b;
+  --ui-title: #344f57;
+  --ui-muted-accent: #53666d;
+  --ui-soft: #e9eff0;
+  --ui-hover: #f5f6f2;
+  --ui-border: #dbe4e6;
+  --ui-outline: #91a8b1;
+  --ui-glow: #edf2f1;
+  --ui-shadow: #344f5726;
+  --paper: #f8f9f3;
+  --line: #ebeee7;
+}
+[data-theme="financas"] {
+  --course-accent: #e8c38a;
+  --course-border: #9aa9ad;
+  --banner-image: url("../assets/financas.svg?v=1");
+  --banner-color: linear-gradient(108deg, #20262b, #34444b 66%, #50646b);
+}
+.planner-banner[data-theme="financas"] .course-nav :is(a, button) {
+  background: #35464e; border-color: #9aabb1;
+}
+.planner-banner[data-theme="financas"] .course-nav :is(a, button):hover { background: #48646d; }
+.planner-banner[data-theme="financas"] .course-nav :is(a, button):focus-visible { outline-color: #e8c38a; }
+.planner-banner[data-theme="financas"] .course-nav span { background: #e8c38a; color: #35464e; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="financas"] {
+    background: linear-gradient(90deg, #20262bfa 12%, #20262bc8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
