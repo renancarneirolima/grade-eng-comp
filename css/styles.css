@@ -2886,3 +2886,35 @@ body[data-course-theme="ciencias-contabeis"] {
       var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="ciencias-economicas"] {
+  --ui-accent: #765637;
+  --ui-title: #594126;
+  --ui-muted-accent: #69573d;
+  --ui-soft: #f2ead9;
+  --ui-hover: #f7f3e8;
+  --ui-border: #e8deca;
+  --ui-outline: #b59b72;
+  --ui-glow: #f4efe4;
+  --ui-shadow: #59412626;
+  --paper: #fbf8ef;
+  --line: #eeeadf;
+}
+[data-theme="ciencias-economicas"] {
+  --course-accent: #ecc988;
+  --course-border: #c1ad89;
+  --banner-image: url("../assets/ciencias-economicas.svg?v=1");
+  --banner-color: linear-gradient(108deg, #25251c, #50452d 66%, #786444);
+}
+.planner-banner[data-theme="ciencias-economicas"] .course-nav :is(a, button) {
+  background: #49402d; border-color: #bdad89;
+}
+.planner-banner[data-theme="ciencias-economicas"] .course-nav :is(a, button):hover { background: #63593b; }
+.planner-banner[data-theme="ciencias-economicas"] .course-nav :is(a, button):focus-visible { outline-color: #ecc988; }
+.planner-banner[data-theme="ciencias-economicas"] .course-nav span { background: #ecc988; color: #49402d; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencias-economicas"] {
+    background: linear-gradient(90deg, #25251cfa 12%, #25251cc8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

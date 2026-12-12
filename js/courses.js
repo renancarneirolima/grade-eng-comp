@@ -1450,6 +1450,38 @@
       sourceAltLink: ["Matriz do Noturno", "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657447&lc=pt_BR"],
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2705028&key=1417f64efb087038a3448b16543e17d1#page=18"],
     },
+    {
+      id: "ciencias-economicas",
+      name: "Ciências Econômicas",
+      alternateRoutes: ["ciencias-economicas-diurno", "ciencias-economicas-noturno"],
+      searchAliases: ["economia", "diurno", "noturno"],
+      location: "Fortaleza",
+      courses: economicsCourses,
+      optatives: economicsOptatives,
+      hoursById: economicsHoursById,
+      totalMinimum: 3008,
+      electiveMinimum: 640,
+      freeHours: 256,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["CEDN0003", "EXT0061"],
+      practicalLabels: { CEDN0003: "Atividades complementares", EF0029: "Prática" },
+      guidance: {
+        CEDN0004: ["O TCC de 192 h pode ser monografia ou artigo científico, conforme as regras do curso.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3099862&key=d47f6e925381b9140f66e1f94355444b#page=64", "Projeto pedagógico"],
+        EXT0061: ["Registre 301 h como bolsista ou voluntário em ações cadastradas. Participar só como público não conta.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3099862&key=d47f6e925381b9140f66e1f94355444b#page=161", "Manual de extensão"],
+      },
+      electiveNotice: "Das 640 h optativas, até 256 h podem ser livres.",
+      electiveNotices: Object.fromEntries(economicsElectives.map(([id, , , hours]) => [
+        "opt-" + id, hours ? "" : "Confira os pré-requisitos desta optativa no SIGAA; a matriz pública não os detalha.",
+      ])),
+      storagePrefix: "ufcPlanner:ciencias-economicas:2024.2:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657448&lc=pt_BR",
+      sourceNote: "A mesma grade vale para os turnos diurno e noturno. Não há estágio obrigatório.",
+      sourceAltLink: ["Matriz do Noturno", "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657449&lc=pt_BR"],
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3099862&key=d47f6e925381b9140f66e1f94355444b#page=32"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
