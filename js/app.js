@@ -199,6 +199,7 @@ function variantConflict(group, id, selectedIds) {
   if (area.some((variant) => selectedIds.has(variant))) {
     return "Já há uma opção desta área na grade. Remova a anterior para trocar.";
   }
+  if (group.reducedLimit == null) return "";
   const reduced = area[1] === id;
   const used = group.variantAreas.filter((ids) => selectedIds.has(ids[reduced ? 1 : 0])).length;
   const limit = reduced ? group.reducedLimit : group.variantAreas.length - group.reducedLimit;

@@ -3046,3 +3046,35 @@ body[data-course-theme="fisioterapia"] {
       var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="farmacia"] {
+  --ui-accent: #6e5359;
+  --ui-title: #573e4c;
+  --ui-muted-accent: #745b63;
+  --ui-soft: #f2ebeb;
+  --ui-hover: #fbf4ec;
+  --ui-border: #eadbdc;
+  --ui-outline: #b699a0;
+  --ui-glow: #f5efed;
+  --ui-shadow: #573e4c26;
+  --paper: #fdf8f4;
+  --line: #f1e7e3;
+}
+[data-theme="farmacia"] {
+  --course-accent: #efca9a;
+  --course-border: #b69e9b;
+  --banner-image: url("../assets/farmacia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #282635, #4c3d46 66%, #745a56);
+}
+.planner-banner[data-theme="farmacia"] .course-nav :is(a, button) {
+  background: #51404a; border-color: #b69a9b;
+}
+.planner-banner[data-theme="farmacia"] .course-nav :is(a, button):hover { background: #6a515a; }
+.planner-banner[data-theme="farmacia"] .course-nav :is(a, button):focus-visible { outline-color: #efca9a; }
+.planner-banner[data-theme="farmacia"] .course-nav span { background: #efca9a; color: #51404a; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="farmacia"] {
+    background: linear-gradient(90deg, #282635fa 12%, #282635c8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

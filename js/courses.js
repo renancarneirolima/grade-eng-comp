@@ -1610,6 +1610,45 @@
       sourceNote: "O estágio começa no 9º semestre e termina no 10º.",
       sourceNoteLink: ["Projeto pedagógico", "https://fisioterapia.ufc.br/wp-content/uploads/2025/03/ppc-curso-de-fisioterapia-2022-para-cadastro-sigaa-25.11.pdf#page=61"],
     },
+    {
+      id: "farmacia",
+      name: "Farmácia",
+      location: "Fortaleza",
+      courses: pharmaCourses,
+      optatives: pharmaOptatives,
+      hoursById: pharmaHoursById,
+      corequisites: pharmaCorequisites,
+      totalMinimum: 5200,
+      electiveMinimum: 480,
+      freeHours: 32,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      continuousOrder: ["FMC0002", "EXT0070"],
+      practicalLabels: {
+        ...Object.fromEntries(["SI0013", "SH0946", "SI0232", "SI0021", "SI0020", "SI0018", ...pharmaFinalStageIds].map((id) => [id, "Prática de estágio"])),
+        FMC0002: "Atividades complementares",
+      },
+      electivesLabel: "Optativas e Estágio Diferenciado",
+      electiveGroups: [{
+        id: "estagio-diferenciado", name: "Estágio Diferenciado", minimum: 416,
+        ids: pharmaFinalStageIds, variantAreas: [pharmaFinalStageIds], earliestSemester: 10,
+        enrollmentNote: "Escolha uma das seis áreas. O PPC exige as disciplinas teóricas e teórico-práticas e os seis estágios intermediários concluídos.",
+      }],
+      guidance: {
+        EXT0070: ["Registre as horas validadas na extensão, como bolsista ou voluntário. As 520 h são separadas das atividades complementares.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3168939&key=e7a8f0fc080e8b49bb837ff628e94ebb#page=45", "Regulamento no PPC"],
+      },
+      electiveNotice: "São 64 h de optativas gerais (até 32 h livres) e 416 h de Estágio Diferenciado em uma única área.",
+      electiveNotices: {
+        ...Object.fromEntries(pharmaOptatives.map(([, , id]) => ["opt-" + id, ""])),
+        "opt-SI0289": "O PPC também cita Gestão Farmacêutica, da estrutura anterior. O equivalente atual ainda não foi confirmado.",
+        "opt-SI0028": "Esta optativa consta no SIGAA; confirme os pré-requisitos com a coordenação.",
+      },
+      storagePrefix: "ufcPlanner:farmacia:2025.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657455&lc=pt_BR",
+      sourceNote: "Os seis estágios intermediários somam 624 h; o estágio diferenciado soma 416 h.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3168939&key=e7a8f0fc080e8b49bb837ff628e94ebb#page=40"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
