@@ -3211,3 +3211,40 @@ body[data-theme="oceanografia"] {
     background-position: 0 0, calc(100% + 52px) calc(50% + 24px), 0 0;
   }
 }
+
+body[data-theme="direito-diurno"] {
+  --ui-accent: #75454e;
+  --ui-title: #53343d;
+  --ui-muted-accent: #77545b;
+  --ui-soft: #f4ebed;
+  --ui-hover: #f9f2f0;
+  --ui-border: #eddee0;
+  --ui-outline: #b49397;
+  --ui-glow: #f8edf0;
+  --ui-shadow: #53343d26;
+  --paper: #fdf8f7;
+  --line: #f0e7e6;
+}
+[data-theme="direito-diurno"] {
+  --course-accent: #efc891;
+  --course-border: #bc9296;
+  --banner-image: url("../assets/direito-diurno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #35242c, #55323d 66%, #754852);
+}
+.planner-banner[data-theme="direito-diurno"] .course-nav :is(a, button) {
+  background: #623a46; border-color: #bb9296;
+}
+.planner-banner[data-theme="direito-diurno"] .course-nav :is(a, button):hover { background: #7b4d57; }
+.planner-banner[data-theme="direito-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #efc891; }
+.planner-banner[data-theme="direito-diurno"] .course-nav span { background: #efc891; color: #53343d; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="direito-diurno"] {
+    background: linear-gradient(90deg, #35242cfa 12%, #35242ccf 60%, transparent 100%),
+      var(--banner-image) calc(100% + 15px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="direito-diurno"] {
+    background-position: 0 0, calc(100% + 45px) calc(50% + 25px), 0 0;
+  }
+}

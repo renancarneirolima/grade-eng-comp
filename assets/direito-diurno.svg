@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 328" fill="none">
+  <defs>
+    <linearGradient id="wall" x2="1000" y2="328" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35242c"/><stop offset=".6" stop-color="#55323d"/><stop offset="1" stop-color="#754852"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="684" y1="62" x2="900" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fae6b4"/><stop offset="1" stop-color="#d8a36d"/>
+    </linearGradient>
+    <pattern id="ruling" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24h24" stroke="#f5d9b4" stroke-width=".6" opacity=".13"/></pattern>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1000v328H0z"/><path fill="url(#ruling)" d="M506 0h494v328H506z"/>
+  <g stroke="#e3bf9c" opacity=".3">
+    <path d="M632 265V173a161 161 0 0 1 322 0v92M648 265v-92a145 145 0 0 1 290 0v92M661 265v-92a132 132 0 0 1 264 0v92"/>
+    <path d="M616 266h354m-325 11h296m-319 9h344M793 12v22m102 18-14 17M690 52l14 17"/>
+  </g>
+  <g stroke="url(#brass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M793 77v131m-10 8h20l12 12h-44zM786 77h14m-7-13v13m-10 14c-25 4-46-8-70 8m90-8c25 4 46-8 70 8"/>
+    <path d="m713 102-30 54h60zm160 0-30 54h60z" stroke-width="1.3"/>
+    <path d="M679 156h68c-4 12-18 20-34 20s-30-8-34-20Zm160 0h68c-4 12-18 20-34 20s-30-8-34-20Z" fill="#c99b72" fill-opacity=".27"/>
+    <path d="M756 235h74m-67 6h60m-49 7h38"/>
+  </g>
+  <g fill="#efc891"><circle cx="793" cy="89" r="5"/><circle cx="713" cy="99" r="3"/><circle cx="873" cy="99" r="3"/></g>
+  <path d="M565 228h41m-23 7h23m341-162h27m-18 7h18" stroke="#efc891" opacity=".38"/>
+</svg>
