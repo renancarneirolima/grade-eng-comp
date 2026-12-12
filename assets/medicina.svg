@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="room" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172d33"/><stop offset=".6" stop-color="#254a47"/><stop offset="1" stop-color="#50786d"/>
+    </linearGradient>
+    <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse">
+      <path d="M0 27h27V0" stroke="#cce0cf" stroke-opacity=".18"/>
+    </pattern>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1200v360H0z"/>
+  <path fill="url(#grid)" d="M668 0h532v360H668z"/>
+  <g transform="translate(720 210)">
+    <path d="M0 0h68l14-13 14 13h24l15 9 18-68 18 84 18-25h49l19-18 18 18h93" stroke="#d8b1a7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  </g>
+  <g transform="translate(875 56)">
+    <path d="M35 12v49a65 65 0 0 0 130 0V12" stroke="#d3e1d3" stroke-width="11" stroke-linecap="round"/>
+    <path d="M100 126v85c0 27 23 44 48 44 27 0 50-21 50-49v-33" stroke="#202c36" stroke-width="18" stroke-linecap="round"/>
+    <path d="M100 126v85c0 27 23 44 48 44 27 0 50-21 50-49v-33" stroke="#8cb6ab" stroke-width="9" stroke-linecap="round"/>
+    <path d="M35 12h16m114 0h-16" stroke="#e9b9aa" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="198" cy="157" r="25" fill="#d3e1d3" stroke="#244845" stroke-width="4"/>
+    <circle cx="198" cy="157" r="15" fill="#4e7068" stroke="#8fb6aa" stroke-width="2"/>
+  </g>
+</svg>

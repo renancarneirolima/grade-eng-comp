@@ -115,9 +115,10 @@ function loadPlan(raw) {
   byId = Object.fromEntries(courses.map((c) => [c[0], c]));
   courses.forEach((c) => {
     if (defaultSemesters[c[0]] === "continuous") { c[3] = "continuous"; return; }
-    c[3] = validSemester(layout[c[0]]) ? layout[c[0]]
+    const storedSemester = validSemester(layout[c[0]]) ? layout[c[0]]
       : validSemester(defaultSemesters[c[0]]) ? defaultSemesters[c[0]]
       : validSemester(c[3]) ? c[3] : 1;
+    c[3] = Math.max(electiveSemesterMinimum(c[0]), storedSemester);
   });
   semesterCount = Math.max(validSemester(Number(data.count)) ? Number(data.count) : initialSemesters,
     initialSemesters, ...courses.map((c) => c[3] === "continuous" ? 0 : c[3]));
@@ -135,9 +136,9 @@ loadPlan(currentRaw);
 const termName = (t) => `${t}º semestre`;
 const prerequisiteGroups = (c) => c[6].map((group) => Array.isArray(group) ? group : [group]);
 const needsCourse = (course, id) => prerequisiteGroups(course).some((group) => group.includes(id));
-function prerequisiteMet(course, id, path, qualifiedThresholds) {
+function prerequisiteMet(course, id, path, qualifiedThresholds, memo) {
   return (config.enrolmentAlternatives?.[course[0]] === id && enrolled.has(id))
-    || validCompletion(id, path, qualifiedThresholds);
+    || validCompletion(id, path, qualifiedThresholds, memo);
 }
 function automaticExtension(id) {
   const extension = config.electiveExtension;
@@ -165,14 +166,19 @@ function continuousProgress(id, path = new Set(), qualifiedThresholds) {
   }, 0);
   return Math.min(byId[id][5], manual + Math.min(config.electiveExtension.maximum, fromOptatives));
 }
-function validCompletion(id, path = new Set(), qualifiedThresholds) {
+// Cache only within one walk of a verified acyclic graph, never across edits.
+function validCompletion(id, path = new Set(), qualifiedThresholds, memo = config.memoizePrerequisites ? new Map() : null) {
   if (!byId[id] || path.has(id)) return false;
   if (byId[id][3] === "continuous") return continuousProgress(id, path, qualifiedThresholds) >= byId[id][5];
   if (!done.has(id)) return false;
+  if (memo?.has(id)) return memo.get(id);
   const course = byId[id], nextPath = new Set([...path, id]);
   if (config.minimumBefore?.[id]
       && (qualifiedThresholds ? !qualifiedThresholds.has(id) : academicHoursMissing(course))) return false;
-  return prerequisiteGroups(course).every((group) => group.some((req) => prerequisiteMet(course, req, nextPath, qualifiedThresholds)));
+  const valid = prerequisiteGroups(course).every((group) =>
+    group.some((req) => prerequisiteMet(course, req, nextPath, qualifiedThresholds, memo)));
+  memo?.set(id, valid);
+  return valid;
 }
 // A manually approved allocation may split hours between groups, but never duplicate them.
 function manualElectiveGroupsFor(item) {
@@ -185,9 +191,29 @@ function manualElectiveAllocation(item, hours = item.hours) {
       || choices.reduce((sum, [, n]) => sum + n, 0) > hours) return {};
   return Object.fromEntries(choices);
 }
+// Some curricula require one variant per rotation area and limit the recess variants.
+function variantConflict(group, id, selectedIds) {
+  if (!group?.variantAreas) return "";
+  const area = group.variantAreas.find((ids) => ids.includes(id));
+  if (!area) return "";
+  if (area.some((variant) => selectedIds.has(variant))) {
+    return "Já há uma opção desta área na grade. Remova a anterior para trocar.";
+  }
+  const reduced = area[1] === id;
+  const used = group.variantAreas.filter((ids) => selectedIds.has(ids[reduced ? 1 : 0])).length;
+  const limit = reduced ? group.reducedLimit : group.variantAreas.length - group.reducedLimit;
+  return used >= limit ? (reduced ? "Os dois recessos já foram planejados." : "O limite de rodízios sem recesso já foi atingido. Planeje os dois recessos nas demais áreas.")
+    : "";
+}
+function electiveGroupOf(id) {
+  return config.electiveGroups?.find((group) => group.ids.includes(id));
+}
+function electiveSemesterMinimum(id) {
+  return electiveGroupOf(id)?.earliestSemester ?? 1;
+}
 // Named buckets are disjoint. Extra hours in one do not substitute for another.
 function electiveCredits(items, separateExtension = false) {
-  const groups = (config.electiveGroups ?? []).map((group) => ({ ...group, completed: 0 }));
+  const groups = (config.electiveGroups ?? []).map((group) => ({ ...group, completed: 0, selectedIds: new Set() }));
   let listed = 0, free = 0;
   for (const item of items) {
     if (item.historical) continue;
@@ -209,7 +235,12 @@ function electiveCredits(items, separateExtension = false) {
     const extension = hasUnclassifiedExtension ? config.hoursById[item.id]?.[2] ?? 0 : electiveExtensionHours(item);
     const hours = item.hours - (separateExtension ? extension : 0);
     const group = groups.find((entry) => entry.ids.includes(item.id));
-    if (group) group.completed += hours;
+    if (group) {
+      if (!variantConflict(group, item.id, group.selectedIds)) {
+        group.completed += hours;
+        group.selectedIds.add(item.id);
+      }
+    }
     else {
       const allocation = manualElectiveAllocation(item, hours);
       let allocated = 0;
@@ -819,7 +850,7 @@ function open(c) {
   const guidance = config.guidance?.[c[0]],
     minimum = config.minimumBefore?.[c[0]],
     alternate = config.enrolmentAlternatives?.[c[0]];
-  const moveSection = `<details class="move-course"><summary>Mover de semestre</summary><label class="semester-select" for="move-semester">Novo semestre</label><select id="move-semester">${semesterOptions(c[3])}</select><button id="move-course">Mover disciplina</button></details>`;
+  const moveSection = `<details class="move-course"><summary>Mover de semestre</summary><label class="semester-select" for="move-semester">Novo semestre</label><select id="move-semester">${semesterOptions(c[3], electiveSemesterMinimum(c[0]))}</select><button id="move-course">Mover disciplina</button></details>`;
   const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">${guidance[2] ?? "Manual oficial"}</a>.</p>` : "";
   const hoursSection = minimum ? `<p><strong>Horas válidas:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
   const enrolmentSection = alternate && !validCompletion(alternate)
@@ -833,7 +864,7 @@ function open(c) {
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
     savePlan(() => {
-      if (!Number.isInteger(target) || target < 1 || target > semesterCount || target === c[3]) return false;
+      if (!Number.isInteger(target) || target < electiveSemesterMinimum(c[0]) || target > semesterCount || target === c[3]) return false;
       placeCourse(c, target);
       render();
       open(c);
@@ -879,19 +910,24 @@ function open(c) {
     });
   };
 }
-function semesterOptions(current = 0) {
+function semesterOptions(current = 0, minimum = 1) {
   return Array.from(
-    { length: semesterCount },
-    (_, i) => `<option value="${i + 1}" ${i + 1 === current ? "selected" : ""}>${i + 1}º semestre</option>`,
+    { length: semesterCount - minimum + 1 },
+    (_, i) => `<option value="${i + minimum}" ${i + minimum === current ? "selected" : ""}>${i + minimum}º semestre</option>`,
   ).join("");
 }
 function placeOptative(choice, warning = "") {
+  const minimum = electiveSemesterMinimum(choice.id);
+  const group = electiveGroupOf(choice.id);
+  const variantWarning = variantConflict(group, choice.id, new Set(selectedOptatives.map((item) => item.id)));
+  warning ||= variantWarning;
+  const groupNote = group?.enrollmentNote ? `<p>${escapeHTML(group.enrollmentNote)}</p>` : "";
   const manualGroups = manualElectiveGroupsFor(choice);
   const manualForm = manualGroups.length
     ? `<div class="hour-entry"><strong>Horas aprovadas por grupo</strong><p>Preencha só se a coordenação já aprovou a classificação.</p>${manualGroups.map(({ id, name }) => `<label for="elective-hours-${id}">${escapeHTML(name)}</label><input id="elective-hours-${id}" type="number" min="0" max="${choice.hours}" step="1" inputmode="numeric" placeholder="0 h" value="${escapeHTML(choice.groupHours?.[id] ?? "")}">`).join("")}</div>`
     : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveTrackLabel(choice.id)}${electiveRequirementsUnknown(choice.id) ? `<p>${escapeHTML(electiveRequirementNotice(choice.id))}</p>` : ""}${manualForm}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions()}</select><button id="confirm-optative">Adicionar à grade</button>`;
+    `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveTrackLabel(choice.id)}${electiveRequirementsUnknown(choice.id) ? `<p>${escapeHTML(electiveRequirementNotice(choice.id))}</p>` : ""}${groupNote}${manualForm}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions(0, minimum)}</select><button id="confirm-optative" ${variantWarning ? "disabled" : ""}>Adicionar à grade</button>`;
   focusPanelHeading();
   document.querySelector("#confirm-optative").onclick = () => {
     const values = manualGroups.map(({ id }) => [id, Number(document.getElementById(`elective-hours-${id}`).value)]);
@@ -905,7 +941,9 @@ function placeOptative(choice, warning = "") {
     const semester = Number(document.querySelector("#optative-semester").value);
     savePlan(() => {
       if (byId[choice.id]) return false;
-      if (!Number.isInteger(semester) || semester < 1 || semester > semesterCount) {
+      const conflict = variantConflict(group, choice.id, new Set(selectedOptatives.map((item) => item.id)));
+      if (conflict) { placeOptative(choice, conflict); return false; }
+      if (!Number.isInteger(semester) || semester < minimum || semester > semesterCount) {
         placeOptative({ ...choice, groupHours }, "Semestre removido. Escolha outro.");
         document.querySelector("#optative-semester").focus();
         return false;
@@ -1006,7 +1044,7 @@ function openOptatives(query = "", returnTarget = "#optatives") {
     ? `<dl class="elective-groups">${progress.ordinaryMinimum > 0 ? `<div><dt>Optativas Gerais</dt><dd>${Math.min(progress.ordinary, progress.ordinaryMinimum)} / ${progress.ordinaryMinimum} h</dd></div>` : ""}${extensionGroup ? `<div><dt>Extensão</dt><dd>${continuousProgress(extension.continuousId)} / ${byId[extension.continuousId][5]} h</dd></div>` : ""}${progress.groups.map((g) => `<div><dt>${escapeHTML(g.name)}</dt><dd>${Math.min(g.completed, g.minimum)} / ${g.minimum} h</dd></div>`).join("")}</dl>`
     : "";
   document.querySelector("#detail").innerHTML =
-    `<h3>Optativas</h3>${electiveTrackDetails()}${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}${groups}${freeButton}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
+    `<h3>${escapeHTML(config.electivesLabel ?? "Optativas")}</h3>${electiveTrackDetails()}${config.electiveNotice ? `<p>${config.electiveNotice}</p>` : ""}${groups}${freeButton}${selectedOptatives.length ? `<div class="added-optatives"><strong>Adicionadas à grade</strong>${selectedOptatives.map((item) => `<div><span>${displayCourseName(item.name)}${item.historical ? " (catálogo anterior)" : ""}</span><button data-remove-optative="${item.id}" aria-label="Remover ${displayCourseName(item.name)}">Remover</button></div>`).join("")}</div>` : ""}<input class="optative-search" id="optative-search" type="search" aria-label="Buscar optativa" placeholder="Buscar optativa"><div class="optative-list">${optatives
       .map(({ id, name, hours }, index) => {
         const selected = selectedOptatives.some((item) => item.id === id);
         const group = config.electiveGroups?.find((entry) => entry.ids.includes(id));
@@ -1091,6 +1129,7 @@ resetButton.onclick = () => {
   resetButton.textContent = "Tem certeza?";
   resetConfirmationTimer = setTimeout(resetButtonLabel, 8000);
 };
+document.querySelector("#optatives").textContent = config.electivesLabel ?? "Optativas";
 document.querySelector("#optatives").onclick = () => openOptatives();
 document.querySelector("#add-semester").onclick = () => {
   if (semesterCount >= 18) return;

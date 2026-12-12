@@ -1542,6 +1542,38 @@
       sourceNote: "Aulas por semestre conforme o SIGAA. O PPC detalha as atividades complementares e de extensão.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3180365&key=cae331c64602ba170b814fe182eafdbd#page=72"],
     },
+    {
+      id: "medicina",
+      name: "Medicina",
+      location: "Fortaleza",
+      courses: medicineCourses,
+      memoizePrerequisites: true,
+      optatives: medicineOptatives,
+      hoursById: medicineHoursById,
+      totalMinimum: 8296,
+      electiveMinimum: 3880,
+      freeHours: 60,
+      initialSemesters: 12,
+      officialMaximumSemesters: 18,
+      continuousOrder: ["MED0002", "EXT0058"],
+      practicalLabels: {
+        ...Object.fromEntries(medicineRequired.map(([id]) => [id, "Prática"])),
+        ...Object.fromEntries(medicineRotationAreas.flat().map((id) => [id, "Prática de internato"])),
+        MED0002: "Atividades complementares",
+      },
+      electivesLabel: "Optativas e Internato",
+      electiveGroups: [{
+        id: "internato", name: "Internato", minimum: 3680, ids: medicineRotationAreas.flat(),
+        variantAreas: medicineRotationAreas, reducedLimit: 2, earliestSemester: 9,
+        enrollmentNote: "O regimento anexado cita 240 h optativas para entrar no internato, enquanto a matriz exige 200 h para o curso. Confirme a matrícula com a coordenação.",
+      }],
+      electiveNotice: "Planeje uma opção por área do internato, com dois recessos em áreas diferentes, conforme a trilha da coordenação. Das 200 h de optativas gerais, até 60 h podem ser livres.",
+      electiveNotices: Object.fromEntries(medicineOptatives.map(([, , id]) => ["opt-" + id, medicineUnknownElectives["opt-" + id] ?? ""])),
+      storagePrefix: "ufcPlanner:medicina:2024.2:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657470&lc=pt_BR",
+      sourceNote: "Internato e extensão rural (CRUTAC) contam separadamente. Não há TCC obrigatório.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.medicina.ufc.br/wp-content/uploads/2026/02/PPC_2024.2_Com_modificacao_apos_revisao-1_compressed.pdf#page=56"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

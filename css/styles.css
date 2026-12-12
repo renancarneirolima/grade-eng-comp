@@ -2982,3 +2982,35 @@ body[data-course-theme="secretariado-executivo"] {
       var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="medicina"] {
+  --ui-accent: #416764;
+  --ui-title: #244d4d;
+  --ui-muted-accent: #456764;
+  --ui-soft: #e8f1ec;
+  --ui-hover: #f0f6f1;
+  --ui-border: #d7e6de;
+  --ui-outline: #81a496;
+  --ui-glow: #eaf4ee;
+  --ui-shadow: #244d4d26;
+  --paper: #f6faf6;
+  --line: #e8f1eb;
+}
+[data-theme="medicina"] {
+  --course-accent: #e9b9aa;
+  --course-border: #95b6a7;
+  --banner-image: url("../assets/medicina.svg?v=1");
+  --banner-color: linear-gradient(108deg, #172d33, #254a47 66%, #50786d);
+}
+.planner-banner[data-theme="medicina"] .course-nav :is(a, button) {
+  background: #254b47; border-color: #88ac9e;
+}
+.planner-banner[data-theme="medicina"] .course-nav :is(a, button):hover { background: #3c665f; }
+.planner-banner[data-theme="medicina"] .course-nav :is(a, button):focus-visible { outline-color: #e9b9aa; }
+.planner-banner[data-theme="medicina"] .course-nav span { background: #e9b9aa; color: #254b47; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="medicina"] {
+    background: linear-gradient(90deg, #172d33fa 12%, #172d33c8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
