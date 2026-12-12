@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js", "administracao-diurno.js", "ciencias-atuariais.js", "ciencias-contabeis.js", "ciencias-economicas.js", "financas.js", "secretariado-executivo.js", "medicina.js", "fisioterapia.js", "farmacia.js", "odontologia.js", "enfermagem.js", "ciencias-ambientais.js", "oceanografia.js", "direito-diurno.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js", "administracao-diurno.js", "ciencias-atuariais.js", "ciencias-contabeis.js", "ciencias-economicas.js", "financas.js", "secretariado-executivo.js", "medicina.js", "fisioterapia.js", "farmacia.js", "odontologia.js", "enfermagem.js", "ciencias-ambientais.js", "oceanografia.js", "direito-diurno.js", "direito-noturno.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -65,6 +65,7 @@ const matrices = runInNewContext(source + `\n[
   ["Ciências Contábeis", accountingCourses, accountingOptatives, accountingHoursById, 2680, 21, 1344],
   ["Ciências Econômicas", economicsCourses, economicsOptatives, economicsHoursById, 2368, 57, 3648],
   ["Direito (Diurno)", lawDayCourses, lawDayOptatives, lawDayHoursById, 3296, 52, 2848],
+  ["Direito (Noturno)", lawDayCourses, lawNightOptatives, lawNightHoursById, 3296, 50, 2720],
   ["Oceanografia", oceanCourses, oceanOptatives, oceanHoursById, 2720, 50, 3056],
   ["Ciências Ambientais", environmentalScienceCourses, environmentalScienceOptatives, environmentalScienceHoursById, 2848, 42, 2400],
   ["Enfermagem", nursingCourses, nursingOptatives, nursingHoursById, 4352, 32, 1200],
@@ -1264,4 +1265,19 @@ test("Direito diurno: prática jurídica, monografia e catálogo por turno", () 
   assert.deepEqual(Array.from(opts.find(row => row[2]==="DB0114")[3]), ["DD0129","DD0132"]);
   assert.deepEqual(Array.from(hours["opt-PRG0005"]), [0,0,0,64]);
   assert.ok(unknown.includes("DD0161"));
+});
+
+test("Direito noturno: remove somente optativas exclusivas do Diurno", () => {
+  const [day, night, hours, notices] = runInNewContext(
+    source + "\n[lawDayOptatives, lawNightOptatives, lawNightHoursById, lawNightUnverifiedElectives]",
+  );
+  const nightIds = new Set(night.map(row => row[2]));
+  assert.deepEqual(Array.from(day.filter(row => !nightIds.has(row[2])).map(row => row[2])).sort(), ["DB0112", "DD0161"]);
+  assert.deepEqual(Array.from(night, row => row[2]), Array.from(day.filter(row => nightIds.has(row[2])), row => row[2]));
+  for (const id of ["DB0112", "DD0161"]) {
+    assert.ok(!Object.hasOwn(hours, "opt-" + id));
+    assert.ok(!notices.includes(id));
+    assert.ok(!night.some(row => row[3].includes("opt-" + id)));
+  }
+  assert.ok(nightIds.has("DB0120"));
 });

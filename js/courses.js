@@ -1,4 +1,28 @@
 (() => {
+  const lawCommon = {
+    totalMinimum: 3712,
+    electiveMinimum: 416,
+    freeHours: 0,
+    initialSemesters: 10,
+    officialMaximumSemesters: 15,
+    continuousOrder: ["DIR0001"],
+    practicalLabels: {
+      DIR0001: "Atividades complementares",
+      DD0137: "Prática de estágio",
+      DD0138: "Prática de estágio",
+    },
+    guidance: {
+      DIR0001: ["Registre as 320 h de atividades complementares validadas no SIGAA.",
+        "https://fadir.ufc.br/pt/coordenadoria-de-programas-academicos-c-p-a/atividades-complementares/", "Orientações da Faculdade de Direito"],
+      DD0137: ["A prática jurídica é acompanhada pelo Núcleo de Prática Jurídica, no 9º semestre.",
+        "https://fadir.ufc.br/pt/nucleo-de-praticas-juridicas/", "Núcleo de Prática Jurídica"],
+      DD0138: ["A segunda etapa da prática jurídica é prevista para o 10º semestre.",
+        "https://fadir.ufc.br/pt/nucleo-de-praticas-juridicas/", "Núcleo de Prática Jurídica"],
+    },
+    electiveNotice: "O SIGAA exige 416 h de optativas. Não há limite de optativas livres confirmado para esta matriz.",
+    sourceNote: "O SIGAA publica 416 h de optativas e não lista uma UCEE nesta matriz. A Faculdade abriu consulta sobre a reformulação; confirme regras de transição com a coordenação.",
+    sourceNoteLink: ["Estrutura na Faculdade de Direito", "https://fadir.ufc.br/pt/graduacao/estrutura-curricular/"],
+  };
   const catalog = [
     {
       id: "computacao",
@@ -1798,26 +1822,7 @@
       courses: lawDayCourses,
       optatives: lawDayOptatives,
       hoursById: lawDayHoursById,
-      totalMinimum: 3712,
-      electiveMinimum: 416,
-      freeHours: 0,
-      initialSemesters: 10,
-      officialMaximumSemesters: 15,
-      continuousOrder: ["DIR0001"],
-      practicalLabels: {
-        DIR0001: "Atividades complementares",
-        DD0137: "Prática de estágio",
-        DD0138: "Prática de estágio",
-      },
-      guidance: {
-        DIR0001: ["Registre as 320 h de atividades complementares validadas no SIGAA.",
-          "https://fadir.ufc.br/pt/coordenadoria-de-programas-academicos-c-p-a/atividades-complementares/", "Orientações da Faculdade de Direito"],
-        DD0137: ["A prática jurídica é acompanhada pelo Núcleo de Prática Jurídica, no 9º semestre.",
-          "https://fadir.ufc.br/pt/nucleo-de-praticas-juridicas/", "Núcleo de Prática Jurídica"],
-        DD0138: ["A segunda etapa da prática jurídica é prevista para o 10º semestre.",
-          "https://fadir.ufc.br/pt/nucleo-de-praticas-juridicas/", "Núcleo de Prática Jurídica"],
-      },
-      electiveNotice: "O SIGAA exige 416 h de optativas. Não há limite de optativas livres confirmado para esta matriz.",
+      ...lawCommon,
       electiveNotices: {
         ...Object.fromEntries(lawDayOptatives.map(([, , id]) => ["opt-" + id, ""])),
         ...Object.fromEntries(lawDayUnverifiedElectives.map((id) =>
@@ -1828,8 +1833,24 @@
       },
       storagePrefix: "ufcPlanner:direito-diurno:2007.1:",
       source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657444&lc=pt_BR",
-      sourceNote: "O SIGAA publica 416 h de optativas e não lista uma UCEE nesta matriz. A Faculdade abriu consulta sobre a reformulação; confirme regras de transição com a coordenação.",
-      sourceNoteLink: ["Estrutura na Faculdade de Direito", "https://fadir.ufc.br/pt/graduacao/estrutura-curricular/"],
+    },
+    {
+      id: "direito-noturno",
+      name: "Direito (Noturno)",
+      searchAliases: ["Direito Noturno"],
+      location: "Fortaleza",
+      courses: lawDayCourses,
+      optatives: lawNightOptatives,
+      hoursById: lawNightHoursById,
+      ...lawCommon,
+      electiveNotices: {
+        ...Object.fromEntries(lawNightOptatives.map(([, , id]) => ["opt-" + id, ""])),
+        ...Object.fromEntries(lawNightUnverifiedElectives.map((id) =>
+          ["opt-" + id, "Consta no catálogo do SIGAA. Confirme eventuais pré-requisitos com a coordenação."],
+        )),
+      },
+      storagePrefix: "ufcPlanner:direito-noturno:2007.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657443&lc=pt_BR",
     },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;

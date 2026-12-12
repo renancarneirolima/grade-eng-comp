@@ -258,3 +258,7 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 - Matriz 2007.1 publicada no SIGAA: 3.712 h, com 10 semestres previstos e até 15. São 2.624 h de disciplinas obrigatórias, 320 h de prática jurídica (160 + 160), 32 h de defesa de monografia, 320 h de atividades complementares e 416 h de optativas.
 - A grade segue as cargas e o catálogo públicos do SIGAA. O projeto pedagógico anterior listava 544 h de optativas; a página da Faculdade ainda informa 96 h em cada estágio, enquanto as fichas atuais confirmam 160 h. Não foi incluída UCEE sem registro nessa matriz. O noturno tem as mesmas obrigatórias, mas dois componentes a menos no catálogo.
 - [Estrutura no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657444&lc=pt_BR), [estrutura na Faculdade](https://fadir.ufc.br/pt/graduacao/estrutura-curricular/) e [PPC](https://fadir.ufc.br/wp-content/uploads/2017/10/ppp-direito-ufc-2012.pdf#page=23).
+
+## Direito (Noturno, Fortaleza)
+
+- [Matriz noturna 2007.1 no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657443&lc=pt_BR): as mesmas obrigatórias e 3.712 h do diurno, com 50 optativas no catálogo em vez de 52. São 416 h de optativas para integralizar. Os planos dos dois turnos são guardados separadamente.

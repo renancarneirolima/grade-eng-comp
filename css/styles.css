@@ -3248,3 +3248,40 @@ body[data-theme="direito-diurno"] {
     background-position: 0 0, calc(100% + 45px) calc(50% + 25px), 0 0;
   }
 }
+
+body[data-theme="direito-noturno"] {
+  --ui-accent: #4f527d;
+  --ui-title: #313559;
+  --ui-muted-accent: #575b7d;
+  --ui-soft: #eeedf6;
+  --ui-hover: #f5f4fa;
+  --ui-border: #e5e3ef;
+  --ui-outline: #9b9dbb;
+  --ui-glow: #eeedf8;
+  --ui-shadow: #31355926;
+  --paper: #faf9fd;
+  --line: #ebeaf2;
+}
+[data-theme="direito-noturno"] {
+  --course-accent: #c4d4ee;
+  --course-border: #949bbd;
+  --banner-image: url("../assets/direito-noturno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #191c33, #303653 66%, #414970);
+}
+.planner-banner[data-theme="direito-noturno"] .course-nav :is(a, button) {
+  background: #343a5d; border-color: #949bbd;
+}
+.planner-banner[data-theme="direito-noturno"] .course-nav :is(a, button):hover { background: #495178; }
+.planner-banner[data-theme="direito-noturno"] .course-nav :is(a, button):focus-visible { outline-color: #c4d4ee; }
+.planner-banner[data-theme="direito-noturno"] .course-nav span { background: #c4d4ee; color: #313559; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="direito-noturno"] {
+    background: linear-gradient(90deg, #191c33fa 12%, #191c33cf 60%, transparent 100%),
+      var(--banner-image) calc(100% + 15px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="direito-noturno"] {
+    background-position: 0 0, calc(100% + 45px) calc(50% + 25px), 0 0;
+  }
+}
