@@ -288,3 +288,8 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 
 - A [matriz noturna 2025.1](https://smd.ufc.br/wp-content/uploads/2025/10/matriz-smd-noturno-2025-1.pdf) tem 2.880 h em 9 semestres previstos, até 14. Projeto de Trabalho Final é do 8º semestre, e TCC do 9º. Os planos e o progresso dos turnos ficam separados.
 - Os dois turnos têm as mesmas 62 optativas cadastradas e os mesmos grupos: 4 eletivas do 4º, 3 do 5º, 3 do grupo especial de extensão, mais 576 h gerais (até 256 h livres). As horas de extensão dentro das disciplinas não são relançadas na UCEE.
+
+## Dança (Licenciatura, Fortaleza)
+
+- A [matriz 2026.2 do SIGAA](https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=790743120&lc=pt_BR) soma 3.200 h em 8 semestres previstos, até 12. São 1.504 h de disciplinas obrigatórias, 400 h em oito estágios de 50 h, 256 h de pré-projeto e projeto experimental, 112 h de atividades complementares, 224 h de UCEE e 704 h de optativas.
+- As 96 h de extensão dentro das obrigatórias não são lançadas novamente na UCEE. O [PPC anterior](https://si3.ufc.br/sigaa/verProducao?idProducao=3173104&key=9b8fcbe3d959e85a64704afdf5130c2e#page=78) ajuda a conferir subcargas de componentes mantidos. A carga optativa mínima e os estágios seguem a matriz atual; limite de livres e pré-requisitos das optativas não foram presumidos.

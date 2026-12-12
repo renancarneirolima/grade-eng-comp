@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js", "administracao-diurno.js", "ciencias-atuariais.js", "ciencias-contabeis.js", "ciencias-economicas.js", "financas.js", "secretariado-executivo.js", "medicina.js", "fisioterapia.js", "farmacia.js", "odontologia.js", "enfermagem.js", "ciencias-ambientais.js", "oceanografia.js", "direito-diurno.js", "direito-noturno.js", "pedagogia-diurno.js", "pedagogia-noturno.js", "educacao-fisica-abi.js", "smd-diurno.js", "smd-noturno.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js", "administracao-diurno.js", "ciencias-atuariais.js", "ciencias-contabeis.js", "ciencias-economicas.js", "financas.js", "secretariado-executivo.js", "medicina.js", "fisioterapia.js", "farmacia.js", "odontologia.js", "enfermagem.js", "ciencias-ambientais.js", "oceanografia.js", "direito-diurno.js", "direito-noturno.js", "pedagogia-diurno.js", "pedagogia-noturno.js", "educacao-fisica-abi.js", "smd-diurno.js", "smd-noturno.js", "danca-licenciatura.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -50,6 +50,7 @@ const matrices = runInNewContext(source + `\n[
   ["Letras – Português e Inglês", englishPortugueseCourses, englishPortugueseOptatives, englishPortugueseHoursById, 3486, 98, 5408],
   ["Letras – Português e Italiano", italianPortugueseCourses, italianPortugueseOptatives, italianPortugueseHoursById, 3412, 84, 4512],
   ["Dança (Bacharelado)", danceBscCourses, danceBscOptatives, danceBscHoursById, 2112, 104, 6048],
+  ["Dança (Licenciatura)", danceLicCourses, danceLicOptatives, danceLicHoursById, 2496, 97, 5536],
   ["Design de Moda", fashionCourses, fashionOptatives, fashionHoursById, 2416, 65, 3952],
   ["Gastronomia", gastronomyCourses, gastronomyOptatives, gastronomyHoursById, 2640, 66, 3936],
   ["Jornalismo", journalismCourses, journalismOptatives, journalismHoursById, 3008, 74, 4672],
@@ -102,6 +103,10 @@ for (const [name, required, elective, breakdown, requiredHours, electiveCount, e
       }
       if (name === "Cinema e Audiovisual" && /^opt-(ICA0200|ICA0201|ICA0498|ICA1274|ICA1285|ICA1485|ICA1486|ICA1487|ICA2573|ICA2574|ICA3594)$/.test(id)) {
         assert.equal(breakdown[id], undefined, id);
+        continue;
+      }
+      if (name === "Dança (Licenciatura)" && /^opt-(ICA0200|ICA0498|ICA2449|ICA2575|ICA3470|ICA3505|ICA3509|ICA3521|ICA3537)$/.test(id) && !breakdown[id]) {
+        assert.ok([32,64,96].includes(total), id);
         continue;
       }
       if (name === "Dança (Bacharelado)" && /^opt-(ICA0200|ICA0201|ICA0498|ICA2449|ICA2575|ICA3200|ICA3232|ICA3470|ICA3505|ICA3509|ICA3521|ICA3537)$/.test(id)) {
@@ -1352,4 +1357,20 @@ test("SMD noturno: catálogo compartilhado, períodos de TCC próprios", () => {
     [["SMD0111",8],["SMD0077",9]]);
   assert.deepEqual(Array.from(night.find(row => row[0] === "SMD0077")[6]), ["SMD0111"]);
   assert.ok(night.every(row => JSON.stringify(row.slice(4)) === JSON.stringify(byId.get(row[0]).slice(4))));
+});
+
+test("Dança licenciatura: oito estágios de 50 h, extensão e TCC", () => {
+  const [rows, opts, hours] = runInNewContext(source + "\n[danceLicCourses,danceLicOptatives,danceLicHoursById]");
+  const stages = rows.filter(row => row[2].startsWith("Estágio"));
+  const byId = new Map(rows.map(row => [row[0],row]));
+  assert.equal(stages.length, 8);
+  assert.ok(stages.every(row => row[5] === 50));
+  assert.deepEqual(Array.from(stages, row => row[3]), [1,2,3,4,5,6,7,8]);
+  assert.deepEqual(Array.from(byId.get("ICA3587")[6]), ["ICA3423"]);
+  assert.deepEqual(Array.from(byId.get("ICA3593")[6]), ["ICA3591"]);
+  assert.deepEqual(Array.from(byId.get("ICA1297")[6]), ["ICA3418"]);
+  assert.equal(rows.reduce((sum,row) => sum+hours[row[0]][2],0), 320);
+  assert.equal(rows.reduce((sum,row) => sum+row[5],704), 3200);
+  assert.ok(opts.some(row => row[2]==="ICA0406"));
+  assert.ok(!rows.some(row => /^PB009[012]$/.test(row[0])));
 });

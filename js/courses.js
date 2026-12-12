@@ -2014,6 +2014,37 @@
       sourceNote: "No Noturno, Projeto de Trabalho Final fica no 8º semestre e TCC no 9º. As optativas podem ser cursadas a partir do 2º semestre, conforme a orientação do curso.",
       sourceNoteLink: ["PPC, seção 3.4", "https://si3.ufc.br/sigaa/verProducao?idProducao=3450120&key=fb9d8765ea57f94f84203140f497fdc8#page=46"],
     },
+    {
+      id: "danca-licenciatura",
+      name: "Dança (Licenciatura)",
+      searchAliases: ["Dança Licenciatura", "Licenciatura em Dança"],
+      location: "Fortaleza",
+      courses: danceLicCourses,
+      optatives: danceLicOptatives,
+      hoursById: danceLicHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 704,
+      freeHours: 0,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["DAN0003", "EXT0059"],
+      practicalLabels: {
+        ...Object.fromEntries(Object.keys(danceLicHoursById).map((id) => [id, "Prática"])),
+        ...Object.fromEntries(danceLicRequired.filter(([, name]) => name.startsWith("Estágio")).map(([id]) => [id, "Prática de estágio"])),
+        DAN0003: "Atividades complementares",
+      },
+      electiveNotice: "O relatório de 2026.2 exige 704 h de optativas. O limite de optativas livres e os pré-requisitos de optativas não foram confirmados para essa matriz.",
+      guidance: {
+        EXT0059: ["Registre as 224 h validadas como ações de extensão. As 96 h nas disciplinas de Laboratório de Criação já fazem parte da carga dos cartões.",
+          "https://si3.ufc.br/sigaa/verProducao?idProducao=3173104&key=9b8fcbe3d959e85a64704afdf5130c2e#page=78", "Extensão no PPC"],
+        ICA3586: ["A matriz de 2026.2 inicia os estágios já no primeiro semestre, em oito etapas de 50 h.",
+          "https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=790743120&lc=pt_BR", "Estrutura no SIGAA"],
+      },
+      storagePrefix: "ufcPlanner:danca-licenciatura:2026.2:",
+      source: "https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=790743120&lc=pt_BR",
+      sourceNote: "Semestres e requisitos obrigatórios seguem a matriz de 2026.2. O PPC anterior ajuda a detalhar as cargas dos componentes mantidos; não foi usado para importar regras de matrícula antigas.",
+      sourceNoteLink: ["Projeto pedagógico", "https://si3.ufc.br/sigaa/verProducao?idProducao=3173104&key=9b8fcbe3d959e85a64704afdf5130c2e#page=78"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

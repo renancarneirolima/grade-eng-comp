@@ -3470,3 +3470,40 @@ body[data-theme="smd-noturno"] {
     background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
   }
 }
+
+body[data-theme="danca-licenciatura"] {
+  --ui-accent: #86564c;
+  --ui-title: #603b35;
+  --ui-muted-accent: #79574f;
+  --ui-soft: #f5e9e2;
+  --ui-hover: #fbf0e9;
+  --ui-border: #efdfd6;
+  --ui-outline: #bb978b;
+  --ui-glow: #faebe3;
+  --ui-shadow: #603b3526;
+  --paper: #fdf9f6;
+  --line: #f2e9e3;
+}
+[data-theme="danca-licenciatura"] {
+  --course-accent: #f3c59f;
+  --course-border: #c3a08d;
+  --banner-image: url("../assets/danca-licenciatura.svg?v=1");
+  --banner-color: linear-gradient(108deg, #392731, #66423f 66%, #8d5d50);
+}
+.planner-banner[data-theme="danca-licenciatura"] .course-nav :is(a, button) {
+  background: #67443f; border-color: #c3a08d;
+}
+.planner-banner[data-theme="danca-licenciatura"] .course-nav :is(a, button):hover { background: #825952; }
+.planner-banner[data-theme="danca-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f3c59f; }
+.planner-banner[data-theme="danca-licenciatura"] .course-nav span { background: #f3c59f; color: #603b35; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="danca-licenciatura"] {
+    background: linear-gradient(90deg, #392731fa 12%, #392731c9 60%, transparent 100%),
+      var(--banner-image) calc(100% + 26px) calc(50% + 20px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="danca-licenciatura"] {
+    background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
+  }
+}
