@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const { resolve } = require("node:path");
 
-const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js", "administracao-diurno.js"]
+const source = ["curriculos.js", "cargas-horarias.js", "mecanica.js", "eletrica.js", "alimentos.js", "ambiental.js", "civil.js", "renovaveis.js", "telecom.js", "metalurgica.js", "quimica.js", "biotecnologia.js", "ciencia-computacao.js", "ciencia-dados.js", "ciencias-biologicas-bacharelado.js", "ciencias-biologicas-licenciatura.js", "estatistica.js", "fisica-bacharelado.js", "fisica-licenciatura.js", "geografia-bacharelado.js", "geografia-licenciatura.js", "geologia.js", "matematica-bacharelado.js", "matematica-licenciatura.js", "quimica-bacharelado.js", "quimica-licenciatura.js", "agronomia.js", "economia-ecologica.js", "pesca.js", "zootecnia.js", "biblioteconomia.js", "sociais-bacharelado.js", "sociais-licenciatura.js", "historia.js", "letras-portugues.js", "letras-espanhol.js", "letras-ingles.js", "letras-portugues-alemao.js", "letras-portugues-espanhol.js", "letras-portugues-frances.js", "letras-portugues-ingles.js", "letras-portugues-italiano.js", "letras-libras-licenciatura.js", "cinema-audiovisual.js", "danca-bacharelado.js", "design-moda.js", "gastronomia.js", "jornalismo.js", "musica.js", "publicidade-propaganda.js", "teatro.js", "filosofia-bacharelado.js", "filosofia-licenciatura.js", "administracao-diurno.js", "ciencias-atuariais.js"]
   .map((name) => readFileSync(resolve(__dirname, "..", "js", name), "utf8")).join("\n");
 const matrices = runInNewContext(source + `\n[
   ["Computação", computingCourses, computingOptatives, computingHoursById, 3088, 58, 3616],
@@ -61,6 +61,7 @@ const matrices = runInNewContext(source + `\n[
   ["Cinema e Audiovisual", cinemaCourses, cinemaOptatives, cinemaHoursById, 1888, 103, 6112],
   ["Letras – Libras (Licenciatura)", librasCourses, librasOptatives, librasHoursById, 2600, 27, 1184],
   ["Administração (Diurno)", businessDayCourses, businessDayOptatives, businessDayHoursById, 2044, 47, 3008],
+  ["Ciências Atuariais", actuarialCourses, actuarialOptatives, actuarialHoursById, 2296, 33, 2112],
 ]`);
 
 for (const [name, required, elective, breakdown, requiredHours, electiveCount, electiveHours] of matrices) {
@@ -110,6 +111,10 @@ for (const [name, required, elective, breakdown, requiredHours, electiveCount, e
         continue;
       }
       if (name === "Administração (Diurno)" && id === "opt-ED0249") {
+        assert.equal(breakdown[id], undefined, id);
+        continue;
+      }
+      if (name === "Ciências Atuariais" && /^opt-(ED0115|ED0129|ED0187|ED0207|ED0245|ED0260|ED0423|ED0429|FNA0057)$/.test(id)) {
         assert.equal(breakdown[id], undefined, id);
         continue;
       }
@@ -1025,4 +1030,20 @@ test("Administração diurno: estágio, TCC e extensão", () => {
   assert.deepEqual(Array.from(opts.find(row=>row[2]==="ED0428")[3]), ["ED0392"]);
   assert.equal(opts.filter(row=>row[2]==="ED0214").length, 1);
   assert.equal(courses.reduce((sum, row) => sum + row[5], 960), 3004);
+});
+
+test("Atuária: TCC em duas etapas, correquisito e estágio não obrigatório", () => {
+  const [courses, opts, hours, coreq] = runInNewContext(source + "\n[actuarialCourses, actuarialOptatives, actuarialHoursById, actuarialCorequisites]");
+  const rows = new Map(courses.map(row => [row[0], row]));
+  assert.deepEqual(Array.from(rows.get("ED0259")[6]), ["ED0258"]);
+  assert.deepEqual(Array.from([rows.get("ED0258")[3], rows.get("ED0259")[3]]), [7,8]);
+  assert.deepEqual(Array.from(hours.ED0258), [36,36,0,0]);
+  assert.deepEqual(Array.from(hours.ED0259), [0,72,0,0]);
+  assert.deepEqual(Array.from(coreq.ED0142), ["ED0141"]);
+  assert.deepEqual(Array.from(rows.get("ED0142")[6]), ["ED0171"]);
+  assert.equal(rows.get("ED0142")[3], rows.get("ED0141")[3]);
+  assert.deepEqual(Array.from(opts.find(row => row[2] === "ED0145")[3]), ["ED0242","ED0239"]);
+  assert.equal(courses.some(row => /estágio/i.test(row[2])), false);
+  assert.deepEqual(Array.from(hours.EXT0009), [0,0,300,0]);
+  assert.equal(courses.reduce((sum, row) => sum + row[5], 704), 3000);
 });

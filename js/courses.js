@@ -1386,6 +1386,40 @@
       sourceAltLink: ["Matriz do Noturno", "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657452&lc=pt_BR"],
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3516700&key=72e844b77559bbbb51ec0805c2bd6587"],
     },
+    {
+      id: "ciencias-atuariais",
+      name: "Ciências Atuariais",
+      location: "Fortaleza",
+      courses: actuarialCourses,
+      optatives: actuarialOptatives,
+      hoursById: actuarialHoursById,
+      corequisites: actuarialCorequisites,
+      totalMinimum: 3000,
+      electiveMinimum: 704,
+      freeHours: 192,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["CAT0002", "EXT0009"],
+      practicalLabels: {
+        CAT0002: "Atividades complementares", ED0258: "Prática de TCC", ED0259: "Prática de TCC",
+      },
+      guidance: {
+        ED0142: ["Matemática Atuarial I consta como correquisito no programa oficial, mesmo sem aparecer no visualizador do SIGAA.",
+          "https://feaac.ufc.br/wp-content/uploads/2025/06/ppc-2019-catuariais-final-em-03-06-2025-programas-disciplinas-obrigatorias.pdf#page=50", "Programa da disciplina"],
+        ED0259: ["Na grade atual do SIGAA e no projeto pedagógico, o requisito é TCC I. Um relatório de 2023 ainda lista Teoria das Decisões Financeiras.",
+          "https://feaac.ufc.br/wp-content/uploads/2021/04/ppc-2019-catuariais.pdf#page=37", "Matriz do PPC"],
+        CAT0002: ["O estágio não é obrigatório. Horas de estágio podem entrar em Atividades Complementares se a coordenação validar.",
+          "https://feaac.ufc.br/wp-content/uploads/2021/04/ppc-2019-catuariais.pdf#page=29", "Regras do estágio"],
+      },
+      electiveNotice: "Das 704 h de optativas, até 192 h podem ser livres.",
+      electiveNotices: Object.fromEntries(actuarialElectives.map(([id, , , hours]) => [
+        "opt-" + id, hours ? "" : "Confira os pré-requisitos desta optativa no SIGAA; a matriz pública não os detalha.",
+      ])),
+      storagePrefix: "ufcPlanner:ciencias-atuariais:2019.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657451&lc=pt_BR",
+      sourceNote: "TCC em duas etapas, no 7º e no 8º semestre. Estágio não obrigatório.",
+      sourceNoteLink: ["Projeto pedagógico", "https://feaac.ufc.br/wp-content/uploads/2021/04/ppc-2019-catuariais.pdf#page=34"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

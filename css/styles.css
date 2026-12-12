@@ -2822,3 +2822,35 @@ body[data-course-theme="administracao-diurno"] {
       var(--banner-image) calc(100% + 25px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="ciencias-atuariais"] {
+  --ui-accent: #66466a;
+  --ui-title: #513753;
+  --ui-muted-accent: #67556a;
+  --ui-soft: #f1e9f2;
+  --ui-hover: #f8f3f6;
+  --ui-border: #e7dbe8;
+  --ui-outline: #ae93b4;
+  --ui-glow: #f3edf4;
+  --ui-shadow: #51375326;
+  --paper: #fcf8fa;
+  --line: #f0e8ed;
+}
+[data-theme="ciencias-atuariais"] {
+  --course-accent: #efd2a8;
+  --course-border: #bba6b5;
+  --banner-image: url("../assets/ciencias-atuariais.svg?v=1");
+  --banner-color: linear-gradient(108deg, #241a29, #43304b 66%, #694a68);
+}
+.planner-banner[data-theme="ciencias-atuariais"] .course-nav :is(a, button) {
+  background: #443047; border-color: #bda7b2;
+}
+.planner-banner[data-theme="ciencias-atuariais"] .course-nav :is(a, button):hover { background: #63466a; }
+.planner-banner[data-theme="ciencias-atuariais"] .course-nav :is(a, button):focus-visible { outline-color: #efd2a8; }
+.planner-banner[data-theme="ciencias-atuariais"] .course-nav span { background: #efd2a8; color: #443047; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencias-atuariais"] {
+    background: linear-gradient(90deg, #241a29fb 12%, #241a29c9 60%, transparent 100%),
+      var(--banner-image) calc(100% + 26px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
