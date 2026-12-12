@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 328" fill="none">
+  <defs>
+    <linearGradient id="map" x2="1000" y2="328" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#272c22"/><stop offset=".62" stop-color="#404939"/><stop offset="1" stop-color="#656644"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 38V0h38" stroke="#eee4b8" stroke-width=".65" opacity=".15"/>
+    </pattern>
+    <path id="contour" d="M-132 24C-115-47-84-56-49-62S-22-107 28-99s72 44 67 72 44 52 41 86-53 56-98 40-57 0-87-3-91-26-83-72Z"/>
+  </defs>
+  <path fill="url(#map)" d="M0 0h1000v328H0z"/><path fill="url(#grid)" d="M472 0h528v328H472z"/>
+  <g transform="translate(784 165) rotate(-9)">
+    <g stroke="#e8d697">
+      <use href="#contour" transform="scale(1.22)" opacity=".24"/><use href="#contour" transform="scale(1.06)" opacity=".46"/>
+      <use href="#contour" transform="scale(.89)" opacity=".61"/><use href="#contour" transform="scale(.73)" opacity=".74"/>
+      <use href="#contour" transform="scale(.57)" opacity=".74"/><use href="#contour" transform="scale(.41)" opacity=".64"/>
+      <use href="#contour" transform="scale(.26)" opacity=".52"/>
+    </g>
+    <path d="M-160 107c44-7 55-43 86-55 49-19 66 23 103 28 57 9 73-26 127-52M-84 56c19 0 35-15 40-27 8-21 2-38 24-55M97 66c-15 3-24 2-36-4-17-9-29-36-42-39" stroke="#9dccbc" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-160 107c44-7 55-43 86-55 49-19 66 23 103 28 57 9 73-26 127-52" stroke="#ddf0d1" stroke-width=".8"/>
+    <g transform="translate(16 -27)" stroke="#fff0ad">
+      <circle r="6" fill="#656644" stroke-width="1.6"/><circle r="1.6" fill="#fff0ad"/><path d="M-13 0h5M8 0h5M0-13v5m0 16v5"/>
+    </g>
+  </g>
+  <g transform="translate(955 51)" stroke="#f7e6ae" opacity=".82"><path d="M0-16l7 21-7-4-7 4Z" fill="#e4d49d"/><path d="M-12 14h24M0 10v8"/></g>
+  <path d="M590 275h42m-42 0v-4m21 4v-4m21 4v-4" stroke="#e8d697" opacity=".68"/>
+</svg>

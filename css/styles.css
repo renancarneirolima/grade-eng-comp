@@ -3142,3 +3142,35 @@ body[data-theme="enfermagem"] {
       var(--banner-image) calc(100% + 10px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-theme="ciencias-ambientais"] {
+  --ui-accent: #536043;
+  --ui-title: #39432e;
+  --ui-muted-accent: #58634d;
+  --ui-soft: #ecefe4;
+  --ui-hover: #f4f4e9;
+  --ui-border: #dfe4d4;
+  --ui-outline: #969f80;
+  --ui-glow: #eff1e6;
+  --ui-shadow: #39432e26;
+  --paper: #f8f9f3;
+  --line: #e9ecdf;
+}
+[data-theme="ciencias-ambientais"] {
+  --course-accent: #f0dfa4;
+  --course-border: #a5a986;
+  --banner-image: url("../assets/ciencias-ambientais.svg?v=1");
+  --banner-color: linear-gradient(108deg, #272c22, #404939 66%, #656644);
+}
+.planner-banner[data-theme="ciencias-ambientais"] .course-nav :is(a, button) {
+  background: #414b36; border-color: #a5a986;
+}
+.planner-banner[data-theme="ciencias-ambientais"] .course-nav :is(a, button):hover { background: #526345; }
+.planner-banner[data-theme="ciencias-ambientais"] .course-nav :is(a, button):focus-visible { outline-color: #f0dfa4; }
+.planner-banner[data-theme="ciencias-ambientais"] .course-nav span { background: #f0dfa4; color: #39432e; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencias-ambientais"] {
+    background: linear-gradient(90deg, #272c22fa 12%, #272c22ce 60%, transparent 100%),
+      var(--banner-image) calc(100% + 13px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

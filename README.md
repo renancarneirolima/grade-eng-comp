@@ -240,3 +240,9 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 - Matriz 2025.1: 4.480 h em 10 semestres previstos, até 15. São 2.976 h de disciplinas dos semestres 1–8, 896 h em dois internatos, 256 h em Práticas Interprofissionais em Atenção Hospitalar e CRUTAC, 64 h de monografia, 128 h de atividades complementares, 32 h de UCEE e 128 h de optativas (até 96 h livres).
 - Das 458 h de extensão, 426 h já estão nos componentes obrigatórios. O contador de UCEE registra as 32 h restantes. As 128 h de atividades complementares são exigidas para o Internato II conforme o manual.
 - [Estrutura SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657454&lc=pt_BR) e [PPC, Tabelas 3, 5 e 6](https://www.si3.ufc.br/sigaa/verProducao?idProducao=3448355&key=07daefd3a40d24cccc1ceea0cbf52b3b#page=59). Usamos a relação vigente de 32 optativas do SIGAA. Os cartões registram as divergências de pré-requisitos entre o SIGAA e a tabela do PPC.
+
+## Ciências Ambientais (Fortaleza)
+
+- Matriz 2025.1: 3.200 h em 8 semestres previstos, até 12. São 2.144 h de disciplinas obrigatórias (48 h de extensão), 192 h de estágio, 128 h de TCC em duas etapas, 112 h de atividades complementares, 272 h de UCEE e 352 h de optativas (até 128 h livres).
+- A carga de optativas segue o SIGAA e a Tabela 3 do PPC, não as 320 h citadas numa nota de rodapé. Oferta de optativas segue os 42 componentes no SIGAA; Relações Étnico-Raciais e Africanidades aparece no PPC, mas não nesse catálogo. O TCC II exige o TCC I conforme a seção 4.6 do PPC.
+- [Estrutura SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657503&lc=pt_BR) e [PPC do Labomar](https://labomar.ufc.br/wp-content/uploads/2025/11/ppc-ciencias-ambientais-2025.1.pdf#page=15).
