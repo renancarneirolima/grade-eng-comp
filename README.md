@@ -234,3 +234,9 @@ Embora o SIGAA reúna 480 h na categoria de optativas, apenas uma das seis modal
 A [matriz 2024.1 do SIGAA](https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=754066540&lc=pt_BR) e os Quadros 1 e 5 do [PPC vigente](https://www.si3.ufc.br/sigaa/verProducao?idProducao=2995870&key=2df5e5bd12000bb813b2e57efb673017#page=21) indicam 4.326 h: 3.136 h de disciplinas, 864 h de estágios (incluindo 160 h do CRUTAC), 32 h de TCC em duas etapas, 88 h de atividades complementares, 142 h de UCEE e 64 h de optativas. As 294 h de extensão dentro das disciplinas não são lançadas novamente na UCEE. O apêndice menciona 228 h em uma passagem, mas a grade vigente e a seção 9.2 confirmam 142 h.
 
 Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 optativas seguem o catálogo do SIGAA (não foi confirmado um limite de optativas livres); os requisitos identificados no PPC ficam visíveis antes de adicionar à grade.
+
+## Enfermagem (Fortaleza)
+
+- Matriz 2025.1: 4.480 h em 10 semestres previstos, até 15. São 2.976 h de disciplinas dos semestres 1–8, 896 h em dois internatos, 256 h em Práticas Interprofissionais em Atenção Hospitalar e CRUTAC, 64 h de monografia, 128 h de atividades complementares, 32 h de UCEE e 128 h de optativas (até 96 h livres).
+- Das 458 h de extensão, 426 h já estão nos componentes obrigatórios. O contador de UCEE registra as 32 h restantes. As 128 h de atividades complementares são exigidas para o Internato II conforme o manual.
+- [Estrutura SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657454&lc=pt_BR) e [PPC, Tabelas 3, 5 e 6](https://www.si3.ufc.br/sigaa/verProducao?idProducao=3448355&key=07daefd3a40d24cccc1ceea0cbf52b3b#page=59). Usamos a relação vigente de 32 optativas do SIGAA. Os cartões registram as divergências de pré-requisitos entre o SIGAA e a tabela do PPC.

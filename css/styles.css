@@ -3110,3 +3110,35 @@ body[data-course-theme="odontologia"] {
       var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-theme="enfermagem"] {
+  --ui-accent: #514f8c;
+  --ui-title: #343566;
+  --ui-muted-accent: #5a5980;
+  --ui-soft: #eeedf8;
+  --ui-hover: #f4f3fa;
+  --ui-border: #dfdef0;
+  --ui-outline: #9998c4;
+  --ui-glow: #f2f0fb;
+  --ui-shadow: #34356626;
+  --paper: #f9f8fd;
+  --line: #eae8f4;
+}
+[data-theme="enfermagem"] {
+  --course-accent: #f1dfa6;
+  --course-border: #9b9cd2;
+  --banner-image: url("../assets/enfermagem.svg?v=1");
+  --banner-color: linear-gradient(108deg, #222348, #34366c 66%, #53569a);
+}
+.planner-banner[data-theme="enfermagem"] .course-nav :is(a, button) {
+  background: #3b3c70; border-color: #a7a7dc;
+}
+.planner-banner[data-theme="enfermagem"] .course-nav :is(a, button):hover { background: #51538f; }
+.planner-banner[data-theme="enfermagem"] .course-nav :is(a, button):focus-visible { outline-color: #f1dfa6; }
+.planner-banner[data-theme="enfermagem"] .course-nav span { background: #f1dfa6; color: #343566; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="enfermagem"] {
+    background: linear-gradient(90deg, #222348fa 12%, #222348c8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 10px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
