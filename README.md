@@ -267,3 +267,8 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 
 - [Matriz de 2026.2 no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657468&lc=pt_BR) e [PPC, seção 7.2 e apêndices A/B](https://www.si3.ufc.br/sigaa/verProducao?idProducao=4074333&key=f2f39306a6880c7f97b8822f4dfd4018#page=65). São 3.200 h em 8 semestres previstos: 1.840 h obrigatórias, 400 h nos sete estágios, 64 h de TCC anual, 64 h de atividades complementares, 320 h de extensão e 512 h de optativas.
 - O catálogo tem 63 optativas. O PPC distribui a oferta em quatro eixos de aprofundamento, sem mínimo publicado por eixo. O contador de extensão inclui UCEE e ACCS validadas, sem duplicar estágio, TCC ou atividades complementares. O Estágio Integrador VII exige os cinco componentes de ensino.
+
+## Pedagogia (Noturno, Fortaleza)
+
+- [Matriz de 2026.2 no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657469&lc=pt_BR) e [PPC do Noturno](https://www.si3.ufc.br/sigaa/verProducao?idProducao=4019782&key=4cc3c480327f9064062919f4b24415b4#page=103). São 3.200 h em 10 semestres previstos, até 15: 1.840 h obrigatórias, 400 h nos sete estágios, 64 h de TCC anual a partir do 9º, 64 h de atividades complementares, 320 h de extensão e 512 h de optativas (até 192 h livres).
+- O catálogo do turno reúne 65 optativas. O PPC confirma equivalências para os códigos anteriores de Educação Infantil e Pesquisa Educacional I. O planejador segue os requisitos cadastrados; os cartões de estágios V e VI avisam sobre as exigências adicionais citadas no manual.

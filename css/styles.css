@@ -3322,3 +3322,40 @@ body[data-theme="pedagogia-diurno"] {
     background-position: 0 0, calc(100% + 49px) calc(50% + 20px), 0 0;
   }
 }
+
+body[data-theme="pedagogia-noturno"] {
+  --ui-accent: #435376;
+  --ui-title: #253653;
+  --ui-muted-accent: #4f607c;
+  --ui-soft: #e9eef5;
+  --ui-hover: #f0f4f8;
+  --ui-border: #dce5ef;
+  --ui-outline: #94a9c4;
+  --ui-glow: #ecf1f8;
+  --ui-shadow: #2c406326;
+  --paper: #f9fbfe;
+  --line: #e8eef5;
+}
+[data-theme="pedagogia-noturno"] {
+  --course-accent: #f2d7a4;
+  --course-border: #9bacce;
+  --banner-image: url("../assets/pedagogia-noturno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #212f4b, #384f76 66%, #4f6489);
+}
+.planner-banner[data-theme="pedagogia-noturno"] .course-nav :is(a, button) {
+  background: #354c70; border-color: #9bacce;
+}
+.planner-banner[data-theme="pedagogia-noturno"] .course-nav :is(a, button):hover { background: #4b6085; }
+.planner-banner[data-theme="pedagogia-noturno"] .course-nav :is(a, button):focus-visible { outline-color: #f2d7a4; }
+.planner-banner[data-theme="pedagogia-noturno"] .course-nav span { background: #f2d7a4; color: #253653; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="pedagogia-noturno"] {
+    background: linear-gradient(90deg, #212f4bfa 12%, #212f4bc9 60%, transparent 100%),
+      var(--banner-image) calc(100% + 16px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="pedagogia-noturno"] {
+    background-position: 0 0, calc(100% + 41px) calc(50% + 20px), 0 0;
+  }
+}
