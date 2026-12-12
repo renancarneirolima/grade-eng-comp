@@ -3433,3 +3433,40 @@ body[data-theme="smd-diurno"] {
     background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
   }
 }
+
+body[data-theme="smd-noturno"] {
+  --ui-accent: #306c71;
+  --ui-title: #234a52;
+  --ui-muted-accent: #4f6f74;
+  --ui-soft: #e6f0ef;
+  --ui-hover: #eef6f5;
+  --ui-border: #dbe9e7;
+  --ui-outline: #8caeb3;
+  --ui-glow: #edf5f5;
+  --ui-shadow: #214a5526;
+  --paper: #f9fcfc;
+  --line: #e9f1f1;
+}
+[data-theme="smd-noturno"] {
+  --course-accent: #b3e4d0;
+  --course-border: #80bdbb;
+  --banner-image: url("../assets/smd-noturno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #1e2b40, #234850 66%, #345b62);
+}
+.planner-banner[data-theme="smd-noturno"] .course-nav :is(a, button) {
+  background: #264750; border-color: #80bdbb;
+}
+.planner-banner[data-theme="smd-noturno"] .course-nav :is(a, button):hover { background: #386169; }
+.planner-banner[data-theme="smd-noturno"] .course-nav :is(a, button):focus-visible { outline-color: #b3e4d0; }
+.planner-banner[data-theme="smd-noturno"] .course-nav span { background: #b3e4d0; color: #234a52; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="smd-noturno"] {
+    background: linear-gradient(90deg, #1e2b40fa 12%, #1e2b40c9 60%, transparent 100%),
+      var(--banner-image) calc(100% + 26px) calc(50% + 20px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="smd-noturno"] {
+    background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
+  }
+}

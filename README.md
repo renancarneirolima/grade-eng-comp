@@ -283,3 +283,8 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 - [Matriz de 2025.1](https://smd.ufc.br/wp-content/uploads/2025/10/matriz-smd-diurno-2025-1.pdf) e [PPC, seção 3.4](https://si3.ufc.br/sigaa/verProducao?idProducao=3450118&key=2b98286a810a184a7c65c7e2c0b861fc#page=46): 2.880 h em 8 semestres previstos, até 12. São 1.344 h de disciplinas obrigatórias, 128 h de TCC, 128 h de atividades complementares, 64 h de UCEE e 1.216 h de optativas/eletivas.
 - As 1.216 h incluem 4 eletivas do 4º semestre (256 h), 3 do 5º (192 h), 3 do grupo especial de extensão (192 h) e 576 h gerais. Excedentes dos grupos só contam uma vez, nas gerais. O PPC e a matriz apontam até 256 h livres, apesar das 128 h citadas pelo guia geral.
 - Das 288 h de extensão, 176 h já estão nas obrigatórias, 48 h vêm das três disciplinas do grupo especial e 64 h são registradas na UCEE. O catálogo inclui os componentes que o relatório público do SIGAA acrescentou ao PDF.
+
+## Sistemas e Mídias Digitais (Noturno, Fortaleza)
+
+- A [matriz noturna 2025.1](https://smd.ufc.br/wp-content/uploads/2025/10/matriz-smd-noturno-2025-1.pdf) tem 2.880 h em 9 semestres previstos, até 14. Projeto de Trabalho Final é do 8º semestre, e TCC do 9º. Os planos e o progresso dos turnos ficam separados.
+- Os dois turnos têm as mesmas 62 optativas cadastradas e os mesmos grupos: 4 eletivas do 4º, 3 do 5º, 3 do grupo especial de extensão, mais 576 h gerais (até 256 h livres). As horas de extensão dentro das disciplinas não são relançadas na UCEE.
