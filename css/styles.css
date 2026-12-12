@@ -3285,3 +3285,40 @@ body[data-theme="direito-noturno"] {
     background-position: 0 0, calc(100% + 45px) calc(50% + 25px), 0 0;
   }
 }
+
+body[data-theme="pedagogia-diurno"] {
+  --ui-accent: #426749;
+  --ui-title: #2e4b33;
+  --ui-muted-accent: #526854;
+  --ui-soft: #eaf0e5;
+  --ui-hover: #f0f4ed;
+  --ui-border: #dce7d8;
+  --ui-outline: #91ab8d;
+  --ui-glow: #edf3e8;
+  --ui-shadow: #2e4b3326;
+  --paper: #fafbf6;
+  --line: #e9eee4;
+}
+[data-theme="pedagogia-diurno"] {
+  --course-accent: #f2d8a0;
+  --course-border: #a9b99a;
+  --banner-image: url("../assets/pedagogia-diurno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #23382c, #365743 66%, #4f6e50);
+}
+.planner-banner[data-theme="pedagogia-diurno"] .course-nav :is(a, button) {
+  background: #3b5b44; border-color: #a9b99a;
+}
+.planner-banner[data-theme="pedagogia-diurno"] .course-nav :is(a, button):hover { background: #52705a; }
+.planner-banner[data-theme="pedagogia-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #f2d8a0; }
+.planner-banner[data-theme="pedagogia-diurno"] .course-nav span { background: #f2d8a0; color: #2e4b33; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="pedagogia-diurno"] {
+    background: linear-gradient(90deg, #23382cfa 12%, #23382cbd 60%, transparent 100%),
+      var(--banner-image) calc(100% + 22px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="pedagogia-diurno"] {
+    background-position: 0 0, calc(100% + 49px) calc(50% + 20px), 0 0;
+  }
+}

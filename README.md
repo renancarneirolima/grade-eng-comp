@@ -262,3 +262,8 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 ## Direito (Noturno, Fortaleza)
 
 - [Matriz noturna 2007.1 no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657443&lc=pt_BR): as mesmas obrigatórias e 3.712 h do diurno, com 50 optativas no catálogo em vez de 52. São 416 h de optativas para integralizar. Os planos dos dois turnos são guardados separadamente.
+
+## Pedagogia (Diurno, Fortaleza)
+
+- [Matriz de 2026.2 no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657468&lc=pt_BR) e [PPC, seção 7.2 e apêndices A/B](https://www.si3.ufc.br/sigaa/verProducao?idProducao=4074333&key=f2f39306a6880c7f97b8822f4dfd4018#page=65). São 3.200 h em 8 semestres previstos: 1.840 h obrigatórias, 400 h nos sete estágios, 64 h de TCC anual, 64 h de atividades complementares, 320 h de extensão e 512 h de optativas.
+- O catálogo tem 63 optativas. O PPC distribui a oferta em quatro eixos de aprofundamento, sem mínimo publicado por eixo. O contador de extensão inclui UCEE e ACCS validadas, sem duplicar estágio, TCC ou atividades complementares. O Estágio Integrador VII exige os cinco componentes de ensino.
