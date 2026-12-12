@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="motion" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d2a42"/><stop offset=".63" stop-color="#344d62"/><stop offset="1" stop-color="#58788d"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32h32V0" stroke="#b5d1d5" stroke-opacity=".14"/>
+    </pattern>
+  </defs>
+  <path fill="url(#motion)" d="M0 0h1200v360H0z"/>
+  <path fill="url(#grid)" d="M650 0h550v360H650z"/>
+  <g transform="translate(966 174)">
+    <circle r="109" stroke="#c1d4d1" stroke-width="2" stroke-dasharray="2 7" opacity=".65"/>
+    <path d="M47-97A108 108 0 0 1 104 30l-15-8m15 8 9-14" stroke="#f0be93" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m-67-132 54 92c4 7 6 15 6 24 0 8-4 16-10 20-8 5-18 3-25-3-4-3-8-5-13-6-9 0-18-5-22-13-4-7-3-15 2-22 3-4 3-9 0-14l-51-63z" fill="#bed5d5" stroke="#e1edeb" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-35 12c9-7 19-9 26-6 8 4 8 14 2 21l-18 29-41 76-44-16 54-89c6-10 14-12 21-15Z" fill="#96b4bf" stroke="#d5e5e6" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-29-13 29-38m-58 25 52 81" stroke="#f0be93" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle cx="-29" cy="-13" r="7" fill="#f0be93" stroke="#344d62" stroke-width="2"/>
+  </g>
+</svg>

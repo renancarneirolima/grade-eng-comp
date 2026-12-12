@@ -1574,6 +1574,42 @@
       sourceNote: "Internato e extensão rural (CRUTAC) contam separadamente. Não há TCC obrigatório.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.medicina.ufc.br/wp-content/uploads/2026/02/PPC_2024.2_Com_modificacao_apos_revisao-1_compressed.pdf#page=56"],
     },
+    {
+      id: "fisioterapia",
+      name: "Fisioterapia",
+      location: "Fortaleza",
+      courses: physioCourses,
+      optatives: physioOptatives,
+      hoursById: physioHoursById,
+      totalMinimum: 4357,
+      electiveMinimum: 128,
+      freeHours: 64,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      continuousOrder: ["FST0002", "EXT0095"],
+      practicalLabels: {
+        ...Object.fromEntries(physioRequired.map(([id]) => [id, "Prática"])),
+        ...Object.fromEntries(physioElectives.map(([id]) => ["opt-" + id, "Prática"])),
+        FST0002: "Atividades complementares",
+        FIS0093: "Prática de estágio",
+      },
+      guidance: {
+        FIS0093: ["As 896 h são distribuídas pelo 9º e 10º semestres. Além dos pré-requisitos cadastrados, o regimento orienta concluir os módulos até o 8º antes de iniciar.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3364285&key=5fa271b2db5bfdb32ff32e77f7a11e05#page=210", "Regimento de estágio"],
+        EXT0095: ["Registre as horas aprovadas pela coordenação para a UCEE. As 64 h de extensão das obrigatórias já estão nas respectivas disciplinas.",
+          "https://fisioterapia.ufc.br/wp-content/uploads/2025/03/ppc-curso-de-fisioterapia-2022-para-cadastro-sigaa-25.11.pdf#page=70", "Quadro de cargas"],
+      },
+      electiveNotice: "Das 128 h optativas, até 64 h podem ser livres. Horas de extensão da optativa não são abatidas automaticamente da UCEE.",
+      electiveNotices: {
+        ...Object.fromEntries(physioOptatives.map(([, , id]) => ["opt-" + id, ""])),
+        "opt-FIS0043": "O SIGAA lista duas optativas de Cosmetologia, com cargas detalhadas distintas. Confirme eventual equivalência antes de cursar ambas.",
+        "opt-FIS0085": "O SIGAA lista duas optativas de Cosmetologia, com cargas detalhadas distintas. Confirme eventual equivalência antes de cursar ambas.",
+      },
+      storagePrefix: "ufcPlanner:fisioterapia:2025.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657505&lc=pt_BR",
+      sourceNote: "O estágio começa no 9º semestre e termina no 10º.",
+      sourceNoteLink: ["Projeto pedagógico", "https://fisioterapia.ufc.br/wp-content/uploads/2025/03/ppc-curso-de-fisioterapia-2022-para-cadastro-sigaa-25.11.pdf#page=61"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

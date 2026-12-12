@@ -3014,3 +3014,35 @@ body[data-course-theme="medicina"] {
       var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="fisioterapia"] {
+  --ui-accent: #48667c;
+  --ui-title: #334f66;
+  --ui-muted-accent: #526b7d;
+  --ui-soft: #ebf0f4;
+  --ui-hover: #f4f7f9;
+  --ui-border: #dce8ee;
+  --ui-outline: #8ba3b7;
+  --ui-glow: #edf5f7;
+  --ui-shadow: #334f6626;
+  --paper: #f6fafb;
+  --line: #e7f0f3;
+}
+[data-theme="fisioterapia"] {
+  --course-accent: #f0be93;
+  --course-border: #9cb9c5;
+  --banner-image: url("../assets/fisioterapia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #1d2a42, #344d62 66%, #58788d);
+}
+.planner-banner[data-theme="fisioterapia"] .course-nav :is(a, button) {
+  background: #344d64; border-color: #92b1bf;
+}
+.planner-banner[data-theme="fisioterapia"] .course-nav :is(a, button):hover { background: #48667a; }
+.planner-banner[data-theme="fisioterapia"] .course-nav :is(a, button):focus-visible { outline-color: #f0be93; }
+.planner-banner[data-theme="fisioterapia"] .course-nav span { background: #f0be93; color: #344d64; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="fisioterapia"] {
+    background: linear-gradient(90deg, #1d2a42fa 12%, #1d2a42c8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
