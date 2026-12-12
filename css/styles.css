@@ -3174,3 +3174,40 @@ body[data-theme="ciencias-ambientais"] {
       var(--banner-image) calc(100% + 13px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-theme="oceanografia"] {
+  --ui-accent: #245876;
+  --ui-title: #183d57;
+  --ui-muted-accent: #426273;
+  --ui-soft: #e6eff4;
+  --ui-hover: #edf5f7;
+  --ui-border: #d3e2ec;
+  --ui-outline: #87a8be;
+  --ui-glow: #e9f2f6;
+  --ui-shadow: #183d5726;
+  --paper: #f5fafb;
+  --line: #e5eef3;
+}
+[data-theme="oceanografia"] {
+  --course-accent: #f1be76;
+  --course-border: #8eb3c8;
+  --banner-image: url("../assets/oceanografia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #102a40, #164365 66%, #205a79);
+}
+.planner-banner[data-theme="oceanografia"] .course-nav :is(a, button) {
+  background: #234e6a; border-color: #8eb3c8;
+}
+.planner-banner[data-theme="oceanografia"] .course-nav :is(a, button):hover { background: #366883; }
+.planner-banner[data-theme="oceanografia"] .course-nav :is(a, button):focus-visible { outline-color: #f1be76; }
+.planner-banner[data-theme="oceanografia"] .course-nav span { background: #f1be76; color: #183d57; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="oceanografia"] {
+    background: linear-gradient(90deg, #102a40fa 12%, #102a40c8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 16px) calc(50% + 24px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="oceanografia"] {
+    background-position: 0 0, calc(100% + 52px) calc(50% + 24px), 0 0;
+  }
+}

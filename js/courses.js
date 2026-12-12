@@ -1749,6 +1749,46 @@
       sourceNote: "As 352 h de optativas seguem o SIGAA e a Tabela 3 do projeto pedagógico.",
       sourceNoteLink: ["Projeto pedagógico", "https://labomar.ufc.br/wp-content/uploads/2025/11/ppc-ciencias-ambientais-2025.1.pdf#page=15"],
     },
+    {
+      id: "oceanografia",
+      name: "Oceanografia",
+      location: "Fortaleza",
+      courses: oceanCourses,
+      optatives: oceanOptatives,
+      hoursById: oceanHoursById,
+      totalMinimum: 3200,
+      electiveMinimum: 480,
+      freeHours: 80,
+      initialSemesters: 8,
+      officialMaximumSemesters: 12,
+      continuousOrder: ["OCEA0002", "EXT0081", "VE0035"],
+      practicalLabels: {
+        OCEA0002: "Atividades complementares",
+        VE0035: "Horas de embarque",
+        "opt-LAB0093": "Prática de estágio",
+      },
+      corequisites: { "opt-VE0063": ["LAB0073"] },
+      guidance: {
+        OCEA0002: ["Registre 116 h de atividades complementares. As 100 h de embarque são obrigatórias e têm contador separado.",
+          "https://labomar.ufc.br/wp-content/uploads/2025/09/ppc-25-1-oceano-equivalenciasincluidas.pdf#page=40", "Projeto pedagógico"],
+        EXT0081: ["Registre 184 h de ações de extensão validadas. As 136 h de extensão nas obrigatórias já entram na carga delas.",
+          "https://labomar.ufc.br/wp-content/uploads/2025/09/ppc-25-1-oceano-equivalenciasincluidas.pdf#page=23", "Projeto pedagógico"],
+        VE0035: ["Registre as horas de embarque supervisionado validadas pela coordenação. O embarque não é o Estágio Curricular optativo.",
+          "https://labomar.ufc.br/wp-content/uploads/2025/09/ppc-25-1-oceano-equivalenciasincluidas.pdf#page=40", "Projeto pedagógico"],
+      },
+      electiveNotice: "Das 480 h optativas, até 80 h podem ser livres. O estágio de 64 h é optativo.",
+      electiveNotices: {
+        ...Object.fromEntries(oceanOptatives.map(([, , id]) => ["opt-" + id, ""])),
+        ...Object.fromEntries(["LAB0045", "LAB0102", "LAB0104", "VE0057"].map((id) =>
+          ["opt-" + id, "Consta no catálogo atual do SIGAA. Confirme eventuais pré-requisitos com a coordenação."],
+        )),
+        "opt-LAB0088": "Uma versão do PPC cita um correquisito de outra matriz, ausente na versão do SIGAA. Confirme com a coordenação antes da matrícula.",
+      },
+      storagePrefix: "ufcPlanner:oceanografia:2025.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657497&lc=pt_BR",
+      sourceNote: "A lista segue o SIGAA. O projeto pedagógico detalha a extensão, o embarque e o estágio optativo.",
+      sourceNoteLink: ["Projeto pedagógico", "https://labomar.ufc.br/wp-content/uploads/2025/09/ppc-25-1-oceano-equivalenciasincluidas.pdf#page=17"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

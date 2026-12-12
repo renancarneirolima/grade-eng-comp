@@ -246,3 +246,9 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 - Matriz 2025.1: 3.200 h em 8 semestres previstos, até 12. São 2.144 h de disciplinas obrigatórias (48 h de extensão), 192 h de estágio, 128 h de TCC em duas etapas, 112 h de atividades complementares, 272 h de UCEE e 352 h de optativas (até 128 h livres).
 - A carga de optativas segue o SIGAA e a Tabela 3 do PPC, não as 320 h citadas numa nota de rodapé. Oferta de optativas segue os 42 componentes no SIGAA; Relações Étnico-Raciais e Africanidades aparece no PPC, mas não nesse catálogo. O TCC II exige o TCC I conforme a seção 4.6 do PPC.
 - [Estrutura SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657503&lc=pt_BR) e [PPC do Labomar](https://labomar.ufc.br/wp-content/uploads/2025/11/ppc-ciencias-ambientais-2025.1.pdf#page=15).
+
+## Oceanografia (Fortaleza)
+
+- Matriz 2025.1: 3.200 h em 8 semestres previstos, até 12. São 2.192 h de disciplinas obrigatórias, 128 h de TCC (32 + 96), 116 h de atividades complementares, 100 h de embarque supervisionado, 184 h de UCEE e 480 h de optativas (até 80 h livres).
+- As 136 h de extensão das obrigatórias não são somadas de novo no contador de UCEE. O estágio curricular de 64 h é optativo, distinto do embarque obrigatório.
+- [SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657497&lc=pt_BR) e [PPC do Labomar](https://labomar.ufc.br/wp-content/uploads/2025/09/ppc-25-1-oceano-equivalenciasincluidas.pdf#page=17). O relatório e as fichas da matriz vigente prevalecem nas divergências de códigos e cargas; Tópicos Especiais IV tem duas opções distintas (32 h e 64 h).
