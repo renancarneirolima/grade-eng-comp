@@ -2854,3 +2854,35 @@ body[data-course-theme="ciencias-atuariais"] {
       var(--banner-image) calc(100% + 26px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="ciencias-contabeis"] {
+  --ui-accent: #3e6455;
+  --ui-title: #2b5145;
+  --ui-muted-accent: #4f665e;
+  --ui-soft: #e8f0e8;
+  --ui-hover: #f2f6ef;
+  --ui-border: #d9e5da;
+  --ui-outline: #89aba0;
+  --ui-glow: #eef4ed;
+  --ui-shadow: #2b514526;
+  --paper: #f8f9f1;
+  --line: #e9eee5;
+}
+[data-theme="ciencias-contabeis"] {
+  --course-accent: #e8c69c;
+  --course-border: #a4b3a1;
+  --banner-image: url("../assets/ciencias-contabeis.svg?v=1");
+  --banner-color: linear-gradient(108deg, #172827, #24433e 66%, #46685c);
+}
+.planner-banner[data-theme="ciencias-contabeis"] .course-nav :is(a, button) {
+  background: #29463d; border-color: #a5b7a4;
+}
+.planner-banner[data-theme="ciencias-contabeis"] .course-nav :is(a, button):hover { background: #416657; }
+.planner-banner[data-theme="ciencias-contabeis"] .course-nav :is(a, button):focus-visible { outline-color: #e8c69c; }
+.planner-banner[data-theme="ciencias-contabeis"] .course-nav span { background: #e8c69c; color: #29463d; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="ciencias-contabeis"] {
+    background: linear-gradient(90deg, #172827fa 12%, #172827c8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

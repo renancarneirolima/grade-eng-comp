@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="cover" x2="1200" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172827"/><stop offset=".59" stop-color="#24433e"/><stop offset="1" stop-color="#46685c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#cover)" d="M0 0h1200v360H0z"/>
+  <g transform="translate(740 25) rotate(-7 188 142)">
+    <rect x="15" y="17" width="380" height="288" rx="7" fill="#122320" opacity=".56"/>
+    <rect width="380" height="288" rx="8" fill="#758d75"/>
+    <path d="M14 15h160q16 0 16 9v244q-88-14-176 0zm352 0H206q-16 0-16 9v244q88-14 176 0z" fill="#e8e3cb"/>
+    <path d="M190 23v245" stroke="#9f9e88" stroke-width="2"/>
+    <path d="M29 58h145m-145 36h145m-145 27h145m-145 27h145m-145 27h145m-145 27h145m-145 27h145m30-171h144m-144 36h144m-144 27h144m-144 27h144m-144 27h144m-144 27h144m-144 27h144M114 58v170m27-170v170M279 58v170m32-170v170" stroke="#5a7364" opacity=".55"/>
+    <path d="M37 42h64m113 0h60m-237 37h47m-47 28h36m-36 26h45m-45 29h34m-34 27h56m-55 25h48m128-135h41m-41 28h48m-48 26h35m-35 29h43m-43 27h36m-36 25h51" stroke="#40594d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M119 80h10m18 27h13m-41 27h13m-12 28h10m17 27h15m-43 25h10m158-134h13m17 28h15m-44 26h11m16 28h14m-43 27h12m17 27h11" stroke="#9e5345" stroke-width="3" stroke-linecap="round"/>
+    <path d="M338 12v47l-9-6-9 6V12" fill="#ad6455"/>
+  </g>
+</svg>
