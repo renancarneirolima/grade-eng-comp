@@ -3396,3 +3396,40 @@ body[data-theme="educacao-fisica-abi"] {
     background-position: 0 0, calc(100% + 51px) calc(50% + 21px), 0 0;
   }
 }
+
+body[data-theme="smd-diurno"] {
+  --ui-accent: #5d4683;
+  --ui-title: #3c2e62;
+  --ui-muted-accent: #665982;
+  --ui-soft: #f0eaf7;
+  --ui-hover: #f6effa;
+  --ui-border: #e9dff1;
+  --ui-outline: #ac9ec9;
+  --ui-glow: #f2ecf8;
+  --ui-shadow: #45337626;
+  --paper: #fdfaff;
+  --line: #f0eaf6;
+}
+[data-theme="smd-diurno"] {
+  --course-accent: #f2bba5;
+  --course-border: #baabdc;
+  --banner-image: url("../assets/smd-diurno.svg?v=1");
+  --banner-color: linear-gradient(108deg, #2b234a, #513b71 66%, #6f507e);
+}
+.planner-banner[data-theme="smd-diurno"] .course-nav :is(a, button) {
+  background: #493763; border-color: #baabdc;
+}
+.planner-banner[data-theme="smd-diurno"] .course-nav :is(a, button):hover { background: #654c81; }
+.planner-banner[data-theme="smd-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #f2bba5; }
+.planner-banner[data-theme="smd-diurno"] .course-nav span { background: #f2bba5; color: #3c2e62; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="smd-diurno"] {
+    background: linear-gradient(90deg, #2b234afa 12%, #2b234ac9 60%, transparent 100%),
+      var(--banner-image) calc(100% + 26px) calc(50% + 20px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="smd-diurno"] {
+    background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
+  }
+}

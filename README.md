@@ -277,3 +277,9 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 
 - [Etapa comum de 2025.1 no SIGAA](https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=769432750&lc=pt_BR), [PPC compartilhado](https://si3.ufc.br/sigaa/verProducao?idProducao=3968048&key=a6202d9eafbb8de4b19a6dc234796f23#page=43). São 1.696 h em 32 componentes obrigatórios, distribuídos em 4 semestres. Não há optativas, UCEE ou atividades complementares separadas na matriz da etapa comum.
 - ABI é o ingresso comum, não uma titulação. A escolha entre Bacharelado e Licenciatura é feita a partir do 4º semestre, após cursar 1.280 h de componentes da etapa comum, sem contar extensão nem atividades complementares.
+
+## Sistemas e Mídias Digitais (Diurno, Fortaleza)
+
+- [Matriz de 2025.1](https://smd.ufc.br/wp-content/uploads/2025/10/matriz-smd-diurno-2025-1.pdf) e [PPC, seção 3.4](https://si3.ufc.br/sigaa/verProducao?idProducao=3450118&key=2b98286a810a184a7c65c7e2c0b861fc#page=46): 2.880 h em 8 semestres previstos, até 12. São 1.344 h de disciplinas obrigatórias, 128 h de TCC, 128 h de atividades complementares, 64 h de UCEE e 1.216 h de optativas/eletivas.
+- As 1.216 h incluem 4 eletivas do 4º semestre (256 h), 3 do 5º (192 h), 3 do grupo especial de extensão (192 h) e 576 h gerais. Excedentes dos grupos só contam uma vez, nas gerais. O PPC e a matriz apontam até 256 h livres, apesar das 128 h citadas pelo guia geral.
+- Das 288 h de extensão, 176 h já estão nas obrigatórias, 48 h vêm das três disciplinas do grupo especial e 64 h são registradas na UCEE. O catálogo inclui os componentes que o relatório público do SIGAA acrescentou ao PDF.
