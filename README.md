@@ -272,3 +272,8 @@ Os estágios e TCCs seguem os requisitos cadastrados na matriz vigente. As 19 op
 
 - [Matriz de 2026.2 no SIGAA](https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657469&lc=pt_BR) e [PPC do Noturno](https://www.si3.ufc.br/sigaa/verProducao?idProducao=4019782&key=4cc3c480327f9064062919f4b24415b4#page=103). São 3.200 h em 10 semestres previstos, até 15: 1.840 h obrigatórias, 400 h nos sete estágios, 64 h de TCC anual a partir do 9º, 64 h de atividades complementares, 320 h de extensão e 512 h de optativas (até 192 h livres).
 - O catálogo do turno reúne 65 optativas. O PPC confirma equivalências para os códigos anteriores de Educação Infantil e Pesquisa Educacional I. O planejador segue os requisitos cadastrados; os cartões de estágios V e VI avisam sobre as exigências adicionais citadas no manual.
+
+## Educação Física (ABI, Fortaleza)
+
+- [Etapa comum de 2025.1 no SIGAA](https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=769432750&lc=pt_BR), [PPC compartilhado](https://si3.ufc.br/sigaa/verProducao?idProducao=3968048&key=a6202d9eafbb8de4b19a6dc234796f23#page=43). São 1.696 h em 32 componentes obrigatórios, distribuídos em 4 semestres. Não há optativas, UCEE ou atividades complementares separadas na matriz da etapa comum.
+- ABI é o ingresso comum, não uma titulação. A escolha entre Bacharelado e Licenciatura é feita a partir do 4º semestre, após cursar 1.280 h de componentes da etapa comum, sem contar extensão nem atividades complementares.

@@ -3359,3 +3359,40 @@ body[data-theme="pedagogia-noturno"] {
     background-position: 0 0, calc(100% + 41px) calc(50% + 20px), 0 0;
   }
 }
+
+body[data-theme="educacao-fisica-abi"] {
+  --ui-accent: #875335;
+  --ui-title: #5c3826;
+  --ui-muted-accent: #795642;
+  --ui-soft: #f4ebe3;
+  --ui-hover: #faf2ea;
+  --ui-border: #eedfd4;
+  --ui-outline: #baa08d;
+  --ui-glow: #f8ede3;
+  --ui-shadow: #5c382626;
+  --paper: #fdfaf5;
+  --line: #f0e8dd;
+}
+[data-theme="educacao-fisica-abi"] {
+  --course-accent: #f3d49c;
+  --course-border: #c4a58a;
+  --banner-image: url("../assets/educacao-fisica-abi.svg?v=1");
+  --banner-color: linear-gradient(108deg, #36271e, #5c3826 66%, #84563d);
+}
+.planner-banner[data-theme="educacao-fisica-abi"] .course-nav :is(a, button) {
+  background: #674632; border-color: #c4a58a;
+}
+.planner-banner[data-theme="educacao-fisica-abi"] .course-nav :is(a, button):hover { background: #815c45; }
+.planner-banner[data-theme="educacao-fisica-abi"] .course-nav :is(a, button):focus-visible { outline-color: #f3d49c; }
+.planner-banner[data-theme="educacao-fisica-abi"] .course-nav span { background: #f3d49c; color: #5c3826; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="educacao-fisica-abi"] {
+    background: linear-gradient(90deg, #36271efa 12%, #36271ec9 60%, transparent 100%),
+      var(--banner-image) calc(100% + 24px) calc(50% + 19px) / auto 101% no-repeat, var(--banner-color);
+  }
+}
+@media (max-width: 350px) {
+  .planner-banner[data-theme="educacao-fisica-abi"] {
+    background-position: 0 0, calc(100% + 51px) calc(50% + 21px), 0 0;
+  }
+}

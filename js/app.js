@@ -1130,6 +1130,7 @@ resetButton.onclick = () => {
   resetButton.textContent = "Tem certeza?";
   resetConfirmationTimer = setTimeout(resetButtonLabel, 8000);
 };
+document.querySelector("#optatives").hidden = !optativeById.size && !config.electiveMinimum && !config.freeHours;
 document.querySelector("#optatives").textContent = config.electivesLabel ?? "Optativas";
 document.querySelector("#optatives").onclick = () => openOptatives();
 document.querySelector("#add-semester").onclick = () => {

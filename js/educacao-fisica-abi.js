@@ -1,0 +1,40 @@
+// Educação Física (ABI) da UFC, Fortaleza, 2025.1 (SIGAA 769432750), etapa comum.
+const physicalAbiRequired = [
+  ["IEF0178", "Pedagogia do Esporte", 1, [16, 16, 0, 0], []],
+  ["IEF0186", "Anatomia Humana Aplicada à Educação Física", 1, [32, 32, 0, 0], []],
+  ["IEF0323", "Fundamentos Filosóficos da Educação Física e do Esporte", 1, [52, 12, 0, 0], []],
+  ["IEF0325", "Introdução à Universidade e ao Campo da Educação Física", 1, [32, 0, 0, 0], []],
+  ["IEF0326", "Bioquímica Aplicada à Educação Física", 1, [32, 0, 0, 0], []],
+  ["IEF0327", "Fundamentos do Atletismo", 1, [32, 32, 0, 0], []],
+  ["IEF0345", "Metodologia Científica", 1, [32, 32, 0, 0], []],
+  ["IEF0346", "Psicologia do Desenvolvimento Humano", 1, [64, 0, 0, 0], []],
+  ["IEF0254", "Atividade Física e Saúde", 2, [16, 16, 0, 0], []],
+  ["IEF0328", "Estudo do Lazer e Cultura Lúdica", 2, [32, 32, 0, 0], []],
+  ["IEF0331", "Fisiologia Humana Aplicada à Educação Física", 2, [64, 0, 0, 0], ["IEF0186"]],
+  ["IEF0340", "Rítmica e Dança", 2, [16, 48, 0, 0], []],
+  ["IEF0343", "Natação e Atividades Aquáticas", 2, [32, 32, 0, 0], []],
+  ["IEF0344", "Basquetebol e Handebol", 2, [20, 44, 0, 0], ["IEF0178"]],
+  ["IEF0349", "Psicologia da Aprendizagem Humana", 2, [32, 0, 0, 0], ["IEF0346"]],
+  ["IEF0350", "História da Educação Física", 2, [32, 0, 0, 0], []],
+  ["HLL0077", "Língua Brasileira de Sinais – Libras", 3, [64, 0, 0, 0], []],
+  ["IEF0329", "Desenvolvimento Motor", 3, [56, 8, 0, 0], []],
+  ["IEF0330", "Didática e Educação Física", 3, [40, 24, 0, 0], []],
+  ["IEF0332", "Fisiologia do Exercício", 3, [56, 8, 0, 0], ["IEF0331"]],
+  ["IEF0333", "Futebol e Futsal", 3, [16, 48, 0, 0], []],
+  ["IEF0334", "Capoeira", 3, [10, 22, 0, 0], []],
+  ["IEF0347", "Educação Física e Diversidades", 3, [24, 8, 0, 0], []],
+  ["IEF0348", "Fundamentos Socioantropológicos da Educação Física", 3, [64, 0, 0, 0], []],
+  ["IEF0217", "Cinesiologia", 4, [48, 16, 0, 0], ["IEF0332"]],
+  ["IEF0335", "Ética e Profissionalidade", 4, [26, 6, 0, 0], []],
+  ["IEF0336", "Análise de Dados", 4, [32, 32, 0, 0], ["IEF0345"]],
+  ["IEF0337", "Aprendizagem e Controle Motor", 4, [28, 4, 0, 0], ["IEF0329"]],
+  ["IEF0338", "Educação Física para Pessoas com Deficiência", 4, [48, 16, 0, 0], []],
+  ["IEF0339", "Socorros Urgentes em Educação Física", 4, [16, 16, 0, 0], ["IEF0331"]],
+  ["IEF0341", "Introdução à Ginástica", 4, [32, 32, 0, 0], []],
+  ["IEF0342", "Voleibol e Voleibol de Praia", 4, [32, 32, 0, 0], []],
+];
+
+const physicalAbiCourses = physicalAbiRequired.map(([id, name, term, hours, prerequisites]) =>
+  [id, "", name, term, 0, hours[0] + hours[1], prerequisites],
+);
+const physicalAbiHoursById = Object.fromEntries(physicalAbiRequired.map(([id, , , hours]) => [id, hours]));

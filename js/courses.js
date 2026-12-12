@@ -1923,6 +1923,26 @@
       sourceNote: "Matriz noturna de 2026.2. Os requisitos seguem o SIGAA; os cartões de estágio registram divergências com o manual.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=4019782&key=4cc3c480327f9064062919f4b24415b4#page=103"],
     },
+    {
+      id: "educacao-fisica-abi",
+      alternateRoutes: ["educacao-fisica"],
+      name: "Educação Física (ABI)",
+      searchAliases: ["Educação Física Etapa Comum", "Área Básica de Ingresso"],
+      location: "Fortaleza",
+      courses: physicalAbiCourses,
+      optatives: [],
+      hoursById: physicalAbiHoursById,
+      totalMinimum: 1696,
+      electiveMinimum: 0,
+      freeHours: 0,
+      initialSemesters: 4,
+      officialMaximumSemesters: 4,
+      practicalLabels: Object.fromEntries(Object.keys(physicalAbiHoursById).map((id) => [id, "Prática"])),
+      storagePrefix: "ufcPlanner:educacao-fisica-abi:2025.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=769432750&lc=pt_BR",
+      sourceNote: "Esta é a etapa comum, não a formação completa. A escolha entre Bacharelado e Licenciatura acontece a partir do 4º semestre, após cursar 1.280 h de componentes da etapa comum, sem contar extensão nem atividades complementares.",
+      sourceNoteLink: ["Ingresso e escolha no PPC", "https://si3.ufc.br/sigaa/verProducao?idProducao=3968048&key=a6202d9eafbb8de4b19a6dc234796f23#page=33"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
