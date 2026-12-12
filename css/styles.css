@@ -3078,3 +3078,35 @@ body[data-course-theme="farmacia"] {
       var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="odontologia"] {
+  --ui-accent: #685478;
+  --ui-title: #51425f;
+  --ui-muted-accent: #6f5b76;
+  --ui-soft: #f1ebf3;
+  --ui-hover: #faf2f3;
+  --ui-border: #e8deeb;
+  --ui-outline: #a998b5;
+  --ui-glow: #f4edf5;
+  --ui-shadow: #51425f26;
+  --paper: #fbf7fa;
+  --line: #efe8f0;
+}
+[data-theme="odontologia"] {
+  --course-accent: #f2b9ad;
+  --course-border: #ae9cbc;
+  --banner-image: url("../assets/odontologia.svg?v=1");
+  --banner-color: linear-gradient(108deg, #26243c, #49415f 66%, #77647c);
+}
+.planner-banner[data-theme="odontologia"] .course-nav :is(a, button) {
+  background: #4c405d; border-color: #a994b4;
+}
+.planner-banner[data-theme="odontologia"] .course-nav :is(a, button):hover { background: #665171; }
+.planner-banner[data-theme="odontologia"] .course-nav :is(a, button):focus-visible { outline-color: #f2b9ad; }
+.planner-banner[data-theme="odontologia"] .course-nav span { background: #f2b9ad; color: #4c405d; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="odontologia"] {
+    background: linear-gradient(90deg, #26243cfa 12%, #26243cc8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}

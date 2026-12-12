@@ -1649,6 +1649,38 @@
       sourceNote: "Os seis estágios intermediários somam 624 h; o estágio diferenciado soma 416 h.",
       sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=3168939&key=e7a8f0fc080e8b49bb837ff628e94ebb#page=40"],
     },
+    {
+      id: "odontologia",
+      name: "Odontologia",
+      location: "Fortaleza",
+      courses: dentalCourses,
+      optatives: dentalOptatives,
+      hoursById: dentalHoursById,
+      corequisites: dentalCorequisites,
+      totalMinimum: 4326,
+      electiveMinimum: 64,
+      freeHours: 0,
+      initialSemesters: 10,
+      officialMaximumSemesters: 15,
+      continuousOrder: ["ODON0002", "EXT0037"],
+      practicalLabels: {
+        ...Object.fromEntries(["SJ0015", "SJ0019", "SJ0834", "SJ0023", "SJ0025", "SJ0026", "SJ0838"].map((id) => [id, "Prática de estágio"])),
+        ODON0002: "Atividades complementares",
+      },
+      guidance: {
+        EXT0037: ["A matriz exige 142 h de ações validadas na UCEE. As 294 h de extensão nas disciplinas já entram na carga delas.",
+          "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2995870&key=2df5e5bd12000bb813b2e57efb673017#page=23", "Projeto pedagógico"],
+      },
+      electiveNotice: "Cumpra 64 h do catálogo de optativas. Não encontrei um limite confirmado para optativas livres nesta matriz.",
+      electiveNotices: {
+        ...Object.fromEntries(dentalOptatives.map(([, , id]) => ["opt-" + id, ""])),
+        "opt-SJ0846": "Consta no catálogo atual do SIGAA. Confirme eventuais pré-requisitos com a coordenação.",
+      },
+      storagePrefix: "ufcPlanner:odontologia:2024.1:",
+      source: "https://www.si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657456&lc=pt_BR",
+      sourceNote: "A UCEE segue as 142 h da matriz vigente, não as 228 h citadas em um trecho do apêndice.",
+      sourceNoteLink: ["Projeto pedagógico", "https://www.si3.ufc.br/sigaa/verProducao?idProducao=2995870&key=2df5e5bd12000bb813b2e57efb673017#page=21"],
+    },
   ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";

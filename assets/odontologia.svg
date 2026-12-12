@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="enamel" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26243c"/><stop offset=".6" stop-color="#49415f"/><stop offset="1" stop-color="#77647c"/>
+    </linearGradient>
+    <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse">
+      <path d="M0 29h29V0" stroke="#f5ded5" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h1200v360H0z" fill="url(#enamel)"/>
+  <path d="M650 0h550v360H650z" fill="url(#grid)"/>
+  <g transform="translate(819 45)">
+    <circle cx="143" cy="135" r="119" stroke="#bcadc7" stroke-width="2" stroke-dasharray="2 8"/>
+    <path d="M56 59c12-34 36-41 65-34 12 3 20 6 29 3 25-9 49-10 66 12 22 29 8 61-6 91-16 35-10 83-29 99-14 13-24-14-31-46-5-23-21-23-27 0-8 30-18 58-34 46-23-17-14-67-32-101-12-24-10-48-1-70Z" fill="#ecdfd8" stroke="#fff5e8" stroke-width="3"/>
+    <path d="M54 97c43 4 59 23 85 23 32 0 53-18 85-23M107 40c17 10 44 11 65 2" stroke="#ad8da2" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M20 118h76m-76 95h59m142-95h41m-48 95h48" stroke="#f2b9ad" stroke-width="2" opacity=".68"/>
+    <circle cx="96" cy="118" r="4" fill="#f2b9ad"/>
+    <circle cx="79" cy="213" r="4" fill="#f2b9ad"/>
+  </g>
+</svg>
