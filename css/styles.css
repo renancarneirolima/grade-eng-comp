@@ -2950,3 +2950,35 @@ body[data-course-theme="financas"] {
       var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
   }
 }
+
+body[data-course-theme="secretariado-executivo"] {
+  --ui-accent: #6c4e72;
+  --ui-title: #523653;
+  --ui-muted-accent: #6d556f;
+  --ui-soft: #f0e8ef;
+  --ui-hover: #faf3ed;
+  --ui-border: #ebdce6;
+  --ui-outline: #b88fae;
+  --ui-glow: #f5eaf0;
+  --ui-shadow: #52365326;
+  --paper: #fdf7f0;
+  --line: #f2e7e1;
+}
+[data-theme="secretariado-executivo"] {
+  --course-accent: #f4c6a6;
+  --course-border: #b08eab;
+  --banner-image: url("../assets/secretariado-executivo.svg?v=1");
+  --banner-color: linear-gradient(108deg, #24192e, #43324c 66%, #66506a);
+}
+.planner-banner[data-theme="secretariado-executivo"] .course-nav :is(a, button) {
+  background: #503653; border-color: #aa8ca8;
+}
+.planner-banner[data-theme="secretariado-executivo"] .course-nav :is(a, button):hover { background: #6b4b69; }
+.planner-banner[data-theme="secretariado-executivo"] .course-nav :is(a, button):focus-visible { outline-color: #f4c6a6; }
+.planner-banner[data-theme="secretariado-executivo"] .course-nav span { background: #f4c6a6; color: #503653; }
+@media (max-width: 680px) {
+  .planner-banner[data-theme="secretariado-executivo"] {
+    background: linear-gradient(90deg, #24192efa 12%, #24192ec8 60%, transparent 100%),
+      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
+  }
+}
